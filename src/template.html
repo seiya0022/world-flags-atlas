@@ -43,6 +43,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { background: var(--paper); color: var(--ink); }
 body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
 .wrap {
@@ -77,6 +78,11 @@ nav.regions button[aria-current="true"] .cnt { color: var(--paper); opacity: .75
 .plate { background: var(--sea); border: 1px solid var(--sea-line); border-radius: 10px; position: relative; overflow: hidden; }
 .plate svg { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; max-width: 100%; touch-action: none; cursor: grab; }
 .plate svg:active { cursor: grabbing; }
+.plate svg.shape-mode, .plate svg.shape-mode:active { cursor: default; }
+path.shape { fill: var(--region); stroke: var(--region-line); stroke-width: 1.5; stroke-linejoin: round; }
+.shape-view path.land { stroke: var(--ink-soft); stroke-opacity: .55; stroke-width: .8; }
+path.lake { fill: var(--sea); stroke: var(--sea-line); stroke-width: .5; vector-effect: non-scaling-stroke; pointer-events: none; }
+text.shape-missing { font: 500 20px var(--f-body); fill: var(--ink-soft); text-anchor: middle; }
 .plate .zoomctl { position: absolute; right: 10px; top: 10px; display: grid; gap: 4px; }
 .plate .zoomctl button { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font: 600 16px var(--f-mono); cursor: pointer; }
 .plate .hint { position: absolute; left: 10px; bottom: 8px; font-size: .74rem; color: var(--ink-soft); background: color-mix(in srgb, var(--card) 80%, transparent); padding: 2px 8px; border-radius: 4px; }
@@ -146,6 +152,7 @@ dd { margin: 0; font-size: .95rem; }
       <div class="seg" role="group" data-t-aria="modeGroup" aria-label="モード">
         <button id="m-study" aria-pressed="true" data-t="study">見て覚える</button>
         <button id="m-quiz" aria-pressed="false" data-t="quiz">クイズ</button>
+        <button id="m-shape" aria-pressed="false" data-t="shape">形クイズ</button>
       </div>
       <div class="seg" role="group" data-t-aria="orderGroup" aria-label="順番">
         <button id="o-seq" aria-pressed="true" data-t="seq">番号順</button>
@@ -186,6 +193,14 @@ const TOPO = /*__TOPO__*/null;
 const FLAGS = /*__FLAGS__*/{};
 const COUNTRIES = /*__COUNTRIES__*/{};
 const REGION_DATA = /*__REGIONS__*/[];
+const LAKES = /*__LAKES__*/null;
+// d3 treats a ring's winding as which side is "inside"; flip any lake that came out inside-out
+LAKES.features.forEach(f => {
+  if (d3.geoArea(f) > 2 * Math.PI) {
+    const rev = poly => poly.map(ring => ring.slice().reverse());
+    f.geometry.coordinates = f.geometry.type === "Polygon" ? rev(f.geometry.coordinates) : f.geometry.coordinates.map(rev);
+  }
+});
 
 const T = {
   ja: {
@@ -196,6 +211,7 @@ const T = {
     flagOf: n => `${n}の国旗`, flagAlt: "国旗", flagHidden: "国旗は答えを見ると表示",
     capital: "首都", flagOrigin: "国旗の由来", tipH: "覚えるコツ",
     ask: n => `地図で赤くなっている ${n} 番の国はどこ？`, reveal: "答えを見る", spaceKey: "でも表示",
+    shape: "形クイズ", askShape: "この形の国はどこ？", noShape: "この国は地図データに形がありません",
     prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
     keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
   },
@@ -207,6 +223,7 @@ const T = {
     flagOf: n => `Flag of ${n}`, flagAlt: "Flag", flagHidden: "Flag appears with the answer",
     capital: "Capital", flagOrigin: "About the flag", tipH: "Memory tip",
     ask: n => `Which country is No. ${n}, highlighted in red?`, reveal: "Show answer", spaceKey: "also reveals",
+    shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
     prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
     keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
   },
@@ -230,7 +247,8 @@ const store = {
 let learned = new Set(store.get("atlas.learned", []));
 const S = {
   region: REGIONS.find(r => r.key === location.hash.slice(1)) || REGIONS[store.get("atlas.region", 0)] || REGIONS[0],
-  quiz: store.get("atlas.quiz", false),
+  quiz: store.get("atlas.quiz", false) || store.get("atlas.shape", false),
+  shape: store.get("atlas.shape", false),  // shape quiz: one country's outline fills the map, zoom off
   rand: false,
   hideFlag: store.get("atlas.hideflag", false),
   order: [], pos: 0, revealed: false,
@@ -267,12 +285,13 @@ function labelPoint(feats) {
 const svg = d3.select("#map");
 const W = 1000, H = 700;
 const gMap = svg.append("g");
-const gLand = gMap.append("g"), gReg = gMap.append("g");
+const gLand = gMap.append("g"), gReg = gMap.append("g"), gLakes = gMap.append("g");
 const gLead = svg.append("g"), gMk = svg.append("g");
+const gShape = svg.append("g").attr("class", "shape-view");
 let projection, path, markers = [];
 let zt = d3.zoomIdentity;
 
-const zoom = d3.zoom().scaleExtent([0.1, 24]).translateExtent([[-6000, -6000], [W + 6000, H + 6000]])
+const zoom = d3.zoom().filter(ev => !S.shape && (!ev.ctrlKey || ev.type === "wheel") && !ev.button).scaleExtent([0.1, 24]).translateExtent([[-6000, -6000], [W + 6000, H + 6000]])
   .on("zoom", e => { zt = e.transform; gMap.attr("transform", zt); placeMarkers(); });
 svg.call(zoom).on("dblclick.zoom", null);
 document.getElementById("zin").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.6);
@@ -299,6 +318,8 @@ function drawRegion() {
   gReg.selectAll("path").data(world.filter(f => ids.has(f.id)), f => f.properties.name)
     .join("path").attr("class", "c").attr("d", path)
     .on("click", (ev, f) => { const i = r.list.findIndex(c => c[0] === f.id); if (i >= 0) goToNumber(i); });
+
+  gLakes.selectAll("path").data(LAKES.features).join("path").attr("class", "lake").attr("d", path);
 
   // marker anchors + collision relaxation
   markers = r.list.map((c, i) => {
@@ -383,7 +404,7 @@ function renderCard() {
         <div><dt>${L.flagOrigin}</dt><dd>${esc(info.flag || "—")}</dd></div>
         <div><dt>${L.tipH}</dt><dd>${esc(info.tip || "—")}</dd></div>
       </dl>` : `
-      <div class="veil">${L.ask(i + 1)}<button class="btn primary" id="reveal">${L.reveal}</button><span class="keys"><kbd>Space</kbd> ${L.spaceKey}</span></div>`}
+      <div class="veil">${S.shape ? L.askShape : L.ask(i + 1)}<button class="btn primary" id="reveal">${L.reveal}</button><span class="keys"><kbd>Space</kbd> ${L.spaceKey}</span></div>`}
     <div class="nav">
       <button class="btn" id="prev">${L.prev}</button>
       <button class="btn learnbtn" id="learn" aria-pressed="${isL}">${isL ? L.learned : L.learn}</button>
@@ -398,6 +419,51 @@ function renderCard() {
   gReg.selectAll("path.c").classed("cur", f => f.id === c[0]).classed("learned", f => { const e = r.list.find(x => x[0] === f.id); return e && learned.has(e[1]); });
   gMk.selectAll("g.mk").classed("cur", d => d.i === i).classed("learned", d => learned.has(d.iso));
   gMk.selectAll("g.mk").filter(d => d.i === i).raise();
+  renderShape(c);
+}
+
+// The country's outline, without far-away overseas parts (e.g. Alaska, French Guiana),
+// so the main shape fills the view.
+function shapeOf(c) {
+  const polys = [];
+  (byId.get(c[0]) || []).forEach(f => {
+    const g = f.geometry;
+    (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(p => polys.push({ type: "Polygon", coordinates: p }));
+  });
+  if (!polys.length) return null;
+  const main = polys.reduce((a, b) => d3.geoArea(b) > d3.geoArea(a) ? b : a);
+  const center = d3.geoCentroid(main);
+  // keep islands linked to the main landmass by a chain of hops under 12°
+  const cs = polys.map(p => d3.geoCentroid(p)), hop = 12 * Math.PI / 180;
+  const keep = new Set([polys.indexOf(main)]), queue = [polys.indexOf(main)];
+  while (queue.length) {
+    const a = queue.pop();
+    cs.forEach((c, b) => { if (!keep.has(b) && d3.geoDistance(cs[a], c) < hop) { keep.add(b); queue.push(b); } });
+  }
+  const near = polys.filter((p, i) => keep.has(i));
+  return { center, feature: { type: "Feature", geometry: { type: "MultiPolygon", coordinates: near.map(p => p.coordinates) } } };
+}
+
+function renderShape(c) {
+  const on = S.shape;
+  [gMap, gLead, gMk].forEach(g => g.attr("display", on ? "none" : null));
+  document.querySelector(".plate .zoomctl").hidden = on;
+  document.querySelector(".plate .hint").hidden = on;
+  svg.classed("shape-mode", on);
+  gShape.selectAll("*").remove();
+  if (!on) return;
+  const s = shapeOf(c);
+  if (!s) {
+    gShape.append("text").attr("class", "shape-missing").attr("x", W / 2).attr("y", H / 2).text(t().noShape);
+    return;
+  }
+  const proj = d3.geoMercator().rotate([-s.center[0], 0]).fitExtent([[48, 48], [W - 48, H - 48]], s.feature)
+    .clipExtent([[-2, -2], [W + 2, H + 2]]);  // cut far-away countries at the frame so they don't streak across it
+  const p = d3.geoPath(proj);
+  // neighbouring countries and their borders, then the country itself, then lakes on top
+  gShape.selectAll("path.land").data(world.filter(f => f.id !== c[0])).join("path").attr("class", "land").attr("d", p);
+  gShape.selectAll("path.shape").data(world.filter(f => f.id === c[0])).join("path").attr("class", "shape").attr("d", p);
+  gShape.selectAll("path.lake").data(LAKES.features).join("path").attr("class", "lake").attr("d", p);
 }
 
 function renderAll() { renderTabs(); renderLegend(); renderCard(); }
@@ -438,12 +504,20 @@ function toggleLearned() {
   renderAll();
 }
 function setPressed() {
-  el("m-study").setAttribute("aria-pressed", !S.quiz); el("m-quiz").setAttribute("aria-pressed", S.quiz);
+  el("m-study").setAttribute("aria-pressed", !S.quiz);
+  el("m-quiz").setAttribute("aria-pressed", S.quiz && !S.shape);
+  el("m-shape").setAttribute("aria-pressed", S.shape);
   el("o-seq").setAttribute("aria-pressed", !S.rand); el("o-rand").setAttribute("aria-pressed", S.rand);
   el("hideflag-wrap").hidden = !S.quiz; el("hideflag").checked = S.hideFlag;
 }
-el("m-study").onclick = () => { S.quiz = false; store.set("atlas.quiz", false); S.revealed = false; setPressed(); renderAll(); };
-el("m-quiz").onclick = () => { S.quiz = true; store.set("atlas.quiz", true); S.revealed = false; setPressed(); renderAll(); };
+function setMode(quiz, shape) {
+  S.quiz = quiz; S.shape = shape; S.revealed = false;
+  store.set("atlas.quiz", quiz); store.set("atlas.shape", shape);
+  setPressed(); renderAll();
+}
+el("m-study").onclick = () => setMode(false, false);
+el("m-quiz").onclick = () => setMode(true, false);
+el("m-shape").onclick = () => setMode(true, true);
 el("o-seq").onclick = () => { S.rand = false; buildOrder(); setPressed(); renderAll(); };
 el("o-rand").onclick = () => { S.rand = true; buildOrder(); setPressed(); renderAll(); };
 el("hideflag").onchange = e => { S.hideFlag = e.target.checked; store.set("atlas.hideflag", S.hideFlag); renderAll(); };

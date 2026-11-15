@@ -107,6 +107,7 @@ def main():
         with open(path("vendor", "flag-icons", "4x3", f"{iso}.svg"), encoding="utf-8") as f:
             flags[iso] = f.read().strip()
     topo = load("vendor", "world-atlas", "countries-50m.json")
+    lakes = load("vendor", "natural-earth", "lakes-50m.json")
 
     def js(o):
         return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -115,6 +116,7 @@ def main():
         html = f.read()
     for placeholder, value in (
         ("/*__TOPO__*/null", topo),
+        ("/*__LAKES__*/null", lakes),
         ("/*__FLAGS__*/{}", flags),
         ("/*__COUNTRIES__*/{}", countries),
         ("/*__REGIONS__*/[]", regions),

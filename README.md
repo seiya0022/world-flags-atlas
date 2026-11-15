@@ -68,5 +68,6 @@ python3 build.py --accept-translations
 ## 出典・ライセンス
 
 - 地図: [world-atlas](https://github.com/topojson/world-atlas) 2.0.2（Natural Earth 1:50m）、ISC License — `vendor/world-atlas/LICENSE`
+- 湖: [Natural Earth](https://www.naturalearthdata.com/) 1:50m lakes 5.1.2、パブリックドメイン — `vendor/natural-earth/README.md`
 - 国旗: [flag-icons](https://github.com/lipis/flag-icons) 7.2.3、MIT License — `vendor/flag-icons/LICENSE`
 - 国の解説文は AI が作成したもので、内容は1件ずつ確認されていません。
