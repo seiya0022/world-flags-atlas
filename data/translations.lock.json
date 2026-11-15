@@ -1,0 +1,1184 @@
+{
+ "ad": {
+  "capital": "4669bed99b",
+  "flag": "963b7356ba",
+  "name": "341acc4da1",
+  "tip": "29540e0130"
+ },
+ "ae": {
+  "capital": "4fce94bbd4",
+  "flag": "f5b0c74063",
+  "name": "c772737bea",
+  "tip": "4c1262bf25"
+ },
+ "af": {
+  "capital": "a14aef43f8",
+  "flag": "63d5e4b5bd",
+  "name": "f61cd20600",
+  "tip": "105cdef294"
+ },
+ "ag": {
+  "capital": "99b00303cf",
+  "flag": "e8fe40b08f",
+  "name": "5f786c2beb",
+  "tip": "d4615bc41f"
+ },
+ "al": {
+  "capital": "e9eee5343b",
+  "flag": "195980b6f9",
+  "name": "67202c55aa",
+  "tip": "0d7a085d6e"
+ },
+ "am": {
+  "capital": "4f951eb931",
+  "flag": "b65bfc541c",
+  "name": "f21dadbee8",
+  "tip": "d73517ff4b"
+ },
+ "ao": {
+  "capital": "df12c88cdf",
+  "flag": "065121708b",
+  "name": "532a193558",
+  "tip": "c41ea768d2"
+ },
+ "ar": {
+  "capital": "666c920335",
+  "flag": "b893823cc0",
+  "name": "d536464a7e",
+  "tip": "526ec9375e"
+ },
+ "at": {
+  "capital": "0900ad067e",
+  "flag": "8f286dbb9d",
+  "name": "69ce08a310",
+  "tip": "e6bc9326ad"
+ },
+ "au": {
+  "capital": "c0214a4b15",
+  "flag": "d174003123",
+  "name": "94040c19e0",
+  "tip": "54152107c8"
+ },
+ "az": {
+  "capital": "ab073d1e76",
+  "flag": "40baea22a6",
+  "name": "8815e58935",
+  "tip": "1145099f69"
+ },
+ "ba": {
+  "capital": "c3a2ebfa3b",
+  "flag": "7e334e097e",
+  "name": "b75d7c4a22",
+  "tip": "7145411a3a"
+ },
+ "bb": {
+  "capital": "af23f23bcd",
+  "flag": "8634588283",
+  "name": "a0e49e680c",
+  "tip": "7baec2d11b"
+ },
+ "bd": {
+  "capital": "85e1e6aa92",
+  "flag": "ed2075e5ff",
+  "name": "c16937ab5f",
+  "tip": "cba2049797"
+ },
+ "be": {
+  "capital": "86f2ace13c",
+  "flag": "c167f51e8b",
+  "name": "045a4660db",
+  "tip": "2fcc58d4ec"
+ },
+ "bf": {
+  "capital": "43e56b54f4",
+  "flag": "1428a4332e",
+  "name": "9b2cd7d164",
+  "tip": "d0a1884efb"
+ },
+ "bg": {
+  "capital": "900dcba4cd",
+  "flag": "eccf4cc173",
+  "name": "b35e6e4ddd",
+  "tip": "0274aa9370"
+ },
+ "bh": {
+  "capital": "5cc3ed1bc6",
+  "flag": "d280d62f82",
+  "name": "18e4899811",
+  "tip": "109f7401bc"
+ },
+ "bi": {
+  "capital": "8a37fc5c79",
+  "flag": "016ecf23ab",
+  "name": "1a03c92128",
+  "tip": "16fd64a0ee"
+ },
+ "bj": {
+  "capital": "ea6ac07e2f",
+  "flag": "a4c8e2c9b9",
+  "name": "0a7d74d199",
+  "tip": "247300c09b"
+ },
+ "bn": {
+  "capital": "83d2efd9f0",
+  "flag": "b9b976b512",
+  "name": "295a06a495",
+  "tip": "89ea05d023"
+ },
+ "bo": {
+  "capital": "82dbbf607e",
+  "flag": "3b405d1dac",
+  "name": "28ec27942f",
+  "tip": "23c5d0ca7f"
+ },
+ "br": {
+  "capital": "7ed180bedc",
+  "flag": "a44f574713",
+  "name": "363c9b1c34",
+  "tip": "208c18db1d"
+ },
+ "bs": {
+  "capital": "3ca96fa119",
+  "flag": "4ca51ff17c",
+  "name": "2bef0e3567",
+  "tip": "eda2ce8f00"
+ },
+ "bt": {
+  "capital": "784fbe5267",
+  "flag": "d642586dea",
+  "name": "dcdc3b79f7",
+  "tip": "ea119ce675"
+ },
+ "bw": {
+  "capital": "cf3c8a3c2c",
+  "flag": "6375783127",
+  "name": "19fc35c0ee",
+  "tip": "a5c9689a74"
+ },
+ "by": {
+  "capital": "398c31921e",
+  "flag": "08effabbdc",
+  "name": "f7f46cab62",
+  "tip": "f77a109fe7"
+ },
+ "bz": {
+  "capital": "b9701b0f6a",
+  "flag": "f239639742",
+  "name": "d39a60fd63",
+  "tip": "3009758f04"
+ },
+ "ca": {
+  "capital": "68a44dfa46",
+  "flag": "8fd47ac9ef",
+  "name": "73266ed7c3",
+  "tip": "7954fec82e"
+ },
+ "cd": {
+  "capital": "5084e24649",
+  "flag": "dd494b7ed7",
+  "name": "0dd1b779dd",
+  "tip": "f579f1dfdd"
+ },
+ "cf": {
+  "capital": "24de49ad73",
+  "flag": "cd50be0e7e",
+  "name": "bc1fcd5cf0",
+  "tip": "49f1e0413f"
+ },
+ "cg": {
+  "capital": "465d4c41ed",
+  "flag": "dd28bdf2e4",
+  "name": "58673c61ad",
+  "tip": "5d92f8d21f"
+ },
+ "ch": {
+  "capital": "4545ba6802",
+  "flag": "48917d753a",
+  "name": "78905b6fd3",
+  "tip": "8f9bd70f7d"
+ },
+ "ci": {
+  "capital": "bdf2d4734e",
+  "flag": "d02811fb37",
+  "name": "db0bf7f467",
+  "tip": "00a9a40c4a"
+ },
+ "cl": {
+  "capital": "50f42ff061",
+  "flag": "b902c3f8a4",
+  "name": "10509f9126",
+  "tip": "0c35f574e7"
+ },
+ "cm": {
+  "capital": "962323e248",
+  "flag": "5ead482ed5",
+  "name": "c8bd5d8c19",
+  "tip": "435f8bdf59"
+ },
+ "cn": {
+  "capital": "685e151824",
+  "flag": "c497131596",
+  "name": "101806f57c",
+  "tip": "6de5c1e91d"
+ },
+ "co": {
+  "capital": "401adec638",
+  "flag": "c2f7efb85a",
+  "name": "94feee049f",
+  "tip": "e0ea69f233"
+ },
+ "cr": {
+  "capital": "7d461014f1",
+  "flag": "860d43d037",
+  "name": "37e62e6046",
+  "tip": "eea154c7c6"
+ },
+ "cu": {
+  "capital": "15658b6c85",
+  "flag": "d2bbb71ad0",
+  "name": "adb7a4c553",
+  "tip": "f2a4c742d8"
+ },
+ "cv": {
+  "capital": "ee94462b18",
+  "flag": "87e14bfb5c",
+  "name": "2282935c81",
+  "tip": "2eff71fd18"
+ },
+ "cy": {
+  "capital": "faf67f11b3",
+  "flag": "d59210d6dc",
+  "name": "ae857b8a5f",
+  "tip": "ce55a9f81c"
+ },
+ "cz": {
+  "capital": "c963654e63",
+  "flag": "e01324a183",
+  "name": "5e27446d16",
+  "tip": "1cbc989f26"
+ },
+ "de": {
+  "capital": "535ca67e0e",
+  "flag": "40ce8a0c13",
+  "name": "b64b40a7ec",
+  "tip": "22ef121d91"
+ },
+ "dj": {
+  "capital": "998b878a70",
+  "flag": "d256aec6e5",
+  "name": "998b878a70",
+  "tip": "3306a99596"
+ },
+ "dk": {
+  "capital": "86284b955d",
+  "flag": "cc3f1d666a",
+  "name": "9d2e36d4b2",
+  "tip": "a2cdb49103"
+ },
+ "dm": {
+  "capital": "4ce511768a",
+  "flag": "ad4915d3f2",
+  "name": "3c98d59cda",
+  "tip": "aaa2480d51"
+ },
+ "do": {
+  "capital": "9a9a1180ac",
+  "flag": "9ab9e26ad7",
+  "name": "104721f368",
+  "tip": "fabecf76ef"
+ },
+ "dz": {
+  "capital": "fba80e7cec",
+  "flag": "0d875729da",
+  "name": "4d8dd15266",
+  "tip": "f9d1cc8d8d"
+ },
+ "ec": {
+  "capital": "7a2d9c75ab",
+  "flag": "d5e88b51eb",
+  "name": "be094c880f",
+  "tip": "51770c8424"
+ },
+ "ee": {
+  "capital": "b2332e31b4",
+  "flag": "1400e3442e",
+  "name": "fa6e879850",
+  "tip": "998720c376"
+ },
+ "eg": {
+  "capital": "67504df32d",
+  "flag": "977f442d1a",
+  "name": "f5f54874f4",
+  "tip": "383ba8350a"
+ },
+ "er": {
+  "capital": "18d7b67670",
+  "flag": "0320f514de",
+  "name": "8a1e94b79c",
+  "tip": "de188804f5"
+ },
+ "es": {
+  "capital": "b19b448a09",
+  "flag": "1e5b56b839",
+  "name": "6c29d6fd0a",
+  "tip": "63b3321ab3"
+ },
+ "et": {
+  "capital": "307155e2a6",
+  "flag": "a7a208cc48",
+  "name": "be0e514155",
+  "tip": "ec9874b2fd"
+ },
+ "fi": {
+  "capital": "aa66c3e4d5",
+  "flag": "bce1a2b245",
+  "name": "946cf637e9",
+  "tip": "6b902c9dfd"
+ },
+ "fj": {
+  "capital": "53fbff21fd",
+  "flag": "ec8313748b",
+  "name": "ffe0000ade",
+  "tip": "c80e8541c8"
+ },
+ "fm": {
+  "capital": "8791203051",
+  "flag": "e27e0909ee",
+  "name": "6e0fbbbeb0",
+  "tip": "a4e14e84b8"
+ },
+ "fr": {
+  "capital": "3c54998e77",
+  "flag": "4e8d634ede",
+  "name": "55b4e062f9",
+  "tip": "cb092dddcc"
+ },
+ "ga": {
+  "capital": "557ce99588",
+  "flag": "6fa00d5d74",
+  "name": "82e4920c64",
+  "tip": "85d3b0672c"
+ },
+ "gb": {
+  "capital": "4743b0a6d9",
+  "flag": "f48b50d992",
+  "name": "67c73f17c8",
+  "tip": "8c19a72d9c"
+ },
+ "gd": {
+  "capital": "6e64b4a0b3",
+  "flag": "bfaecf981f",
+  "name": "ea52244fc7",
+  "tip": "1329bfba8a"
+ },
+ "ge": {
+  "capital": "5f577c9d33",
+  "flag": "10d0bc5027",
+  "name": "4af558770b",
+  "tip": "1366dadc3d"
+ },
+ "gh": {
+  "capital": "580df234bd",
+  "flag": "18a59a42a1",
+  "name": "faa7ffeef0",
+  "tip": "732cc59eea"
+ },
+ "gm": {
+  "capital": "6c20d58b8a",
+  "flag": "ab7091bd9a",
+  "name": "9f90e59583",
+  "tip": "c929a34264"
+ },
+ "gn": {
+  "capital": "4dbf923f50",
+  "flag": "ed188d782c",
+  "name": "49ce1245d7",
+  "tip": "918dddcf42"
+ },
+ "gq": {
+  "capital": "38d8c0b1bf",
+  "flag": "fc3d62ecbe",
+  "name": "175541c908",
+  "tip": "b438c79d40"
+ },
+ "gr": {
+  "capital": "40aabe73f5",
+  "flag": "0deed81c9b",
+  "name": "85e1cefb86",
+  "tip": "f4021ef4c5"
+ },
+ "gt": {
+  "capital": "1d273bd1a4",
+  "flag": "f6b4fb2574",
+  "name": "7922f08dfe",
+  "tip": "28546b4bff"
+ },
+ "gw": {
+  "capital": "78936f56ab",
+  "flag": "634628c614",
+  "name": "80ee5d66cd",
+  "tip": "9ab0e0d977"
+ },
+ "gy": {
+  "capital": "dcc6dce65c",
+  "flag": "2ab8d1ddf8",
+  "name": "25c549055a",
+  "tip": "47fed90c7d"
+ },
+ "hn": {
+  "capital": "f2143b8f26",
+  "flag": "ab4f1220ac",
+  "name": "83f114ef36",
+  "tip": "d3163f2d08"
+ },
+ "hr": {
+  "capital": "7bf5674808",
+  "flag": "54cf2e629e",
+  "name": "4a0d4ae1b2",
+  "tip": "a38a1aa42e"
+ },
+ "ht": {
+  "capital": "783caabaa1",
+  "flag": "42d3132f11",
+  "name": "70f6f905e0",
+  "tip": "a969fe57b9"
+ },
+ "hu": {
+  "capital": "07120c7008",
+  "flag": "656c9f18f6",
+  "name": "7ac830041f",
+  "tip": "9d53ef1523"
+ },
+ "id": {
+  "capital": "1f46b2250f",
+  "flag": "eedbcc2830",
+  "name": "0edcdfa013",
+  "tip": "84f22e0579"
+ },
+ "ie": {
+  "capital": "ee5b4dd9e8",
+  "flag": "5d8ab6d57c",
+  "name": "7e5879a721",
+  "tip": "74ce8935b0"
+ },
+ "il": {
+  "capital": "075d088501",
+  "flag": "fe52a17c9c",
+  "name": "7c326c35f3",
+  "tip": "ef889b70c5"
+ },
+ "in": {
+  "capital": "94eba6dc89",
+  "flag": "dbac0cff2a",
+  "name": "b7e02fc879",
+  "tip": "59411368d7"
+ },
+ "iq": {
+  "capital": "594a47641e",
+  "flag": "85a3084463",
+  "name": "b2c4cbee40",
+  "tip": "ce7d6451b2"
+ },
+ "ir": {
+  "capital": "cdbf7d65d2",
+  "flag": "0675c9b944",
+  "name": "73e5f2ed1b",
+  "tip": "1f25dac576"
+ },
+ "is": {
+  "capital": "7aa0f4e34d",
+  "flag": "f72c4d044b",
+  "name": "0866702b88",
+  "tip": "b1e4b2ca0d"
+ },
+ "it": {
+  "capital": "cc7b311b82",
+  "flag": "9bd6c23fed",
+  "name": "f043c656b4",
+  "tip": "2e35324183"
+ },
+ "jm": {
+  "capital": "4be4e37e89",
+  "flag": "163f4e2fc1",
+  "name": "eeddfbebcd",
+  "tip": "f112172252"
+ },
+ "jo": {
+  "capital": "417bf180ee",
+  "flag": "52934ba489",
+  "name": "143ed953a6",
+  "tip": "265250880b"
+ },
+ "jp": {
+  "capital": "681ee30000",
+  "flag": "cbbd749979",
+  "name": "44da6bbcf2",
+  "tip": "2e299792c5"
+ },
+ "ke": {
+  "capital": "5af8f73ac1",
+  "flag": "d55b3d8a36",
+  "name": "c6e9db4ac9",
+  "tip": "d6faf4eda4"
+ },
+ "kg": {
+  "capital": "6fd3d22160",
+  "flag": "12dfefc07a",
+  "name": "12b054c217",
+  "tip": "91c6f638b7"
+ },
+ "kh": {
+  "capital": "284da99a6d",
+  "flag": "587998fa05",
+  "name": "0d9843090a",
+  "tip": "e204bc5b0a"
+ },
+ "ki": {
+  "capital": "4dac06e954",
+  "flag": "74d8982ba4",
+  "name": "48d04e97fa",
+  "tip": "8ad5cdac53"
+ },
+ "km": {
+  "capital": "e67eaa5eaf",
+  "flag": "bad6045089",
+  "name": "a46465670e",
+  "tip": "6c79a3fe18"
+ },
+ "kn": {
+  "capital": "557e25daa1",
+  "flag": "683ddbbde5",
+  "name": "3999d7bef5",
+  "tip": "7756162510"
+ },
+ "kp": {
+  "capital": "26412beaf7",
+  "flag": "2f20bcfcfb",
+  "name": "72796efb21",
+  "tip": "1cd0af19e4"
+ },
+ "kr": {
+  "capital": "6ee3c19e08",
+  "flag": "5b55e33f6f",
+  "name": "08ad0d22ad",
+  "tip": "3e84aafb12"
+ },
+ "kw": {
+  "capital": "739326a06d",
+  "flag": "881a5676da",
+  "name": "739326a06d",
+  "tip": "7c31740cfc"
+ },
+ "kz": {
+  "capital": "0c5166bbde",
+  "flag": "cbdf2ba1ba",
+  "name": "6c47bbbbb6",
+  "tip": "a59b6bf5c1"
+ },
+ "la": {
+  "capital": "1e2f5fb7c5",
+  "flag": "84aff02375",
+  "name": "62a28368fb",
+  "tip": "218dda2ea2"
+ },
+ "lb": {
+  "capital": "1317ee1518",
+  "flag": "d65739a8a0",
+  "name": "5f2a986134",
+  "tip": "d84de017cd"
+ },
+ "lc": {
+  "capital": "ff2aa0e78c",
+  "flag": "c5e92d68e3",
+  "name": "c02ccdc4c4",
+  "tip": "6b7e4c267f"
+ },
+ "li": {
+  "capital": "4d970a94cb",
+  "flag": "8bdf26088d",
+  "name": "e0f5424cc2",
+  "tip": "176d0c6984"
+ },
+ "lk": {
+  "capital": "b11bed0383",
+  "flag": "ec53fa7ca1",
+  "name": "e6fea32db2",
+  "tip": "e7b7fb01ba"
+ },
+ "lr": {
+  "capital": "21efe574d0",
+  "flag": "3e9cd97aa6",
+  "name": "9a0ac74f9b",
+  "tip": "c24276b8b9"
+ },
+ "ls": {
+  "capital": "93540fb695",
+  "flag": "e0e36f6798",
+  "name": "fe95f2e830",
+  "tip": "ce7f67a22f"
+ },
+ "lt": {
+  "capital": "a4c452d662",
+  "flag": "92db9c79af",
+  "name": "31a1c82aa0",
+  "tip": "9a23f26e3b"
+ },
+ "lu": {
+  "capital": "707019e6e7",
+  "flag": "910742e616",
+  "name": "707019e6e7",
+  "tip": "f889e7d21f"
+ },
+ "lv": {
+  "capital": "5f56c6751c",
+  "flag": "b18f09b3e8",
+  "name": "78d141114f",
+  "tip": "d1db3ea457"
+ },
+ "ly": {
+  "capital": "f7255cf838",
+  "flag": "c7f64c3b70",
+  "name": "d9b918b597",
+  "tip": "5b9e9e87d4"
+ },
+ "ma": {
+  "capital": "4dca776f5a",
+  "flag": "787110b7fd",
+  "name": "bde6404f53",
+  "tip": "efa6984c4c"
+ },
+ "mc": {
+  "capital": "db3e55a19c",
+  "flag": "2daa63b66e",
+  "name": "db3e55a19c",
+  "tip": "e362edca03"
+ },
+ "md": {
+  "capital": "6e5d002d06",
+  "flag": "5c8b908707",
+  "name": "32c77e2b0a",
+  "tip": "4c8f489e3c"
+ },
+ "me": {
+  "capital": "85aea75ab5",
+  "flag": "38372704ed",
+  "name": "8b8a5bd533",
+  "tip": "1e3e4e1a31"
+ },
+ "mg": {
+  "capital": "c30991cb4d",
+  "flag": "d9c689b65d",
+  "name": "993f8b3c10",
+  "tip": "321567e462"
+ },
+ "mh": {
+  "capital": "8a1a21abea",
+  "flag": "1beec10c70",
+  "name": "1f051f0b87",
+  "tip": "c3b7db70b8"
+ },
+ "mk": {
+  "capital": "e8c3d8df26",
+  "flag": "27e42add0d",
+  "name": "7ca878d357",
+  "tip": "0fad785cbc"
+ },
+ "ml": {
+  "capital": "722d5f39b8",
+  "flag": "53f80f7a72",
+  "name": "7ad23146a4",
+  "tip": "3ec5b2f023"
+ },
+ "mm": {
+  "capital": "55a6046cf5",
+  "flag": "dfbb1a9efa",
+  "name": "037902aabb",
+  "tip": "6a432e0e48"
+ },
+ "mn": {
+  "capital": "f483b267ca",
+  "flag": "4bd1675abe",
+  "name": "62a04e3d0c",
+  "tip": "9e5d8a0365"
+ },
+ "mr": {
+  "capital": "fd063737f9",
+  "flag": "c5f95f9df8",
+  "name": "7a0e466c13",
+  "tip": "b45930e8cf"
+ },
+ "mt": {
+  "capital": "9873fa66ac",
+  "flag": "8decb72d4e",
+  "name": "42826e1936",
+  "tip": "7d0b6eff42"
+ },
+ "mu": {
+  "capital": "92ace16e38",
+  "flag": "181a75fa0c",
+  "name": "52ef6c9852",
+  "tip": "68f13b7bef"
+ },
+ "mv": {
+  "capital": "f6e5728469",
+  "flag": "d476085a3c",
+  "name": "82b23aca5f",
+  "tip": "c93b23975b"
+ },
+ "mw": {
+  "capital": "4b60aac74a",
+  "flag": "aa3968817a",
+  "name": "40acad3ab4",
+  "tip": "961f5d740b"
+ },
+ "mx": {
+  "capital": "9a108eb089",
+  "flag": "6468209da7",
+  "name": "4e5ca0c42c",
+  "tip": "02e137ae2f"
+ },
+ "my": {
+  "capital": "df255c3086",
+  "flag": "8829850254",
+  "name": "a9645978bd",
+  "tip": "9b20e43876"
+ },
+ "mz": {
+  "capital": "a043f091e6",
+  "flag": "b6805a08b4",
+  "name": "8ad1f51ce1",
+  "tip": "97b0646fe3"
+ },
+ "na": {
+  "capital": "435a5c958b",
+  "flag": "d7e74b637d",
+  "name": "5661b8d16c",
+  "tip": "3a692bebe0"
+ },
+ "ne": {
+  "capital": "61318ded0d",
+  "flag": "98fac97bc8",
+  "name": "eec54ee2a9",
+  "tip": "3ae4b20907"
+ },
+ "ng": {
+  "capital": "8071476a1b",
+  "flag": "ed6fc5a8db",
+  "name": "56f46da640",
+  "tip": "a9ebd58e65"
+ },
+ "ni": {
+  "capital": "57d7eea6c6",
+  "flag": "ffbae57a83",
+  "name": "5c94f6c144",
+  "tip": "3b95a3b5e1"
+ },
+ "nl": {
+  "capital": "05c8e88765",
+  "flag": "0961412dbd",
+  "name": "a99bf8d4a9",
+  "tip": "821b1e01ae"
+ },
+ "no": {
+  "capital": "829f01fb40",
+  "flag": "a8a18f27f7",
+  "name": "07fba77413",
+  "tip": "6996508033"
+ },
+ "np": {
+  "capital": "f864c15b7e",
+  "flag": "5812202137",
+  "name": "b6ce62d57f",
+  "tip": "ff10ed7e65"
+ },
+ "nr": {
+  "capital": "f81e95880a",
+  "flag": "177d6e4876",
+  "name": "7d3366ff7b",
+  "tip": "156c5b8c2e"
+ },
+ "nz": {
+  "capital": "208202f4f4",
+  "flag": "c4165cda7d",
+  "name": "608aa8198e",
+  "tip": "f24e12b1d9"
+ },
+ "om": {
+  "capital": "085338ae76",
+  "flag": "3c5718fafc",
+  "name": "440f575034",
+  "tip": "e8ef93c5d3"
+ },
+ "pa": {
+  "capital": "7d363131d2",
+  "flag": "cc8e5daf93",
+  "name": "ca836cddef",
+  "tip": "5fc9ab9d66"
+ },
+ "pe": {
+  "capital": "ea73cdd134",
+  "flag": "ad2f35b864",
+  "name": "0e6c54d7ac",
+  "tip": "c5443dc2a5"
+ },
+ "pg": {
+  "capital": "ed87065811",
+  "flag": "7d3648c31e",
+  "name": "f110c3b4e5",
+  "tip": "d03e3ff0f2"
+ },
+ "ph": {
+  "capital": "e7e738bb82",
+  "flag": "09d74ae383",
+  "name": "1f55e646d3",
+  "tip": "e9198994f3"
+ },
+ "pk": {
+  "capital": "2bd63adacb",
+  "flag": "c3742c4ea0",
+  "name": "d9bb985a46",
+  "tip": "02cc1c918e"
+ },
+ "pl": {
+  "capital": "c54df4ee2f",
+  "flag": "91b803df19",
+  "name": "2603d0619b",
+  "tip": "ae42409b6e"
+ },
+ "ps": {
+  "capital": "a32a0d6acd",
+  "flag": "7480e37f3f",
+  "name": "58f692ca4e",
+  "tip": "8169e503f8"
+ },
+ "pt": {
+  "capital": "a5890dd03f",
+  "flag": "f6a548fa0b",
+  "name": "42d9c81025",
+  "tip": "cb70a2efa5"
+ },
+ "pw": {
+  "capital": "b0ff81fd59",
+  "flag": "89d93f9090",
+  "name": "dcd31f49e1",
+  "tip": "72b4ed4921"
+ },
+ "py": {
+  "capital": "95fe228d17",
+  "flag": "448a6bb7c7",
+  "name": "5d6e2baf2f",
+  "tip": "42af3b6e2b"
+ },
+ "qa": {
+  "capital": "e0e567a34c",
+  "flag": "dde26041ae",
+  "name": "ecc20f1bd0",
+  "tip": "04722499fb"
+ },
+ "ro": {
+  "capital": "903dd377cb",
+  "flag": "7dff70e186",
+  "name": "dd0b187b75",
+  "tip": "b10a8dabe4"
+ },
+ "rs": {
+  "capital": "5893379a7f",
+  "flag": "cc6b373945",
+  "name": "944128d09c",
+  "tip": "d2c5e79fcf"
+ },
+ "ru": {
+  "capital": "06d600abfa",
+  "flag": "d75f66e7ac",
+  "name": "2b63917c36",
+  "tip": "333ad29427"
+ },
+ "rw": {
+  "capital": "98abc54431",
+  "flag": "ec4014152f",
+  "name": "c694c81af4",
+  "tip": "16d7d39216"
+ },
+ "sa": {
+  "capital": "3685e8212a",
+  "flag": "be09fcad10",
+  "name": "e97883ed1a",
+  "tip": "74545905cc"
+ },
+ "sb": {
+  "capital": "c047b25263",
+  "flag": "3d2f2528c6",
+  "name": "f4c4675191",
+  "tip": "5314db836b"
+ },
+ "sc": {
+  "capital": "849ed6cb09",
+  "flag": "c5a2911347",
+  "name": "c1c53e22d7",
+  "tip": "9f44d9ec26"
+ },
+ "sd": {
+  "capital": "91478f4ee8",
+  "flag": "5f1152f3fb",
+  "name": "985b829e2b",
+  "tip": "4b03b1590c"
+ },
+ "se": {
+  "capital": "2bc1316c41",
+  "flag": "fda7a0e4ed",
+  "name": "83c6875648",
+  "tip": "9f4f00d80e"
+ },
+ "sg": {
+  "capital": "6e98ee8faa",
+  "flag": "55da96e593",
+  "name": "6e98ee8faa",
+  "tip": "8816dafeff"
+ },
+ "si": {
+  "capital": "967fb073b8",
+  "flag": "6c245d54aa",
+  "name": "ebb1822b55",
+  "tip": "e0172d6e29"
+ },
+ "sk": {
+  "capital": "2923184980",
+  "flag": "25a50d455f",
+  "name": "f033cd6e7b",
+  "tip": "c893d39d3b"
+ },
+ "sl": {
+  "capital": "569fb51da1",
+  "flag": "dcfa56755a",
+  "name": "76d09cbbc7",
+  "tip": "954b6955f8"
+ },
+ "sm": {
+  "capital": "cd5c2cac3c",
+  "flag": "b9c6b75c49",
+  "name": "cd5c2cac3c",
+  "tip": "1ccf83d5eb"
+ },
+ "sn": {
+  "capital": "572f063f82",
+  "flag": "399a2e2d56",
+  "name": "f3c7218588",
+  "tip": "6666f0f88e"
+ },
+ "so": {
+  "capital": "a10ee00207",
+  "flag": "54aa245b47",
+  "name": "81d16682be",
+  "tip": "b90c16c610"
+ },
+ "sr": {
+  "capital": "77a90a894d",
+  "flag": "4d75e31a6d",
+  "name": "a32664097e",
+  "tip": "e370d1c712"
+ },
+ "ss": {
+  "capital": "57e2da2315",
+  "flag": "6bf3b7e4f9",
+  "name": "34c3d7d6e8",
+  "tip": "72a451a5cf"
+ },
+ "st": {
+  "capital": "2fc67c9cbd",
+  "flag": "130e890eea",
+  "name": "014a650d4a",
+  "tip": "490098ceb6"
+ },
+ "sv": {
+  "capital": "91c69409e9",
+  "flag": "c761c0a198",
+  "name": "0e25dea780",
+  "tip": "eecbc2bfc9"
+ },
+ "sy": {
+  "capital": "53173a6a54",
+  "flag": "323aabfdae",
+  "name": "c44a993a40",
+  "tip": "e04172ad18"
+ },
+ "sz": {
+  "capital": "3a22d323e6",
+  "flag": "af0fad3b70",
+  "name": "8d847c24b1",
+  "tip": "21c7e7dd3a"
+ },
+ "td": {
+  "capital": "2a075649c4",
+  "flag": "9715e8ece4",
+  "name": "afd697a5d9",
+  "tip": "beb3ff1324"
+ },
+ "tg": {
+  "capital": "d2cdc50567",
+  "flag": "094abc9539",
+  "name": "0b7e17e7bb",
+  "tip": "5c52a20edc"
+ },
+ "th": {
+  "capital": "3c08705a19",
+  "flag": "2bcd29838a",
+  "name": "d9b6ded59a",
+  "tip": "93bb630702"
+ },
+ "tj": {
+  "capital": "c4ed4ddc6a",
+  "flag": "b931d73689",
+  "name": "a63fb4acd4",
+  "tip": "075d95e462"
+ },
+ "tl": {
+  "capital": "d4d36dcd2e",
+  "flag": "7fa1a942c3",
+  "name": "7383fa14bc",
+  "tip": "21d829a159"
+ },
+ "tm": {
+  "capital": "4cf5f0bef6",
+  "flag": "5c869ea963",
+  "name": "41674108ac",
+  "tip": "5d38f06bba"
+ },
+ "tn": {
+  "capital": "18356f03ab",
+  "flag": "41c070a1a6",
+  "name": "38be0e525a",
+  "tip": "6107260d0d"
+ },
+ "to": {
+  "capital": "cda7c391c5",
+  "flag": "f65079ac33",
+  "name": "84dda74581",
+  "tip": "acf5a46b7e"
+ },
+ "tr": {
+  "capital": "3e8bf81a96",
+  "flag": "9f94e7f471",
+  "name": "bf31da8106",
+  "tip": "ce1829e265"
+ },
+ "tt": {
+  "capital": "78750e8b5b",
+  "flag": "ff7ce2e0e1",
+  "name": "78becf1e99",
+  "tip": "cfec530d1b"
+ },
+ "tv": {
+  "capital": "45aedf2792",
+  "flag": "7a39438b63",
+  "name": "0d3506e845",
+  "tip": "e4fd3bb42e"
+ },
+ "tw": {
+  "capital": "8008e53992",
+  "flag": "2090ac5984",
+  "name": "61943548a7",
+  "tip": "c5bc68e9c9"
+ },
+ "tz": {
+  "capital": "050591a693",
+  "flag": "fe50920fc6",
+  "name": "774ce3d4fa",
+  "tip": "ea1392184f"
+ },
+ "ua": {
+  "capital": "5465b861c5",
+  "flag": "da2b764164",
+  "name": "c2c3a9a188",
+  "tip": "8a87630fdd"
+ },
+ "ug": {
+  "capital": "f1474410e5",
+  "flag": "fb611fa03e",
+  "name": "96363f921b",
+  "tip": "1ee3434d30"
+ },
+ "us": {
+  "capital": "37d8921a78",
+  "flag": "8631e36f5d",
+  "name": "2d445cf5b8",
+  "tip": "469bb03e1d"
+ },
+ "uy": {
+  "capital": "ef39715e72",
+  "flag": "21c9b8e735",
+  "name": "c7b2af6b4b",
+  "tip": "057e58dc28"
+ },
+ "uz": {
+  "capital": "20c41fdcea",
+  "flag": "0a2efbec2d",
+  "name": "d1d3ba6f84",
+  "tip": "9e2a0f7f49"
+ },
+ "va": {
+  "capital": "ce5a6a1ce6",
+  "flag": "551da8eeec",
+  "name": "ce5a6a1ce6",
+  "tip": "c52f10ec8b"
+ },
+ "vc": {
+  "capital": "a6452d24f5",
+  "flag": "efbe640d55",
+  "name": "69eeabfbbf",
+  "tip": "56325e7a9a"
+ },
+ "ve": {
+  "capital": "5869afe8b6",
+  "flag": "084c10607f",
+  "name": "ff2b2d4a82",
+  "tip": "a8118c5322"
+ },
+ "vn": {
+  "capital": "d82f471518",
+  "flag": "de635fd9cc",
+  "name": "13d9fdc6f1",
+  "tip": "2516a73dd2"
+ },
+ "vu": {
+  "capital": "2d2c05cb4d",
+  "flag": "d097d59873",
+  "name": "b3efb31b36",
+  "tip": "2f6bf21e48"
+ },
+ "ws": {
+  "capital": "db285d81d5",
+  "flag": "e01a0eb345",
+  "name": "399371323f",
+  "tip": "46d989f8c9"
+ },
+ "xk": {
+  "capital": "24601891e2",
+  "flag": "3a7124c553",
+  "name": "9445a5449a",
+  "tip": "9a7fe3357e"
+ },
+ "ye": {
+  "capital": "3938c4788b",
+  "flag": "694af03cd0",
+  "name": "f5d00d239c",
+  "tip": "f4f6ceced6"
+ },
+ "za": {
+  "capital": "4941fe42f0",
+  "flag": "345c61ab31",
+  "name": "0c75dbb4b2",
+  "tip": "3cb03f20d4"
+ },
+ "zm": {
+  "capital": "f2f6e8e59a",
+  "flag": "285609dae9",
+  "name": "9cc0f316bd",
+  "tip": "6692c96bcd"
+ },
+ "zw": {
+  "capital": "02c7c89b5e",
+  "flag": "000b53bfc8",
+  "name": "6c3b1dabb5",
+  "tip": "d894a502c6"
+ }
+}

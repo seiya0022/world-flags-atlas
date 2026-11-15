@@ -1,0 +1,473 @@
+<meta charset="utf-8">
+<title>国名と国旗の地図帳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: atlas plate (map) beside an index card (country), region tabs above, numbered legend below the map */
+:root {
+  --paper: #f3f5f2;
+  --sea: #dce8ec;
+  --sea-line: #c3d6dd;
+  --land: #e4e1d6;
+  --land-line: #c9c4b4;
+  --region: #f4dfae;
+  --region-line: #b79a5c;
+  --learned: #cfe3c4;
+  --ink: #1f2a33;
+  --ink-soft: #55636e;
+  --rule: #d4dbd9;
+  --card: #ffffff;
+  --accent: #0f5c6e;
+  --accent-ink: #ffffff;
+  --mark: #d2462a;
+  --mark-ink: #ffffff;
+  --good: #3c7a3a;
+  --f-display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12191d; --sea: #17262d; --sea-line: #213740; --land: #2b3135; --land-line: #3d454a;
+    --region: #5a4a2a; --region-line: #a88b51; --learned: #2f4a2f; --ink: #e8ecea; --ink-soft: #9aa8ae;
+    --rule: #2a363b; --card: #1a2327; --accent: #6cc0d2; --accent-ink: #0d1b20; --mark: #ff7a5a; --mark-ink: #1a0a05; --good: #8fd18a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12191d; --sea: #17262d; --sea-line: #213740; --land: #2b3135; --land-line: #3d454a;
+  --region: #5a4a2a; --region-line: #a88b51; --learned: #2f4a2f; --ink: #e8ecea; --ink-soft: #9aa8ae;
+  --rule: #2a363b; --card: #1a2327; --accent: #6cc0d2; --accent-ink: #0d1b20; --mark: #ff7a5a; --mark-ink: #1a0a05; --good: #8fd18a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--paper); color: var(--ink); }
+body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+.wrap {
+  max-width: 1280px; margin: 0 auto;
+  padding-block: 18px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 14px;
+}
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; margin: 0; letter-spacing: .04em; text-wrap: balance; }
+h1 small { font-family: var(--f-mono); font-size: .72rem; font-weight: 500; color: var(--ink-soft); letter-spacing: .08em; margin-left: .6em; }
+.modes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .86rem; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--card); }
+.seg button { border: 0; background: transparent; color: var(--ink-soft); font: inherit; padding: 5px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-soft); cursor: pointer; }
+
+nav.regions { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+nav.regions button {
+  flex: none; font: inherit; font-size: .9rem; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+  padding: 6px 12px; border-radius: 8px; display: inline-flex; gap: 8px; align-items: baseline;
+}
+nav.regions button .cnt { font-family: var(--f-mono); font-size: .72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+nav.regions button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+nav.regions button[aria-current="true"] .cnt { color: var(--paper); opacity: .75; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
+
+.plate { background: var(--sea); border: 1px solid var(--sea-line); border-radius: 10px; position: relative; overflow: hidden; }
+.plate svg { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; max-width: 100%; touch-action: none; cursor: grab; }
+.plate svg:active { cursor: grabbing; }
+.plate .zoomctl { position: absolute; right: 10px; top: 10px; display: grid; gap: 4px; }
+.plate .zoomctl button { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font: 600 16px var(--f-mono); cursor: pointer; }
+.plate .hint { position: absolute; left: 10px; bottom: 8px; font-size: .74rem; color: var(--ink-soft); background: color-mix(in srgb, var(--card) 80%, transparent); padding: 2px 8px; border-radius: 4px; }
+path.land { fill: var(--land); stroke: var(--land-line); stroke-width: .6; vector-effect: non-scaling-stroke; }
+path.land.other { cursor: pointer; transition: fill .15s; }
+path.land.other:hover { fill: color-mix(in srgb, var(--land) 70%, var(--region)); }
+path.c { fill: var(--region); stroke: var(--region-line); stroke-width: .8; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s; }
+path.c.learned { fill: var(--learned); }
+path.c:hover { filter: brightness(1.05); }
+path.c.cur { fill: var(--mark); stroke: var(--mark); }
+.mk { cursor: pointer; }
+.mk circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; }
+.mk text { font: 600 14px var(--f-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mk.learned circle { stroke: var(--good); }
+.mk.cur circle { fill: var(--mark); stroke: var(--mark-ink); stroke-width: 2; }
+.mk.cur text { fill: var(--mark-ink); }
+line.lead { stroke: var(--ink); stroke-width: .8; opacity: .55; }
+.mk:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.card .num { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--f-mono); color: var(--ink-soft); font-size: .8rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.card .num b { font-size: 2.2rem; line-height: 1; color: var(--mark); font-weight: 600; letter-spacing: 0; }
+.flagbox { aspect-ratio: 4 / 3; width: 100%; max-width: 320px; justify-self: center; border-radius: 4px; overflow: hidden; background: var(--paper); border: 1px solid var(--rule); display: grid; place-items: center; }
+.flagbox img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flagbox .hidden { font-family: var(--f-mono); color: var(--ink-soft); font-size: .85rem; }
+.name { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+.en { font-family: var(--f-mono); color: var(--ink-soft); font-size: .8rem; letter-spacing: .04em; }
+dl { margin: 0; display: grid; gap: 10px; }
+dl div { display: grid; gap: 2px; }
+dt { font-size: .72rem; letter-spacing: .12em; color: var(--accent); font-weight: 700; }
+dd { margin: 0; font-size: .95rem; }
+.veil { border: 1px dashed var(--rule); border-radius: 8px; padding: 22px 12px; text-align: center; color: var(--ink-soft); font-size: .9rem; display: grid; gap: 10px; justify-items: center; }
+.btn { font: inherit; cursor: pointer; border-radius: 8px; padding: 8px 14px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn:focus-visible, nav.regions button:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.nav .btn:last-child { justify-self: end; }
+.learnbtn[aria-pressed="true"] { background: var(--learned); border-color: var(--good); color: var(--ink); }
+.keys { font-size: .74rem; color: var(--ink-soft); text-align: center; }
+.keys kbd { font-family: var(--f-mono); border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; }
+
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.legend button {
+  font: inherit; font-size: .86rem; text-align: left; cursor: pointer; min-width: 0;
+  display: grid; grid-template-columns: 26px 28px minmax(0, 1fr); gap: 6px; align-items: center;
+  background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 8px;
+}
+.legend button .n { font-family: var(--f-mono); font-size: .78rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
+.legend button img { width: 28px; height: 21px; object-fit: cover; border-radius: 2px; border: 1px solid var(--rule); }
+.legend button .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legend button.learned .t::after { content: " ✓"; color: var(--good); }
+.legend button[aria-current="true"] { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
+.section-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.section-h h2 { font-size: .8rem; letter-spacing: .14em; color: var(--ink-soft); margin: 0; font-weight: 700; }
+.linkish { font: inherit; font-size: .8rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1><span data-t="title">国名と国旗の地図帳</span><small>WORLD ATLAS · 197 COUNTRIES</small></h1>
+    <div class="modes">
+      <div class="seg" role="group" aria-label="Language / 言語">
+        <button id="l-ja" aria-pressed="true" lang="ja">日本語</button>
+        <button id="l-en" aria-pressed="false" lang="en">English</button>
+      </div>
+      <div class="seg" role="group" data-t-aria="modeGroup" aria-label="モード">
+        <button id="m-study" aria-pressed="true" data-t="study">見て覚える</button>
+        <button id="m-quiz" aria-pressed="false" data-t="quiz">クイズ</button>
+      </div>
+      <div class="seg" role="group" data-t-aria="orderGroup" aria-label="順番">
+        <button id="o-seq" aria-pressed="true" data-t="seq">番号順</button>
+        <button id="o-rand" aria-pressed="false" data-t="rand">ランダム</button>
+      </div>
+      <label class="chk" id="hideflag-wrap" hidden><input type="checkbox" id="hideflag"> <span data-t="hideFlag">国旗も隠す</span></label>
+    </div>
+  </header>
+
+  <nav class="regions" id="regions" data-t-aria="regionsNav" aria-label="地域"></nav>
+
+  <div class="main">
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="plate">
+        <svg id="map" viewBox="0 0 1000 700" role="img" data-t-aria="mapLabel" aria-label="地域の地図"></svg>
+        <div class="zoomctl">
+          <button id="zin" data-t-aria="zin" aria-label="拡大">+</button>
+          <button id="zout" data-t-aria="zout" aria-label="縮小">−</button>
+          <button id="zreset" data-t-aria="zreset" aria-label="全体表示">⤢</button>
+        </div>
+        <div class="hint" data-t="hint">ドラッグで移動・ホイールで拡大／番号をクリックで選択</div>
+      </div>
+      <div class="section-h">
+        <h2 id="legend-h">この地域の国</h2>
+        <button class="linkish" id="reset-learned" data-t="reset">この地域の「覚えた」をリセット</button>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+const TOPO = /*__TOPO__*/null;
+const FLAGS = /*__FLAGS__*/{};
+const COUNTRIES = /*__COUNTRIES__*/{};
+const REGION_DATA = /*__REGIONS__*/[];
+
+const T = {
+  ja: {
+    title: "国名と国旗の地図帳", study: "見て覚える", quiz: "クイズ", seq: "番号順", rand: "ランダム", hideFlag: "国旗も隠す",
+    modeGroup: "モード", orderGroup: "順番", regionsNav: "地域", mapLabel: "地域の地図", zin: "拡大", zout: "縮小", zreset: "全体表示",
+    hint: "ドラッグで移動・ホイールで拡大／番号をクリックで選択", reset: "この地域の「覚えた」をリセット",
+    legendH: (r, n) => `${r}の国（${n}か国）`, numSuffix: "番", random: "ランダム",
+    flagOf: n => `${n}の国旗`, flagAlt: "国旗", flagHidden: "国旗は答えを見ると表示",
+    capital: "首都", flagOrigin: "国旗の由来", tipH: "覚えるコツ",
+    ask: n => `地図で赤くなっている ${n} 番の国はどこ？`, reveal: "答えを見る", spaceKey: "でも表示",
+    prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
+    keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
+  },
+  en: {
+    title: "Flags & Nations Atlas", study: "Study", quiz: "Quiz", seq: "In order", rand: "Shuffle", hideFlag: "Hide flags too",
+    modeGroup: "Mode", orderGroup: "Order", regionsNav: "Regions", mapLabel: "Map of the region", zin: "Zoom in", zout: "Zoom out", zreset: "Fit region",
+    hint: "Drag to pan, scroll to zoom, click a number to select", reset: "Reset “learned” for this region",
+    legendH: (r, n) => `Countries in ${r} (${n})`, numSuffix: "", random: "shuffled",
+    flagOf: n => `Flag of ${n}`, flagAlt: "Flag", flagHidden: "Flag appears with the answer",
+    capital: "Capital", flagOrigin: "About the flag", tipH: "Memory tip",
+    ask: n => `Which country is No. ${n}, highlighted in red?`, reveal: "Show answer", spaceKey: "also reveals",
+    prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
+    keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
+  },
+};
+// Built from data/regions.json + data/countries.json.
+// list entries: [ISO numeric id, alpha-2, English name, optional label point [lon,lat]]
+const REGIONS = REGION_DATA.map(r => ({
+  key: r.key, names: r.name, bbox: r.bbox,
+  list: r.countries.map(iso => [COUNTRIES[iso].id, iso, COUNTRIES[iso].name.en, COUNTRIES[iso].label_point]),
+}));
+const ALIAS = { "Somaliland": "706", "Kosovo": "XK" };
+// country id -> its home region and number, so clicking a neighbouring country jumps there
+const HOME = new Map();
+REGIONS.forEach(region => region.list.forEach((c, index) => HOME.set(c[0], { region, index })));
+
+// ---------- state ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let learned = new Set(store.get("atlas.learned", []));
+const S = {
+  region: REGIONS.find(r => r.key === location.hash.slice(1)) || REGIONS[store.get("atlas.region", 0)] || REGIONS[0],
+  quiz: store.get("atlas.quiz", false),
+  rand: false,
+  hideFlag: store.get("atlas.hideflag", false),
+  order: [], pos: 0, revealed: false,
+  lang: store.get("atlas.lang", "ja") === "en" ? "en" : "ja",
+};
+const t = () => T[S.lang];
+const regionName = r => r.names[S.lang];
+const countryName = c => COUNTRIES[c[1]].name[S.lang];
+const countryInfo = iso => { const c = COUNTRIES[iso]; return { capital: c.capital[S.lang], flag: c.flag[S.lang], tip: c.tip[S.lang] }; };
+function applyStatic() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-t]").forEach(n => { n.textContent = t()[n.dataset.t]; });
+  document.querySelectorAll("[data-t-aria]").forEach(n => { n.setAttribute("aria-label", t()[n.dataset.tAria]); });
+  document.title = t().title;
+  el("l-ja").setAttribute("aria-pressed", S.lang === "ja");
+  el("l-en").setAttribute("aria-pressed", S.lang === "en");
+}
+
+// ---------- geometry ----------
+const geoms = TOPO.objects.countries.geometries;
+geoms.forEach(g => { if (!g.id && ALIAS[g.properties.name]) g.id = ALIAS[g.properties.name]; else if (ALIAS[g.properties.name]) g.id = ALIAS[g.properties.name]; });
+const world = topojson.feature(TOPO, TOPO.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
+const byId = d3.group(world, f => f.id);
+
+function labelPoint(feats) {
+  let best = null, area = -1;
+  feats.forEach(f => {
+    const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    polys.forEach(c => { const p = { type: "Polygon", coordinates: c }; const a = d3.geoArea(p); if (a > area) { area = a; best = p; } });
+  });
+  return best ? d3.geoCentroid(best) : null;
+}
+
+const svg = d3.select("#map");
+const W = 1000, H = 700;
+const gMap = svg.append("g");
+const gLand = gMap.append("g"), gReg = gMap.append("g");
+const gLead = svg.append("g"), gMk = svg.append("g");
+let projection, path, markers = [];
+let zt = d3.zoomIdentity;
+
+const zoom = d3.zoom().scaleExtent([0.1, 24]).translateExtent([[-6000, -6000], [W + 6000, H + 6000]])
+  .on("zoom", e => { zt = e.transform; gMap.attr("transform", zt); placeMarkers(); });
+svg.call(zoom).on("dblclick.zoom", null);
+document.getElementById("zin").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1.6);
+document.getElementById("zout").onclick = () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.6);
+document.getElementById("zreset").onclick = () => svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+
+function drawRegion() {
+  const r = S.region;
+  const [w, s, e, n] = r.bbox;
+  const cx = (w + e) / 2;
+  const pts = [];
+  for (let i = 0; i <= 8; i++) { const lon = w + (e - w) * i / 8; pts.push([lon, s], [lon, n]); }
+  projection = d3.geoMercator().rotate([-cx, 0]).fitExtent([[24, 24], [W - 24, H - 24]], { type: "MultiPoint", coordinates: pts });
+  path = d3.geoPath(projection);
+  const ids = new Set(r.list.map(c => c[0]));
+  gLand.selectAll("path").data(world.filter(f => !ids.has(f.id))).join("path")
+    .attr("class", f => HOME.has(f.id) ? "land other" : "land").attr("d", path)
+    .on("click", (ev, f) => {
+      const h = HOME.get(f.id); if (!h) return;
+      setRegion(h.region, h.index); goToNumber(h.index);
+    })
+    .selectAll("title").data(f => HOME.has(f.id) ? [f] : []).join("title")
+    .text(f => { const h = HOME.get(f.id); return `${countryName(h.region.list[h.index])} → ${regionName(h.region)}`; });
+  gReg.selectAll("path").data(world.filter(f => ids.has(f.id)), f => f.properties.name)
+    .join("path").attr("class", "c").attr("d", path)
+    .on("click", (ev, f) => { const i = r.list.findIndex(c => c[0] === f.id); if (i >= 0) goToNumber(i); });
+
+  // marker anchors + collision relaxation
+  markers = r.list.map((c, i) => {
+    const feats = byId.get(c[0]) || [];
+    const ll = c[3] || labelPoint(feats);
+    const [x, y] = projection(ll);
+    return { i, iso: c[1], id: c[0], ax: x, ay: y, x, y };
+  });
+  const sim = d3.forceSimulation(markers)
+    .force("x", d3.forceX(d => d.ax).strength(0.35))
+    .force("y", d3.forceY(d => d.ay).strength(0.35))
+    .force("c", d3.forceCollide(16.5).strength(1))
+    .stop();
+  for (let k = 0; k < 220; k++) sim.tick();
+  markers.forEach(m => { m.ox = m.x - m.ax; m.oy = m.y - m.ay; });
+
+  gLead.selectAll("line").data(markers).join("line").attr("class", "lead");
+  const mk = gMk.selectAll("g.mk").data(markers, d => d.iso).join(enter => {
+    const g = enter.append("g").attr("class", "mk").attr("tabindex", 0).attr("role", "button");
+    g.append("circle").attr("r", 14);
+    g.append("text");
+    return g;
+  });
+  mk.attr("aria-label", d => t().markerLabel(d.i + 1)).on("click", (ev, d) => goToNumber(d.i))
+    .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); goToNumber(d.i); } });
+  mk.select("text").text(d => d.i + 1);
+  svg.call(zoom.transform, d3.zoomIdentity);
+  placeMarkers();
+}
+
+function placeMarkers() {
+  const k = Math.max(zt.k, 1);
+  markers.forEach(m => {
+    const [sx, sy] = zt.apply([m.ax, m.ay]);
+    m.sx = sx; m.sy = sy; m.px = sx + m.ox / k; m.py = sy + m.oy / k;
+  });
+  gMk.selectAll("g.mk").attr("transform", d => `translate(${d.px},${d.py})`);
+  gLead.selectAll("line").attr("x1", d => d.sx).attr("y1", d => d.sy).attr("x2", d => d.px).attr("y2", d => d.py)
+    .attr("visibility", d => Math.hypot(d.px - d.sx, d.py - d.sy) > 5 ? "visible" : "hidden");
+}
+
+// ---------- UI ----------
+const flagSrc = iso => FLAGS[iso] ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(FLAGS[iso]) : "";
+const el = (id) => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function renderTabs() {
+  el("regions").innerHTML = REGIONS.map((r, i) => {
+    const done = r.list.filter(c => learned.has(c[1])).length;
+    return `<button data-i="${i}" aria-current="${r === S.region}">${esc(regionName(r))}<span class="cnt">${done}/${r.list.length}</span></button>`;
+  }).join("");
+  el("regions").querySelectorAll("button").forEach(b => b.onclick = () => setRegion(REGIONS[+b.dataset.i]));
+}
+
+function renderLegend() {
+  const r = S.region;
+  el("legend-h").textContent = t().legendH(regionName(r), r.list.length);
+  el("legend").innerHTML = r.list.map((c, i) => {
+    const shown = !S.quiz || learned.has(c[1]);
+    const cur = S.order[S.pos] === i;
+    return `<button data-i="${i}" class="${learned.has(c[1]) ? "learned" : ""}" aria-current="${cur}">
+      <span class="n">${i + 1}</span>${S.quiz && S.hideFlag && !shown ? `<span></span>` : `<img alt="" src="${flagSrc(c[1])}">`}
+      <span class="t">${shown ? esc(countryName(c)) : "？"}</span></button>`;
+  }).join("");
+  el("legend").querySelectorAll("button").forEach(b => b.onclick = () => goToNumber(+b.dataset.i));
+}
+
+function renderCard() {
+  const r = S.region, i = S.order[S.pos], c = r.list[i], iso = c[1];
+  const info = countryInfo(iso), L = t(), name = countryName(c);
+  const sub = COUNTRIES[iso].name[S.lang === "en" ? "ja" : "en"];
+  const show = !S.quiz || S.revealed;
+  const flagShown = !(S.quiz && S.hideFlag && !S.revealed);
+  const isL = learned.has(iso);
+  el("card").innerHTML = `
+    <div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span><span>${S.pos + 1} / ${r.list.length}${S.rand ? "　" + L.random : ""}</span></div>
+    <div class="flagbox">${flagShown ? `<img alt="${show ? esc(L.flagOf(name)) : L.flagAlt}" src="${flagSrc(iso)}">` : `<span class="hidden">${L.flagHidden}</span>`}</div>
+    ${show ? `
+      <div><h2 class="name">${esc(name)}</h2><div class="en">${esc(sub)}</div></div>
+      <dl>
+        <div><dt>${L.capital}</dt><dd>${esc(info.capital || "—")}</dd></div>
+        <div><dt>${L.flagOrigin}</dt><dd>${esc(info.flag || "—")}</dd></div>
+        <div><dt>${L.tipH}</dt><dd>${esc(info.tip || "—")}</dd></div>
+      </dl>` : `
+      <div class="veil">${L.ask(i + 1)}<button class="btn primary" id="reveal">${L.reveal}</button><span class="keys"><kbd>Space</kbd> ${L.spaceKey}</span></div>`}
+    <div class="nav">
+      <button class="btn" id="prev">${L.prev}</button>
+      <button class="btn learnbtn" id="learn" aria-pressed="${isL}">${isL ? L.learned : L.learn}</button>
+      <button class="btn primary" id="next">${L.next}</button>
+    </div>
+    <div class="keys">${L.keys}</div>`;
+  el("prev").onclick = () => step(-1);
+  el("next").onclick = () => step(1);
+  el("learn").onclick = toggleLearned;
+  const rv = el("reveal"); if (rv) rv.onclick = reveal;
+
+  gReg.selectAll("path.c").classed("cur", f => f.id === c[0]).classed("learned", f => { const e = r.list.find(x => x[0] === f.id); return e && learned.has(e[1]); });
+  gMk.selectAll("g.mk").classed("cur", d => d.i === i).classed("learned", d => learned.has(d.iso));
+  gMk.selectAll("g.mk").filter(d => d.i === i).raise();
+}
+
+function renderAll() { renderTabs(); renderLegend(); renderCard(); }
+
+function buildOrder() {
+  const n = S.region.list.length;
+  S.order = d3.range(n);
+  if (S.rand) d3.shuffle(S.order);
+  S.pos = 0; S.revealed = false;
+}
+// focusIndex: country to centre on after switching; otherwise the new region's centre.
+// The on-screen map scale carries over from the previous region (⤢ refits the region).
+function setRegion(r, focusIndex) {
+  const prevScale = projection ? projection.scale() * zt.k : null;
+  S.region = r; store.set("atlas.region", REGIONS.indexOf(r));
+  try { history.replaceState(null, "", "#" + r.key); } catch (e) {}
+  buildOrder(); drawRegion();
+  if (prevScale) {
+    const [k0, k1] = zoom.scaleExtent();
+    const k = Math.min(k1, Math.max(k0, prevScale / projection.scale()));
+    const m = focusIndex != null ? markers[focusIndex] : null;
+    const [fx, fy] = m ? [m.ax, m.ay] : [W / 2, H / 2];
+    svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * fx, H / 2 - k * fy).scale(k));
+  }
+  renderAll();
+}
+function step(d) {
+  const n = S.order.length;
+  S.pos = (S.pos + d + n) % n; S.revealed = false;
+  renderLegend(); renderCard();
+}
+function goToNumber(i) { S.pos = S.order.indexOf(i); S.revealed = false; renderLegend(); renderCard(); }
+function reveal() { S.revealed = true; renderCard(); }
+function toggleLearned() {
+  const iso = S.region.list[S.order[S.pos]][1];
+  learned.has(iso) ? learned.delete(iso) : learned.add(iso);
+  store.set("atlas.learned", [...learned]);
+  renderAll();
+}
+function setPressed() {
+  el("m-study").setAttribute("aria-pressed", !S.quiz); el("m-quiz").setAttribute("aria-pressed", S.quiz);
+  el("o-seq").setAttribute("aria-pressed", !S.rand); el("o-rand").setAttribute("aria-pressed", S.rand);
+  el("hideflag-wrap").hidden = !S.quiz; el("hideflag").checked = S.hideFlag;
+}
+el("m-study").onclick = () => { S.quiz = false; store.set("atlas.quiz", false); S.revealed = false; setPressed(); renderAll(); };
+el("m-quiz").onclick = () => { S.quiz = true; store.set("atlas.quiz", true); S.revealed = false; setPressed(); renderAll(); };
+el("o-seq").onclick = () => { S.rand = false; buildOrder(); setPressed(); renderAll(); };
+el("o-rand").onclick = () => { S.rand = true; buildOrder(); setPressed(); renderAll(); };
+el("hideflag").onchange = e => { S.hideFlag = e.target.checked; store.set("atlas.hideflag", S.hideFlag); renderAll(); };
+el("reset-learned").onclick = () => { S.region.list.forEach(c => learned.delete(c[1])); store.set("atlas.learned", [...learned]); renderAll(); };
+
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if ((e.key === " " || e.key === "Enter") && S.quiz && !S.revealed && !e.target.closest("button, .mk")) { e.preventDefault(); reveal(); }
+  else if (e.key === "l" || e.key === "L") toggleLearned();
+});
+window.addEventListener("hashchange", () => { const r = REGIONS.find(r => r.key === location.hash.slice(1)); if (r && r !== S.region) setRegion(r); });
+
+function setLang(lang) {
+  S.lang = lang; store.set("atlas.lang", lang);
+  applyStatic(); renderAll();
+  gMk.selectAll("g.mk").attr("aria-label", d => t().markerLabel(d.i + 1));
+  gLand.selectAll("path title").text(f => { const h = HOME.get(f.id); return `${countryName(h.region.list[h.index])} → ${regionName(h.region)}`; });
+}
+el("l-ja").onclick = () => setLang("ja");
+el("l-en").onclick = () => setLang("en");
+
+applyStatic();
+setPressed();
+setRegion(S.region);
+</script>

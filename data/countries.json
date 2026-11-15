@@ -1,0 +1,3836 @@
+{
+  "mn": {
+    "id": "496",
+    "name": {
+      "ja": "モンゴル",
+      "en": "Mongolia"
+    },
+    "capital": {
+      "ja": "ウランバートル",
+      "en": "Ulaanbaatar"
+    },
+    "flag": {
+      "ja": "赤・青・赤の縦三分割で、左の赤に民族の象徴ソヨンボを描く。青は永遠の青空、赤は進歩と繁栄を表すとされる。",
+      "en": "Red, blue, red vertical thirds, with the national Soyombo symbol on the left red band. Blue is said to stand for the eternal sky, red for progress and prosperity."
+    },
+    "tip": {
+      "ja": "ロシアと中国に挟まれた内陸国。大相撲で活躍する力士の出身国としても有名。",
+      "en": "A landlocked country squeezed between Russia and China. Also famous as the homeland of many top sumo wrestlers."
+    }
+  },
+  "cn": {
+    "id": "156",
+    "name": {
+      "ja": "中国",
+      "en": "China"
+    },
+    "capital": {
+      "ja": "北京",
+      "en": "Beijing"
+    },
+    "flag": {
+      "ja": "五星紅旗。赤地に大きな星は共産党、4つの小さな星は労働者・農民などの人民を表すとされる。",
+      "en": "The Five-star Red Flag. On red, the large star is said to stand for the Communist Party and the four small stars for the people, such as workers and peasants."
+    },
+    "tip": {
+      "ja": "国土は日本の約25倍、人口も世界有数。万里の長城やパンダで有名。",
+      "en": "About 25 times the size of Japan, with one of the world's largest populations. Famous for the Great Wall and pandas."
+    }
+  },
+  "kp": {
+    "id": "408",
+    "name": {
+      "ja": "北朝鮮",
+      "en": "North Korea"
+    },
+    "capital": {
+      "ja": "平壌",
+      "en": "Pyongyang"
+    },
+    "flag": {
+      "ja": "青・白・赤の横帯で、中央の赤地の旗竿寄りに白い円と赤い星。赤い星は共産主義を象徴する。",
+      "en": "Blue, white and red horizontal bands, with a white disc and red star toward the hoist on the central red band. The red star symbolizes communism."
+    },
+    "tip": {
+      "ja": "朝鮮半島の北半分。正式名は朝鮮民主主義人民共和国。韓国とは北緯38度線付近の軍事境界線で接する。",
+      "en": "The northern half of the Korean Peninsula; officially the DPRK. It borders South Korea along a demarcation line near the 38th parallel."
+    }
+  },
+  "kr": {
+    "id": "410",
+    "name": {
+      "ja": "韓国",
+      "en": "South Korea"
+    },
+    "capital": {
+      "ja": "ソウル",
+      "en": "Seoul"
+    },
+    "flag": {
+      "ja": "太極旗。白地は平和、中央の赤青の円は陰陽の調和、四隅の黒い卦は天・地・水・火を表す。",
+      "en": "The Taegukgi. White stands for peace, the red-blue circle for yin-yang harmony, and the four black trigrams for heaven, earth, water and fire."
+    },
+    "tip": {
+      "ja": "朝鮮半島の南半分。キムチやK-POPで有名。「ソウル」は都を意味する固有語と言われる。",
+      "en": "The southern half of the Korean Peninsula, famous for kimchi and K-pop. \"Seoul\" is said to be a native Korean word meaning \"capital\"."
+    }
+  },
+  "jp": {
+    "id": "392",
+    "label_point": [138, 36.3],
+    "name": {
+      "ja": "日本",
+      "en": "Japan"
+    },
+    "capital": {
+      "ja": "東京",
+      "en": "Tokyo"
+    },
+    "flag": {
+      "ja": "日章旗（日の丸）。白地に赤い円で太陽を表す。1999年の国旗国歌法で正式に国旗と定められた。",
+      "en": "The Hinomaru: a red disc on white representing the sun. Officially made the national flag by a 1999 law."
+    },
+    "tip": {
+      "ja": "ユーラシア大陸の東に弓なりに連なる島国。国名は「日の本（太陽の昇るところ）」に由来する。",
+      "en": "An island nation arcing off the east of Eurasia. Its name comes from \"origin of the sun\" (where the sun rises)."
+    }
+  },
+  "tw": {
+    "id": "158",
+    "name": {
+      "ja": "台湾",
+      "en": "Taiwan"
+    },
+    "capital": {
+      "ja": "台北",
+      "en": "Taipei"
+    },
+    "flag": {
+      "ja": "赤地の左上の青い長方形に白い太陽を描く「青天白日満地紅旗」。青・白・赤は自由・平等・博愛を表すとされる。",
+      "en": "\"Blue Sky, White Sun, and a Wholly Red Earth\": red with a white sun in a blue canton. Blue, white and red are said to mean liberty, equality and fraternity."
+    },
+    "tip": {
+      "ja": "中国大陸の南東、台湾海峡を隔てた島。サツマイモの形にたとえられる。タピオカミルクティー発祥の地として有名。",
+      "en": "An island across the Taiwan Strait, southeast of mainland China, likened to a sweet potato in shape. Famous as the birthplace of bubble tea."
+    }
+  },
+  "mm": {
+    "id": "104",
+    "name": {
+      "ja": "ミャンマー",
+      "en": "Myanmar"
+    },
+    "capital": {
+      "ja": "ネピドー",
+      "en": "Naypyidaw"
+    },
+    "flag": {
+      "ja": "黄・緑・赤の横三色の中央に白い大きな星。黄は団結、緑は平和、赤は勇気、星は連邦の統一を表す。",
+      "en": "Yellow, green, red horizontal stripes with a large white star. Yellow is solidarity, green peace, red courage, and the star the unity of the union."
+    },
+    "tip": {
+      "ja": "旧称ビルマ。2006年に首都をヤンゴンからネピドーへ移した。黄金の仏塔シュエダゴン・パゴダが有名。",
+      "en": "Formerly Burma. Moved its capital from Yangon to Naypyidaw in 2006. Famous for the golden Shwedagon Pagoda."
+    }
+  },
+  "th": {
+    "id": "764",
+    "label_point": [101, 15.5],
+    "name": {
+      "ja": "タイ",
+      "en": "Thailand"
+    },
+    "capital": {
+      "ja": "バンコク",
+      "en": "Bangkok"
+    },
+    "flag": {
+      "ja": "赤・白・青・白・赤の横縞で中央の青が太い。赤は国民、白は仏教、青は国王を表す。",
+      "en": "Red, white, blue, white, red horizontal stripes, the blue one thickest. Red is the nation, white Buddhism, blue the monarchy."
+    },
+    "tip": {
+      "ja": "東南アジアで唯一植民地化されなかった国。地図では象の頭の形と言われる。コスタリカ国旗とは色の並びが逆。",
+      "en": "The only Southeast Asian country never colonized. Its map is said to look like an elephant's head. Its flag reverses Costa Rica's color order."
+    }
+  },
+  "la": {
+    "id": "418",
+    "label_point": [102.5, 19.8],
+    "name": {
+      "ja": "ラオス",
+      "en": "Laos"
+    },
+    "capital": {
+      "ja": "ビエンチャン",
+      "en": "Vientiane"
+    },
+    "flag": {
+      "ja": "赤・青・赤の横帯で中央の青に白い円。白い円はメコン川に昇る満月を表すと言われる。",
+      "en": "Red, blue, red horizontal bands with a white disc on the blue, said to be a full moon rising over the Mekong."
+    },
+    "tip": {
+      "ja": "東南アジア唯一の内陸国。メコン川が多くの区間でタイとの国境になっている。",
+      "en": "Southeast Asia's only landlocked country. The Mekong River forms much of its border with Thailand."
+    }
+  },
+  "vn": {
+    "id": "704",
+    "label_point": [108, 14.2],
+    "name": {
+      "ja": "ベトナム",
+      "en": "Vietnam"
+    },
+    "capital": {
+      "ja": "ハノイ",
+      "en": "Hanoi"
+    },
+    "flag": {
+      "ja": "赤地に黄色い星（金星紅旗）。赤は革命、星の5つの角は労働者・農民・兵士・知識人・青年を表す。",
+      "en": "A yellow star on red. Red is revolution; the star's five points stand for workers, farmers, soldiers, intellectuals and youth."
+    },
+    "tip": {
+      "ja": "S字形に細長い国。北部の首都ハノイと南部の最大都市ホーチミンを混同しないよう注意。フォーが名物。",
+      "en": "A long, S-shaped country. Don't confuse the capital Hanoi (north) with the largest city, Ho Chi Minh City (south). Known for pho."
+    }
+  },
+  "kh": {
+    "id": "116",
+    "name": {
+      "ja": "カンボジア",
+      "en": "Cambodia"
+    },
+    "capital": {
+      "ja": "プノンペン",
+      "en": "Phnom Penh"
+    },
+    "flag": {
+      "ja": "青・赤・青の横帯の中央にアンコール・ワットを白く描く。建物を描いた国旗は世界でも珍しい。",
+      "en": "Blue, red, blue horizontal bands with Angkor Wat drawn in white in the center. A building on a national flag is rare."
+    },
+    "tip": {
+      "ja": "アンコール・ワットの国。国の中央に東南アジア最大の湖トンレサップ湖がある。",
+      "en": "Home of Angkor Wat. Tonle Sap, Southeast Asia's largest lake, lies in the middle of the country."
+    }
+  },
+  "my": {
+    "id": "458",
+    "label_point": [102, 4.3],
+    "name": {
+      "ja": "マレーシア",
+      "en": "Malaysia"
+    },
+    "capital": {
+      "ja": "クアラルンプール",
+      "en": "Kuala Lumpur"
+    },
+    "flag": {
+      "ja": "赤白14本の横縞と、左上の青地に黄色い三日月と14の光条の星。14は13州と連邦政府を表す。",
+      "en": "14 red and white stripes, with a yellow crescent and 14-point star on a blue canton. 14 stands for the 13 states plus the federal government."
+    },
+    "tip": {
+      "ja": "マレー半島南部とボルネオ島北部の2地域からなる。国旗は米国旗に似るが、三日月と星で見分けられる。",
+      "en": "Made up of the southern Malay Peninsula and northern Borneo. Its flag resembles the US flag but has a crescent and star."
+    }
+  },
+  "sg": {
+    "id": "702",
+    "label_point": [103.82, 1.35],
+    "name": {
+      "ja": "シンガポール",
+      "en": "Singapore"
+    },
+    "capital": {
+      "ja": "シンガポール",
+      "en": "Singapore"
+    },
+    "flag": {
+      "ja": "上が赤、下が白で、左上に白い三日月と5つの星。星は民主・平和・進歩・正義・平等を表す。",
+      "en": "Red over white, with a white crescent and five stars at upper left. The stars stand for democracy, peace, progress, justice and equality."
+    },
+    "tip": {
+      "ja": "マレー半島南端の都市国家。国名はサンスクリット語の「ライオンの町」に由来し、マーライオンが有名。",
+      "en": "A city-state at the tip of the Malay Peninsula. Its name comes from Sanskrit for \"Lion City\", hence the famous Merlion."
+    }
+  },
+  "bn": {
+    "id": "096",
+    "label_point": [114.7, 4.5],
+    "name": {
+      "ja": "ブルネイ",
+      "en": "Brunei"
+    },
+    "capital": {
+      "ja": "バンダルスリブガワン",
+      "en": "Bandar Seri Begawan"
+    },
+    "flag": {
+      "ja": "黄地に白と黒の斜めの帯、中央に赤い国章。黄はスルタン（国王）を象徴する色。",
+      "en": "Yellow with diagonal white and black bands and a red national emblem in the center. Yellow is the color of the Sultan."
+    },
+    "tip": {
+      "ja": "ボルネオ島北部の小国で、マレーシアに囲まれ国土が2つに分かれている。石油と天然ガスで豊かな国。",
+      "en": "A small country on northern Borneo, surrounded by Malaysia and split into two parts. Wealthy from oil and natural gas."
+    }
+  },
+  "ph": {
+    "id": "608",
+    "label_point": [121, 15.5],
+    "name": {
+      "ja": "フィリピン",
+      "en": "Philippines"
+    },
+    "capital": {
+      "ja": "マニラ",
+      "en": "Manila"
+    },
+    "flag": {
+      "ja": "上が青、下が赤で、左に白い三角形と黄色い太陽、3つの星。戦時は赤を上にして掲げる。",
+      "en": "Blue over red, with a white triangle bearing a yellow sun and three stars. In wartime it is flown with red on top."
+    },
+    "tip": {
+      "ja": "7000以上の島からなる島国。国名はスペイン王フェリペ2世に由来する。",
+      "en": "An archipelago of over 7,000 islands, named after King Philip II of Spain."
+    }
+  },
+  "id": {
+    "id": "360",
+    "label_point": [113.5, -1.5],
+    "name": {
+      "ja": "インドネシア",
+      "en": "Indonesia"
+    },
+    "capital": {
+      "ja": "ジャカルタ",
+      "en": "Jakarta"
+    },
+    "flag": {
+      "ja": "上が赤、下が白の二色旗。赤は勇気、白は純潔を表す。モナコ国旗とほぼ同じで縦横比が異なる。",
+      "en": "Red over white. Red is courage, white purity. Almost identical to Monaco's flag except for its proportions."
+    },
+    "tip": {
+      "ja": "1万以上の島からなる世界最大の島国。首都をカリマンタン島のヌサンタラへ移す計画が進む。",
+      "en": "The world's largest archipelagic country, with over 10,000 islands. Plans are underway to move the capital to Nusantara on Borneo (Kalimantan)."
+    }
+  },
+  "tl": {
+    "id": "626",
+    "label_point": [125.8, -8.8],
+    "name": {
+      "ja": "東ティモール",
+      "en": "Timor-Leste"
+    },
+    "capital": {
+      "ja": "ディリ",
+      "en": "Dili"
+    },
+    "flag": {
+      "ja": "赤地に黄と黒の三角形を重ね、黒の中に白い星。黄は植民地支配の跡、黒は克服すべき困難、星は希望を表す。",
+      "en": "Red with overlapping yellow and black triangles and a white star in the black. Yellow is colonial traces, black hardships to overcome, the star hope."
+    },
+    "tip": {
+      "ja": "ティモール島の東半分などからなり、西半分はインドネシア領。2002年に独立した21世紀最初の独立国。",
+      "en": "Mainly the eastern half of Timor; the western half belongs to Indonesia. Independent in 2002, the first new country of the 21st century."
+    }
+  },
+  "af": {
+    "id": "004",
+    "name": {
+      "ja": "アフガニスタン",
+      "en": "Afghanistan"
+    },
+    "capital": {
+      "ja": "カブール",
+      "en": "Kabul"
+    },
+    "flag": {
+      "ja": "黒・赤・緑の縦三色に国章の旗が国連などで使われるが、2021年以降タリバンは白地に信仰告白の旗を用いる。",
+      "en": "A black-red-green vertical tricolor with emblem is used at the UN and elsewhere, but since 2021 the Taliban use a white flag with the Shahada."
+    },
+    "tip": {
+      "ja": "海のない内陸国で「文明の十字路」と呼ばれる。首都カブールは標高約1800mの高地にある。",
+      "en": "A landlocked country called the \"crossroads of civilizations\". Kabul sits on a high plateau about 1,800 m above sea level."
+    }
+  },
+  "pk": {
+    "id": "586",
+    "name": {
+      "ja": "パキスタン",
+      "en": "Pakistan"
+    },
+    "capital": {
+      "ja": "イスラマバード",
+      "en": "Islamabad"
+    },
+    "flag": {
+      "ja": "緑地に白い三日月と星、旗竿側に白い縦帯。緑はイスラム教徒、白は宗教的少数派を表す。",
+      "en": "Green with a white crescent and star and a white vertical band at the hoist. Green is Muslims, white religious minorities."
+    },
+    "tip": {
+      "ja": "国名は「清らかな国」の意味とされる。最大都市はカラチだが首都はイスラマバードなので注意。",
+      "en": "Its name is said to mean \"land of the pure\". The largest city is Karachi, but the capital is Islamabad."
+    }
+  },
+  "in": {
+    "id": "356",
+    "label_point": [78.5, 22],
+    "name": {
+      "ja": "インド",
+      "en": "India"
+    },
+    "capital": {
+      "ja": "ニューデリー",
+      "en": "New Delhi"
+    },
+    "flag": {
+      "ja": "サフラン色・白・緑の横三色で、中央に紺色の法輪（アショーカ・チャクラ）。法輪は24本の輻を持つ。",
+      "en": "Saffron, white and green horizontal stripes with a navy Ashoka Chakra (wheel with 24 spokes) in the center."
+    },
+    "tip": {
+      "ja": "逆三角形の半島が特徴。2023年に人口で中国を抜き世界一になったとされる。ガンジス川とカレーの国。",
+      "en": "Known for its inverted-triangle peninsula. Reportedly overtook China as the most populous country in 2023. Land of the Ganges and curry."
+    }
+  },
+  "np": {
+    "id": "524",
+    "name": {
+      "ja": "ネパール",
+      "en": "Nepal"
+    },
+    "capital": {
+      "ja": "カトマンズ",
+      "en": "Kathmandu"
+    },
+    "flag": {
+      "ja": "2つの三角形を重ねた世界唯一の非長方形の国旗。上に月、下に太陽を描き、ヒマラヤの山々を表すとも言われる。",
+      "en": "The world's only non-rectangular national flag: two stacked pennants with a moon above and sun below, sometimes said to represent the Himalayas."
+    },
+    "tip": {
+      "ja": "中国とインドに挟まれたヒマラヤの内陸国。中国との国境に世界最高峰エベレストがある。",
+      "en": "A landlocked Himalayan country between China and India. Mount Everest, the world's highest peak, lies on its border with China."
+    }
+  },
+  "bt": {
+    "id": "064",
+    "name": {
+      "ja": "ブータン",
+      "en": "Bhutan"
+    },
+    "capital": {
+      "ja": "ティンプー",
+      "en": "Thimphu"
+    },
+    "flag": {
+      "ja": "対角線で黄とオレンジに分け、中央に白い龍。黄は国王の権威、オレンジは仏教、龍は「雷龍の国」を表す。",
+      "en": "Split diagonally into yellow and orange with a white dragon. Yellow is royal authority, orange Buddhism, the dragon the \"Land of the Thunder Dragon\"."
+    },
+    "tip": {
+      "ja": "ヒマラヤ山中の仏教国。国民総幸福量（GNH）を重視する国として知られる。",
+      "en": "A Buddhist kingdom in the Himalayas, known for prioritizing Gross National Happiness (GNH)."
+    }
+  },
+  "bd": {
+    "id": "050",
+    "name": {
+      "ja": "バングラデシュ",
+      "en": "Bangladesh"
+    },
+    "capital": {
+      "ja": "ダッカ",
+      "en": "Dhaka"
+    },
+    "flag": {
+      "ja": "緑地にやや旗竿寄りの赤い円。緑は大地、赤は昇る太陽と独立戦争で流れた血を表す。日の丸に似ている。",
+      "en": "Green with a red disc set slightly toward the hoist. Green is the land, red the rising sun and the blood of the independence war. Resembles Japan's flag."
+    },
+    "tip": {
+      "ja": "インドにほぼ囲まれ、ガンジス川などの大河の河口に広がる。人口密度が非常に高い国。",
+      "en": "Almost surrounded by India, spread over the delta of great rivers like the Ganges. One of the most densely populated countries."
+    }
+  },
+  "lk": {
+    "id": "144",
+    "name": {
+      "ja": "スリランカ",
+      "en": "Sri Lanka"
+    },
+    "capital": {
+      "ja": "スリジャヤワルダナプラコッテ",
+      "en": "Sri Jayawardenepura Kotte"
+    },
+    "flag": {
+      "ja": "剣を持つライオンと四隅の菩提樹の葉、旗竿側に緑とオレンジの縦帯。ライオンはシンハラ人、緑と橙は少数派を表す。",
+      "en": "A lion holding a sword with bodhi leaves in the corners, plus green and orange stripes at the hoist. The lion is the Sinhalese; green and orange are minorities."
+    },
+    "tip": {
+      "ja": "インド南東の涙の形をした島で「インド洋の真珠」とも。旧称セイロンで紅茶が有名。最大都市はコロンボ。",
+      "en": "A teardrop-shaped island southeast of India, the \"Pearl of the Indian Ocean\". Formerly Ceylon, famous for tea. Largest city: Colombo."
+    }
+  },
+  "mv": {
+    "id": "462",
+    "label_point": [73.5, 3.2],
+    "name": {
+      "ja": "モルディブ",
+      "en": "Maldives"
+    },
+    "capital": {
+      "ja": "マレ",
+      "en": "Malé"
+    },
+    "flag": {
+      "ja": "赤地に緑の長方形、中に白い三日月。赤は独立の犠牲、緑は平和と繁栄、三日月はイスラム教を表す。",
+      "en": "Red with a green rectangle holding a white crescent. Red is sacrifice for independence, green peace and prosperity, the crescent Islam."
+    },
+    "tip": {
+      "ja": "インド洋に浮かぶ約1200の島々からなる。海抜が低く、海面上昇の影響が懸念されている。",
+      "en": "About 1,200 islands in the Indian Ocean. Very low-lying, so rising sea levels are a major concern."
+    }
+  },
+  "ge": {
+    "id": "268",
+    "name": {
+      "ja": "ジョージア",
+      "en": "Georgia"
+    },
+    "capital": {
+      "ja": "トビリシ",
+      "en": "Tbilisi"
+    },
+    "flag": {
+      "ja": "白地に赤い大きな十字、4つの区画に小さな赤い十字。「5つの十字の旗」と呼ばれる。",
+      "en": "White with a large red cross and a small red cross in each quarter, known as the \"Five Cross Flag\"."
+    },
+    "tip": {
+      "ja": "黒海の東岸の国。日本では2015年に呼称をグルジアから変更した。ワイン発祥の地の一つとされる。",
+      "en": "On the eastern shore of the Black Sea. Japan switched from the name \"Gruzia\" to \"Georgia\" in 2015. Said to be one of wine's birthplaces."
+    }
+  },
+  "am": {
+    "id": "051",
+    "name": {
+      "ja": "アルメニア",
+      "en": "Armenia"
+    },
+    "capital": {
+      "ja": "エレバン",
+      "en": "Yerevan"
+    },
+    "flag": {
+      "ja": "赤・青・オレンジの横三色。赤は流された血、青は空、オレンジは勇気と勤勉を表すとされる。",
+      "en": "Red, blue and orange horizontal stripes. Red is said to be blood shed, blue the sky, orange courage and hard work."
+    },
+    "tip": {
+      "ja": "世界で初めてキリスト教を国教とした国とされる。国境の外にあるアララト山が民族の象徴。",
+      "en": "Said to be the first country to adopt Christianity as its state religion. Mount Ararat, just over the border, is a national symbol."
+    }
+  },
+  "az": {
+    "id": "031",
+    "label_point": [48, 40.3],
+    "name": {
+      "ja": "アゼルバイジャン",
+      "en": "Azerbaijan"
+    },
+    "capital": {
+      "ja": "バクー",
+      "en": "Baku"
+    },
+    "flag": {
+      "ja": "青・赤・緑の横三色で中央に白い三日月と八角星。青はテュルク系、赤は進歩、緑はイスラムを表す。",
+      "en": "Blue, red, green horizontal stripes with a white crescent and eight-pointed star. Blue is Turkic heritage, red progress, green Islam."
+    },
+    "tip": {
+      "ja": "カスピ海西岸の産油国で「火の国」と呼ばれる。アルメニアを挟んだ西に飛び地ナヒチェバンがある。",
+      "en": "An oil-producing \"Land of Fire\" on the west coast of the Caspian. Its exclave Nakhchivan lies to the west, beyond Armenia."
+    }
+  },
+  "kz": {
+    "id": "398",
+    "name": {
+      "ja": "カザフスタン",
+      "en": "Kazakhstan"
+    },
+    "capital": {
+      "ja": "アスタナ",
+      "en": "Astana"
+    },
+    "flag": {
+      "ja": "水色地に金色の太陽と飛ぶ鷲、旗竿側に伝統文様。水色は空と諸民族の調和を表すとされる。",
+      "en": "Sky blue with a golden sun and soaring eagle, plus a traditional ornament at the hoist. Blue is said to stand for the sky and harmony among peoples."
+    },
+    "tip": {
+      "ja": "世界最大の内陸国。首都アスタナは一時「ヌルスルタン」と呼ばれた。バイコヌール宇宙基地がある。",
+      "en": "The world's largest landlocked country. Astana was briefly called \"Nur-Sultan\". Home of the Baikonur Cosmodrome."
+    }
+  },
+  "tm": {
+    "id": "795",
+    "name": {
+      "ja": "トルクメニスタン",
+      "en": "Turkmenistan"
+    },
+    "capital": {
+      "ja": "アシガバート",
+      "en": "Ashgabat"
+    },
+    "flag": {
+      "ja": "緑地の旗竿側に5つの絨毯文様を並べた縦帯、白い三日月と5つの星。絨毯は伝統工芸を表す。",
+      "en": "Green with a vertical stripe of five carpet patterns at the hoist, a white crescent and five stars. The carpets represent traditional craft."
+    },
+    "tip": {
+      "ja": "国土の大半はカラクム砂漠。燃え続けるガスクレーター「地獄の門」が有名。",
+      "en": "Mostly covered by the Karakum Desert. Famous for the ever-burning gas crater, the \"Door to Hell\"."
+    }
+  },
+  "uz": {
+    "id": "860",
+    "label_point": [63.5, 41.5],
+    "name": {
+      "ja": "ウズベキスタン",
+      "en": "Uzbekistan"
+    },
+    "capital": {
+      "ja": "タシケント",
+      "en": "Tashkent"
+    },
+    "flag": {
+      "ja": "青・白・緑の横三色を赤い細線で区切り、左上に白い三日月と12の星を描く。",
+      "en": "Blue, white and green horizontal stripes separated by thin red lines, with a white crescent and 12 stars at upper left."
+    },
+    "tip": {
+      "ja": "隣国もすべて内陸国の「二重内陸国」（他はリヒテンシュタインのみ）。サマルカンドはシルクロードの要衝。",
+      "en": "A \"doubly landlocked\" country, surrounded only by landlocked states (the other is Liechtenstein). Samarkand was a key Silk Road hub."
+    }
+  },
+  "kg": {
+    "id": "417",
+    "name": {
+      "ja": "キルギス",
+      "en": "Kyrgyzstan"
+    },
+    "capital": {
+      "ja": "ビシュケク",
+      "en": "Bishkek"
+    },
+    "flag": {
+      "ja": "赤地に40本の光を放つ黄色い太陽、中に遊牧民の住居ユルトの天窓。40は伝説の40部族を表す。",
+      "en": "Red with a yellow sun of 40 rays enclosing the crown of a yurt. The 40 rays stand for the 40 legendary tribes."
+    },
+    "tip": {
+      "ja": "天山山脈の山国で、高山湖イシク・クル湖が有名。日本人と顔立ちが似ていると言われる。",
+      "en": "A mountainous Tian Shan country famous for the alpine lake Issyk-Kul. Its people are said to look similar to Japanese people."
+    }
+  },
+  "tj": {
+    "id": "762",
+    "label_point": [71, 38.7],
+    "name": {
+      "ja": "タジキスタン",
+      "en": "Tajikistan"
+    },
+    "capital": {
+      "ja": "ドゥシャンベ",
+      "en": "Dushanbe"
+    },
+    "flag": {
+      "ja": "赤・白・緑の横三色で、太い白帯の中央に王冠と7つの星を描く。",
+      "en": "Red, white and green horizontal stripes, with a crown and seven stars in the center of the wide white band."
+    },
+    "tip": {
+      "ja": "国土の大半が山地でパミール高原がある。首都ドゥシャンベは「月曜日」の意味で、月曜市に由来する。",
+      "en": "Mostly mountains, including the Pamirs. \"Dushanbe\" means \"Monday\", after a Monday market held there."
+    }
+  },
+  "tr": {
+    "id": "792",
+    "name": {
+      "ja": "トルコ",
+      "en": "Turkey"
+    },
+    "capital": {
+      "ja": "アンカラ",
+      "en": "Ankara"
+    },
+    "flag": {
+      "ja": "赤地に白い三日月と星。月星章と呼ばれ、オスマン帝国時代から受け継がれてきた。",
+      "en": "A white crescent and star on red, a design inherited from the Ottoman Empire."
+    },
+    "tip": {
+      "ja": "アジアとヨーロッパにまたがる国。最大都市はイスタンブールだが首都はアンカラ。",
+      "en": "Straddles Asia and Europe. The largest city is Istanbul, but the capital is Ankara."
+    }
+  },
+  "cy": {
+    "id": "196",
+    "label_point": [33, 35],
+    "name": {
+      "ja": "キプロス",
+      "en": "Cyprus"
+    },
+    "capital": {
+      "ja": "ニコシア",
+      "en": "Nicosia"
+    },
+    "flag": {
+      "ja": "白地に銅色の島の形と2本のオリーブの枝。国土の形を描く珍しい国旗で、オリーブは平和を表す。",
+      "en": "White with a copper-colored map of the island above two olive branches. A rare flag showing the country's shape; the olives mean peace."
+    },
+    "tip": {
+      "ja": "東地中海の島国でEU加盟国。英語の銅（copper）はキプロスの名に由来するとされる。",
+      "en": "An EU island nation in the eastern Mediterranean. The English word \"copper\" is said to derive from Cyprus's name."
+    }
+  },
+  "sy": {
+    "id": "760",
+    "name": {
+      "ja": "シリア",
+      "en": "Syria"
+    },
+    "capital": {
+      "ja": "ダマスカス",
+      "en": "Damascus"
+    },
+    "flag": {
+      "ja": "緑・白・黒の横三色で中央に赤い星3つ。2024年の政変後、独立期に使われた旗が国旗となった。",
+      "en": "Green, white, black horizontal stripes with three red stars. After the 2024 regime change, the independence-era flag became the national flag."
+    },
+    "tip": {
+      "ja": "地中海東岸、トルコの南に位置。首都ダマスカスは世界最古級の都市の一つと言われる。",
+      "en": "On the eastern Mediterranean, south of Turkey. Damascus is said to be among the world's oldest cities."
+    }
+  },
+  "lb": {
+    "id": "422",
+    "name": {
+      "ja": "レバノン",
+      "en": "Lebanon"
+    },
+    "capital": {
+      "ja": "ベイルート",
+      "en": "Beirut"
+    },
+    "flag": {
+      "ja": "赤・白・赤の横帯で、太い白帯の中央に緑のレバノン杉。杉は聖書にも登場する国の象徴。",
+      "en": "Red, white, red horizontal bands with a green cedar on the wide white band. The cedar, mentioned in the Bible, is a national symbol."
+    },
+    "tip": {
+      "ja": "地中海東岸の小国。首都ベイルートはかつて「中東のパリ」と呼ばれた。",
+      "en": "A small country on the eastern Mediterranean. Beirut was once called the \"Paris of the Middle East\"."
+    }
+  },
+  "il": {
+    "id": "376",
+    "label_point": [34.9, 31.3],
+    "name": {
+      "ja": "イスラエル",
+      "en": "Israel"
+    },
+    "capital": {
+      "ja": "エルサレム",
+      "en": "Jerusalem"
+    },
+    "flag": {
+      "ja": "白地に青い2本の横線と青いダビデの星。横線はユダヤ教の祈りの肩掛けに由来すると言われる。",
+      "en": "White with two blue horizontal stripes and a blue Star of David. The stripes are said to come from the Jewish prayer shawl."
+    },
+    "tip": {
+      "ja": "地中海東岸の国。エルサレムを首都とするが国際社会の多くは認めず、多くの大使館はテルアビブにある。",
+      "en": "On the eastern Mediterranean. It names Jerusalem as capital, but most countries don't recognize this and keep embassies in Tel Aviv."
+    }
+  },
+  "ps": {
+    "id": "275",
+    "label_point": [35.25, 31.95],
+    "name": {
+      "ja": "パレスチナ",
+      "en": "Palestine"
+    },
+    "capital": {
+      "ja": "ラマッラ（行政府所在地）",
+      "en": "Ramallah (administrative seat)"
+    },
+    "flag": {
+      "ja": "黒・白・緑の横三色に旗竿側の赤い三角形。汎アラブ色を用いる。",
+      "en": "Black, white and green horizontal stripes with a red triangle at the hoist, in Pan-Arab colors."
+    },
+    "tip": {
+      "ja": "ヨルダン川西岸とガザ地区からなり、東エルサレムを首都と主張する。ヨルダン国旗とは白い星の有無で見分ける。",
+      "en": "Made up of the West Bank and Gaza; claims East Jerusalem as its capital. Jordan's flag is similar but has a white star."
+    }
+  },
+  "jo": {
+    "id": "400",
+    "name": {
+      "ja": "ヨルダン",
+      "en": "Jordan"
+    },
+    "capital": {
+      "ja": "アンマン",
+      "en": "Amman"
+    },
+    "flag": {
+      "ja": "黒・白・緑の横三色に赤い三角形と白い七角星。星はコーラン開端章の7節を表すと言われる。",
+      "en": "Black, white, green stripes with a red triangle and white seven-pointed star, said to stand for the 7 verses of the Quran's opening chapter."
+    },
+    "tip": {
+      "ja": "体が浮くほど塩分の濃い死海と、岩を削った遺跡ペトラで有名。",
+      "en": "Famous for the Dead Sea, salty enough to float in, and Petra, a city carved from rock."
+    }
+  },
+  "iq": {
+    "id": "368",
+    "name": {
+      "ja": "イラク",
+      "en": "Iraq"
+    },
+    "capital": {
+      "ja": "バグダッド",
+      "en": "Baghdad"
+    },
+    "flag": {
+      "ja": "赤・白・黒の横三色で、中央に緑のアラビア文字「アッラーフ・アクバル（神は偉大なり）」。",
+      "en": "Red, white and black horizontal stripes with \"Allahu Akbar\" (God is Great) in green Arabic script in the center."
+    },
+    "tip": {
+      "ja": "チグリス川とユーフラテス川が流れるメソポタミア文明の地。メソポタミアは「川の間の土地」の意味。",
+      "en": "Land of Mesopotamian civilization on the Tigris and Euphrates. \"Mesopotamia\" means \"land between the rivers\"."
+    }
+  },
+  "ir": {
+    "id": "364",
+    "name": {
+      "ja": "イラン",
+      "en": "Iran"
+    },
+    "capital": {
+      "ja": "テヘラン",
+      "en": "Tehran"
+    },
+    "flag": {
+      "ja": "緑・白・赤の横三色で中央に赤い国章。帯の境に「神は偉大なり」の文字を計22回繰り返す。",
+      "en": "Green, white and red horizontal stripes with a red emblem. \"God is Great\" is repeated 22 times along the stripe edges."
+    },
+    "tip": {
+      "ja": "旧称ペルシア。ペルシア絨毯で有名。アラブ系ではなくペルシア系の人々が多数派。",
+      "en": "Formerly Persia, famous for Persian carpets. Most people are Persian, not Arab."
+    }
+  },
+  "kw": {
+    "id": "414",
+    "name": {
+      "ja": "クウェート",
+      "en": "Kuwait"
+    },
+    "capital": {
+      "ja": "クウェート",
+      "en": "Kuwait City"
+    },
+    "flag": {
+      "ja": "緑・白・赤の横三色に旗竿側の黒い台形。汎アラブ色を用いる。",
+      "en": "Green, white and red horizontal stripes with a black trapezoid at the hoist, in Pan-Arab colors."
+    },
+    "tip": {
+      "ja": "ペルシア湾の奥にある小さな産油国で、イラクとサウジアラビアに挟まれる。",
+      "en": "A small oil-producing country at the head of the Persian Gulf, between Iraq and Saudi Arabia."
+    }
+  },
+  "sa": {
+    "id": "682",
+    "name": {
+      "ja": "サウジアラビア",
+      "en": "Saudi Arabia"
+    },
+    "capital": {
+      "ja": "リヤド",
+      "en": "Riyadh"
+    },
+    "flag": {
+      "ja": "緑地に白でイスラムの信仰告白と剣。神聖な文字があるため半旗にしないとされる。",
+      "en": "Green with the Islamic Shahada and a sword in white. Because of the sacred text, it is said never to be flown at half-mast."
+    },
+    "tip": {
+      "ja": "アラビア半島の大部分を占め、聖地メッカとメディナがある。国名は王家サウード家に由来する。",
+      "en": "Covers most of the Arabian Peninsula and holds the holy cities of Mecca and Medina. Named after the royal House of Saud."
+    }
+  },
+  "bh": {
+    "id": "048",
+    "label_point": [50.55, 26.05],
+    "name": {
+      "ja": "バーレーン",
+      "en": "Bahrain"
+    },
+    "capital": {
+      "ja": "マナーマ",
+      "en": "Manama"
+    },
+    "flag": {
+      "ja": "旗竿側の白と赤をぎざぎざの線で分ける。5つの白い三角はイスラムの五行を表す。",
+      "en": "White at the hoist and red, divided by a serrated line. The five white points represent the Five Pillars of Islam."
+    },
+    "tip": {
+      "ja": "ペルシア湾の島国で、サウジアラビアと橋で結ばれる。カタール国旗とは色（赤と海老茶）とぎざぎざの数で見分ける。",
+      "en": "A Persian Gulf island nation linked to Saudi Arabia by a causeway. Tell it from Qatar's flag by color (red vs maroon) and number of points."
+    }
+  },
+  "qa": {
+    "id": "634",
+    "label_point": [51.2, 25.3],
+    "name": {
+      "ja": "カタール",
+      "en": "Qatar"
+    },
+    "capital": {
+      "ja": "ドーハ",
+      "en": "Doha"
+    },
+    "flag": {
+      "ja": "白と海老茶色を9つのぎざぎざで分ける。世界の国旗で最も横長とされる。",
+      "en": "White and maroon divided by a nine-point serrated line. Said to be the widest national flag in proportion."
+    },
+    "tip": {
+      "ja": "アラビア半島から北へ突き出た半島の国。2022年にサッカーW杯を開催した。",
+      "en": "A peninsula jutting north from the Arabian Peninsula. Hosted the 2022 FIFA World Cup."
+    }
+  },
+  "ae": {
+    "id": "784",
+    "name": {
+      "ja": "アラブ首長国連邦",
+      "en": "United Arab Emirates"
+    },
+    "capital": {
+      "ja": "アブダビ",
+      "en": "Abu Dhabi"
+    },
+    "flag": {
+      "ja": "旗竿側の赤い縦帯と緑・白・黒の横三色。汎アラブ色を用いる。",
+      "en": "A red vertical band at the hoist with green, white and black horizontal stripes, in Pan-Arab colors."
+    },
+    "tip": {
+      "ja": "7つの首長国の連邦。最大都市ドバイではなく首都はアブダビ。世界一高いビル「ブルジュ・ハリファ」がある。",
+      "en": "A federation of seven emirates. The capital is Abu Dhabi, not the largest city Dubai, home of the world's tallest building, Burj Khalifa."
+    }
+  },
+  "om": {
+    "id": "512",
+    "label_point": [56.5, 21],
+    "name": {
+      "ja": "オマーン",
+      "en": "Oman"
+    },
+    "capital": {
+      "ja": "マスカット",
+      "en": "Muscat"
+    },
+    "flag": {
+      "ja": "白・赤・緑の横帯と旗竿側の赤い縦帯、左上に剣と短剣ハンジャルの国章。",
+      "en": "White, red, green horizontal stripes and a red vertical band at the hoist, with the emblem of a sword and khanjar dagger at upper left."
+    },
+    "tip": {
+      "ja": "アラビア半島の南東端。ホルムズ海峡に面した飛び地ムサンダムがある。乳香の産地として有名。",
+      "en": "At the southeastern tip of Arabia, with the Musandam exclave on the Strait of Hormuz. Famous for frankincense."
+    }
+  },
+  "ye": {
+    "id": "887",
+    "name": {
+      "ja": "イエメン",
+      "en": "Yemen"
+    },
+    "capital": {
+      "ja": "サヌア",
+      "en": "Sanaa"
+    },
+    "flag": {
+      "ja": "赤・白・黒の横三色。汎アラブ色を用いたシンプルな旗。",
+      "en": "A simple red, white and black horizontal tricolor in Pan-Arab colors."
+    },
+    "tip": {
+      "ja": "アラビア半島の南西端。コーヒーの「モカ」は、かつての積出港モカに由来する。",
+      "en": "At the southwestern tip of Arabia. \"Mocha\" coffee is named after its old shipping port, Mocha."
+    }
+  },
+  "is": {
+    "id": "352",
+    "name": {
+      "ja": "アイスランド",
+      "en": "Iceland"
+    },
+    "capital": {
+      "ja": "レイキャビク",
+      "en": "Reykjavík"
+    },
+    "flag": {
+      "ja": "青地に白縁の赤い北欧十字。青は海と山、白は氷雪、赤は火山の炎を表すとされる。",
+      "en": "A red Nordic cross edged in white on blue. Blue is said to stand for the sea and mountains, white for ice and snow, red for volcanic fire."
+    },
+    "tip": {
+      "ja": "北大西洋の島国で「氷の島」の名だが火山と温泉の国。間欠泉を表す英語ガイザーは同国のゲイシールに由来。",
+      "en": "A North Atlantic island whose name means \"ice land,\" yet it is full of volcanoes and hot springs. The English word \"geyser\" comes from its Geysir."
+    }
+  },
+  "no": {
+    "id": "578",
+    "label_point": [9, 61.5],
+    "name": {
+      "ja": "ノルウェー",
+      "en": "Norway"
+    },
+    "capital": {
+      "ja": "オスロ",
+      "en": "Oslo"
+    },
+    "flag": {
+      "ja": "赤地に白で縁取った青い北欧十字。赤・白・青は自由の色とされる。",
+      "en": "A blue Nordic cross edged in white on red. Red, white and blue are said to be the colors of liberty."
+    },
+    "tip": {
+      "ja": "スカンジナビア半島の西側に細長く伸び、海岸は氷河が削ったフィヨルドで入り組む。サーモンの輸出でも有名。",
+      "en": "Stretches long and narrow along the west of the Scandinavian Peninsula, its coast cut by glacier-carved fjords. Also famous for exporting salmon."
+    }
+  },
+  "se": {
+    "id": "752",
+    "label_point": [15, 62],
+    "name": {
+      "ja": "スウェーデン",
+      "en": "Sweden"
+    },
+    "capital": {
+      "ja": "ストックホルム",
+      "en": "Stockholm"
+    },
+    "flag": {
+      "ja": "青地に黄色の北欧十字。色は国章（青地に金の三つの王冠）に由来するとされる。",
+      "en": "A yellow Nordic cross on blue. The colors are said to come from the coat of arms (three gold crowns on blue)."
+    },
+    "tip": {
+      "ja": "スカンジナビア半島の東側でノルウェーと半島を分け合う。ノーベル賞やIKEAの国。",
+      "en": "Shares the Scandinavian Peninsula with Norway, taking the eastern side. Home of the Nobel Prize and IKEA."
+    }
+  },
+  "fi": {
+    "id": "246",
+    "label_point": [26, 63],
+    "name": {
+      "ja": "フィンランド",
+      "en": "Finland"
+    },
+    "capital": {
+      "ja": "ヘルシンキ",
+      "en": "Helsinki"
+    },
+    "flag": {
+      "ja": "白地に青の北欧十字。白は雪、青は湖と空を表すとされる。",
+      "en": "A blue Nordic cross on white. White is said to stand for snow, blue for lakes and sky."
+    },
+    "tip": {
+      "ja": "「森と湖の国」。サウナやムーミンで有名で、東側はロシアと長い国境を接する。",
+      "en": "\"The land of forests and lakes.\" Famous for saunas and the Moomins, with a long eastern border with Russia."
+    }
+  },
+  "dk": {
+    "id": "208",
+    "label_point": [9.2, 56.1],
+    "name": {
+      "ja": "デンマーク",
+      "en": "Denmark"
+    },
+    "capital": {
+      "ja": "コペンハーゲン",
+      "en": "Copenhagen"
+    },
+    "flag": {
+      "ja": "赤地に白十字の「ダンネブロ」。現存最古級の国旗とされ、戦いの最中に天から降ってきたという伝説がある。",
+      "en": "The \"Dannebrog,\" a white cross on red. Said to be among the oldest national flags in use; legend says it fell from the sky during a battle."
+    },
+    "tip": {
+      "ja": "ドイツの北に突き出たユトランド半島と多くの島々からなる。レゴやアンデルセンの故郷。",
+      "en": "Made up of the Jutland Peninsula jutting north from Germany plus many islands. Home of LEGO and Hans Christian Andersen."
+    }
+  },
+  "ie": {
+    "id": "372",
+    "name": {
+      "ja": "アイルランド",
+      "en": "Ireland"
+    },
+    "capital": {
+      "ja": "ダブリン",
+      "en": "Dublin"
+    },
+    "flag": {
+      "ja": "緑・白・オレンジの縦三色旗。緑はカトリック系、オレンジはプロテスタント系、白は両者の和平を表す。",
+      "en": "A vertical tricolor of green, white and orange. Green represents Catholics, orange Protestants, and white peace between them."
+    },
+    "tip": {
+      "ja": "グレートブリテン島の西の島。国旗はコートジボワール（オレンジ・白・緑）と左右逆なので、緑が旗竿側と覚える。",
+      "en": "The island west of Great Britain. Its flag is the reverse of Côte d'Ivoire's (orange-white-green), so remember: green goes on the hoist side."
+    }
+  },
+  "gb": {
+    "id": "826",
+    "label_point": [-1.8, 52.8],
+    "name": {
+      "ja": "イギリス",
+      "en": "United Kingdom"
+    },
+    "capital": {
+      "ja": "ロンドン",
+      "en": "London"
+    },
+    "flag": {
+      "ja": "ユニオンジャック。イングランド、スコットランド、アイルランドの守護聖人の十字を重ねたもの。",
+      "en": "The Union Jack, combining the crosses of the patron saints of England, Scotland and Ireland."
+    },
+    "tip": {
+      "ja": "正式名は「グレートブリテン及び北アイルランド連合王国」。4つの国からなるが、ウェールズの要素は国旗にない。",
+      "en": "Officially the \"United Kingdom of Great Britain and Northern Ireland.\" It has four nations, but Wales is not represented on the flag."
+    }
+  },
+  "nl": {
+    "id": "528",
+    "label_point": [5.6, 52.3],
+    "name": {
+      "ja": "オランダ",
+      "en": "Netherlands"
+    },
+    "capital": {
+      "ja": "アムステルダム",
+      "en": "Amsterdam"
+    },
+    "flag": {
+      "ja": "赤・白・青の横三色旗。オラニエ公の旗（オレンジ・白・青）が起源で、のちに赤へ変わった。",
+      "en": "A horizontal tricolor of red, white and blue. It began as the Prince of Orange's flag (orange-white-blue); the orange later became red."
+    },
+    "tip": {
+      "ja": "国土の約4分の1が海面下と言われ、風車とチューリップで有名。首都はアムステルダムだが政府はハーグにある。",
+      "en": "About a quarter of the land is said to lie below sea level; famous for windmills and tulips. Amsterdam is the capital, but the government sits in The Hague."
+    }
+  },
+  "be": {
+    "id": "056",
+    "name": {
+      "ja": "ベルギー",
+      "en": "Belgium"
+    },
+    "capital": {
+      "ja": "ブリュッセル",
+      "en": "Brussels"
+    },
+    "flag": {
+      "ja": "黒・黄・赤の縦三色旗。ブラバント公国の紋章（黒地に金の獅子、赤い舌と爪）の色に由来する。",
+      "en": "A vertical tricolor of black, yellow and red, from the arms of the Duchy of Brabant (a gold lion with red tongue and claws on black)."
+    },
+    "tip": {
+      "ja": "EU本部が置かれる国で、ワッフルやチョコレートが名物。ドイツ国旗と同じ色だが、ベルギーは縦縞。",
+      "en": "Hosts the EU's headquarters and is known for waffles and chocolate. Same colors as Germany's flag, but Belgium's stripes are vertical."
+    }
+  },
+  "lu": {
+    "id": "442",
+    "label_point": [6.1, 49.75],
+    "name": {
+      "ja": "ルクセンブルク",
+      "en": "Luxembourg"
+    },
+    "capital": {
+      "ja": "ルクセンブルク",
+      "en": "Luxembourg"
+    },
+    "flag": {
+      "ja": "赤・白・水色の横三色旗。大公家の紋章（青白の縞に赤い獅子）の色に由来する。",
+      "en": "A horizontal tricolor of red, white and light blue, from the grand ducal arms (a red lion on blue-and-white stripes)."
+    },
+    "tip": {
+      "ja": "ベルギー・フランス・ドイツに囲まれた小国で、首都も同名。オランダ旗と似るが、青が明るい水色で旗も横長。",
+      "en": "A small country surrounded by Belgium, France and Germany; the capital shares its name. Like the Dutch flag, but with lighter blue and a longer shape."
+    }
+  },
+  "de": {
+    "id": "276",
+    "name": {
+      "ja": "ドイツ",
+      "en": "Germany"
+    },
+    "capital": {
+      "ja": "ベルリン",
+      "en": "Berlin"
+    },
+    "flag": {
+      "ja": "黒・赤・金の横三色旗。ナポレオン戦争期の義勇軍の制服（黒地に赤い縁、金ボタン）に由来するとされる。",
+      "en": "A horizontal tricolor of black, red and gold, said to come from Napoleonic-era volunteer uniforms (black with red trim and gold buttons)."
+    },
+    "tip": {
+      "ja": "ヨーロッパ中央の大国で9か国と国境を接する。ベルギー旗と同色だが、ドイツは横縞で黒が上。",
+      "en": "A major power in central Europe bordering nine countries. Same colors as Belgium's flag, but Germany's stripes are horizontal with black on top."
+    }
+  },
+  "fr": {
+    "id": "250",
+    "label_point": [2.4, 46.8],
+    "name": {
+      "ja": "フランス",
+      "en": "France"
+    },
+    "capital": {
+      "ja": "パリ",
+      "en": "Paris"
+    },
+    "flag": {
+      "ja": "青・白・赤の縦三色旗「トリコロール」。青と赤はパリ市の色、白は王家の色に由来するとされる。",
+      "en": "The \"Tricolore,\" a vertical tricolor of blue, white and red. Blue and red are said to be the colors of Paris, white the royal color."
+    },
+    "tip": {
+      "ja": "国土の形が六角形に近く、自国を「エグザゴン（六角形）」と呼ぶ。エッフェル塔やワインで有名。",
+      "en": "Its roughly six-sided shape earns it the nickname \"l'Hexagone.\" Famous for the Eiffel Tower and wine."
+    }
+  },
+  "mc": {
+    "id": "492",
+    "label_point": [7.42, 43.74],
+    "name": {
+      "ja": "モナコ",
+      "en": "Monaco"
+    },
+    "capital": {
+      "ja": "モナコ",
+      "en": "Monaco"
+    },
+    "flag": {
+      "ja": "上が赤、下が白の二色旗。公家グリマルディ家の紋章の色に由来する。インドネシア国旗とは縦横比が違う。",
+      "en": "A bicolor, red over white, from the arms of the princely House of Grimaldi. It differs from Indonesia's flag in proportions."
+    },
+    "tip": {
+      "ja": "バチカンに次ぎ世界で2番目に小さい国で、陸はフランスに囲まれる。F1モナコGPとカジノで有名。",
+      "en": "The world's second-smallest country after Vatican City, surrounded on land by France. Famous for the Monaco Grand Prix and its casino."
+    }
+  },
+  "ad": {
+    "id": "020",
+    "label_point": [1.55, 42.55],
+    "name": {
+      "ja": "アンドラ",
+      "en": "Andorra"
+    },
+    "capital": {
+      "ja": "アンドラ・ラ・ベリャ",
+      "en": "Andorra la Vella"
+    },
+    "flag": {
+      "ja": "青・黄・赤の縦三色旗で中央に国章。色はフランスとスペインの旗の色を合わせたものとされる。",
+      "en": "A vertical tricolor of blue, yellow and red with the coat of arms in the center. The colors are said to combine those of France and Spain."
+    },
+    "tip": {
+      "ja": "ピレネー山脈の小国。元首はフランス大統領とスペインのウルヘル司教の2人の共同大公。国章の有無でルーマニア旗と区別。",
+      "en": "A tiny Pyrenees state with two co-princes: France's president and Spain's Bishop of Urgell. The coat of arms distinguishes its flag from Romania's."
+    }
+  },
+  "es": {
+    "id": "724",
+    "label_point": [-3.7, 40.2],
+    "name": {
+      "ja": "スペイン",
+      "en": "Spain"
+    },
+    "capital": {
+      "ja": "マドリード",
+      "en": "Madrid"
+    },
+    "flag": {
+      "ja": "赤・黄・赤の横縞で中央の黄は幅2倍、旗竿寄りに国章。赤と黄はかつての王国の伝統色。",
+      "en": "Red-yellow-red horizontal stripes, the yellow twice as wide, with the coat of arms toward the hoist. Red and yellow are traditional colors of the old kingdoms."
+    },
+    "tip": {
+      "ja": "イベリア半島の大部分を占める。国章の2本の柱は「ヘラクレスの柱」で、ジブラルタル海峡を表す。",
+      "en": "Covers most of the Iberian Peninsula. The two pillars in its arms are the \"Pillars of Hercules,\" representing the Strait of Gibraltar."
+    }
+  },
+  "pt": {
+    "id": "620",
+    "name": {
+      "ja": "ポルトガル",
+      "en": "Portugal"
+    },
+    "capital": {
+      "ja": "リスボン",
+      "en": "Lisbon"
+    },
+    "flag": {
+      "ja": "旗竿側が緑、残りが赤の二色旗で、境目に天球儀と国章。天球儀は大航海時代を象徴する。",
+      "en": "Green at the hoist and red on the rest, with an armillary sphere and coat of arms on the border. The sphere symbolizes the Age of Discovery."
+    },
+    "tip": {
+      "ja": "イベリア半島の西端でスペインの隣。パンやカステラなど、ポルトガル語由来とされる言葉が日本語に多い。",
+      "en": "On the western edge of the Iberian Peninsula next to Spain. Its Cabo da Roca is the westernmost point of mainland Europe."
+    }
+  },
+  "ch": {
+    "id": "756",
+    "name": {
+      "ja": "スイス",
+      "en": "Switzerland"
+    },
+    "capital": {
+      "ja": "ベルン",
+      "en": "Bern"
+    },
+    "flag": {
+      "ja": "赤地に白十字の正方形の旗。シュヴィーツ州の旗に由来し、赤十字の旗はこの配色を反転したもの。",
+      "en": "A square flag with a white cross on red, from the flag of the canton of Schwyz. The Red Cross flag reverses these colors."
+    },
+    "tip": {
+      "ja": "アルプスの内陸国で永世中立国。法律上の首都規定はなく、ベルンは「連邦都市」と呼ばれる。",
+      "en": "A landlocked, permanently neutral Alpine country. Its law names no capital; Bern is called the \"federal city.\""
+    }
+  },
+  "li": {
+    "id": "438",
+    "label_point": [9.55, 47.15],
+    "name": {
+      "ja": "リヒテンシュタイン",
+      "en": "Liechtenstein"
+    },
+    "capital": {
+      "ja": "ファドゥーツ",
+      "en": "Vaduz"
+    },
+    "flag": {
+      "ja": "上が青、下が赤の二色旗に金の王冠。1936年の五輪でハイチ国旗と同じと判明し、王冠を加えた。",
+      "en": "Blue over red with a gold crown. The crown was added after the 1936 Olympics revealed it was identical to Haiti's flag."
+    },
+    "tip": {
+      "ja": "スイスとオーストリアに挟まれた小国。海に出るのに2か国を越える「二重内陸国」はこことウズベキスタンだけ。",
+      "en": "A small country between Switzerland and Austria. Only it and Uzbekistan are \"doubly landlocked\" (two borders to cross to reach the sea)."
+    }
+  },
+  "at": {
+    "id": "040",
+    "name": {
+      "ja": "オーストリア",
+      "en": "Austria"
+    },
+    "capital": {
+      "ja": "ウィーン",
+      "en": "Vienna"
+    },
+    "flag": {
+      "ja": "赤・白・赤の横縞。十字軍で白い服が返り血で染まり、ベルトの部分だけ白く残ったという伝説がある。",
+      "en": "Red-white-red horizontal stripes. Legend says a crusader's white tunic was soaked in blood except under his belt."
+    },
+    "tip": {
+      "ja": "オーストラリアと混同注意。国名はドイツ語で「東の国」の意味。音楽の都ウィーンが首都でモーツァルトの国。",
+      "en": "Don't confuse it with Australia. Its German name means \"eastern realm.\" Vienna, the city of music, is the capital; Mozart's homeland."
+    }
+  },
+  "it": {
+    "id": "380",
+    "label_point": [12.5, 42.8],
+    "name": {
+      "ja": "イタリア",
+      "en": "Italy"
+    },
+    "capital": {
+      "ja": "ローマ",
+      "en": "Rome"
+    },
+    "flag": {
+      "ja": "緑・白・赤の縦三色旗。フランス国旗の影響を受けたもので、緑は国土、白は雪、赤は血を表すとする説がある。",
+      "en": "A vertical tricolor of green, white and red, inspired by France's flag. One theory: green for the land, white for snow, red for blood."
+    },
+    "tip": {
+      "ja": "長靴の形をした半島の国。メキシコ旗と配色が同じだが、イタリアには中央の国章がない。",
+      "en": "A boot-shaped peninsula. Same colors as Mexico's flag, but Italy's has no central emblem."
+    }
+  },
+  "sm": {
+    "id": "674",
+    "label_point": [12.46, 43.94],
+    "name": {
+      "ja": "サンマリノ",
+      "en": "San Marino"
+    },
+    "capital": {
+      "ja": "サンマリノ",
+      "en": "San Marino"
+    },
+    "flag": {
+      "ja": "上が白、下が水色の二色旗に国章。国章にはティターノ山の三つの塔が描かれる。",
+      "en": "White over light blue with the coat of arms, which shows the three towers of Monte Titano."
+    },
+    "tip": {
+      "ja": "イタリア半島の中にあり、周囲をイタリアに完全に囲まれる。現存する世界最古の共和国とされる。",
+      "en": "Sits on the Italian Peninsula, completely surrounded by Italy. Said to be the world's oldest surviving republic."
+    }
+  },
+  "va": {
+    "id": "336",
+    "label_point": [12.45, 41.9],
+    "name": {
+      "ja": "バチカン",
+      "en": "Vatican"
+    },
+    "capital": {
+      "ja": "バチカン",
+      "en": "Vatican City"
+    },
+    "flag": {
+      "ja": "黄と白に縦に二分した正方形の旗で、白地に聖ペテロの2本の鍵と教皇冠が描かれる。",
+      "en": "A square flag split vertically into yellow and white; the white half shows St. Peter's two keys and the papal tiara."
+    },
+    "tip": {
+      "ja": "ローマ市内にある世界最小の国で、元首はローマ教皇。サン・ピエトロ大聖堂がある。",
+      "en": "The world's smallest country, inside Rome, with the Pope as head of state. Home of St. Peter's Basilica."
+    }
+  },
+  "mt": {
+    "id": "470",
+    "label_point": [14.4, 35.9],
+    "name": {
+      "ja": "マルタ",
+      "en": "Malta"
+    },
+    "capital": {
+      "ja": "バレッタ",
+      "en": "Valletta"
+    },
+    "flag": {
+      "ja": "旗竿側が白、右が赤の二色旗。左上のジョージ・クロスは第二次大戦中の島民の勇気を称え英国王から贈られた。",
+      "en": "White at the hoist, red on the right. The George Cross at upper left was awarded by the British king for the islanders' courage in WWII."
+    },
+    "tip": {
+      "ja": "シチリア島の南、地中海に浮かぶ島国。英語も公用語で、語学留学先としても人気。",
+      "en": "An island nation in the Mediterranean south of Sicily. English is an official language, making it a popular place to study the language."
+    }
+  },
+  "ee": {
+    "id": "233",
+    "name": {
+      "ja": "エストニア",
+      "en": "Estonia"
+    },
+    "capital": {
+      "ja": "タリン",
+      "en": "Tallinn"
+    },
+    "flag": {
+      "ja": "青・黒・白の横三色旗。青は空、黒は大地、白は雪や希望を表すとされる。",
+      "en": "A horizontal tricolor of blue, black and white. Blue is said to stand for the sky, black for the soil, white for snow or hope."
+    },
+    "tip": {
+      "ja": "バルト三国の最北で、フィンランド湾を挟んでヘルシンキの対岸。Skypeを生んだ電子政府の先進国。",
+      "en": "The northernmost Baltic state, across the Gulf of Finland from Helsinki. A leader in e-government and birthplace of Skype."
+    }
+  },
+  "lv": {
+    "id": "428",
+    "name": {
+      "ja": "ラトビア",
+      "en": "Latvia"
+    },
+    "capital": {
+      "ja": "リガ",
+      "en": "Riga"
+    },
+    "flag": {
+      "ja": "えんじ色の地に細い白の横帯。傷ついた首長を包んだ白布が血で染まったという伝説がある。",
+      "en": "Carmine red with a thin white horizontal band. Legend says a wounded chieftain was wrapped in a white sheet that became stained with blood."
+    },
+    "tip": {
+      "ja": "バルト三国の真ん中で、北にエストニア、南にリトアニア。首都リガの旧市街は世界遺産。",
+      "en": "The middle Baltic state, with Estonia to the north and Lithuania to the south. Riga's Old Town is a World Heritage Site."
+    }
+  },
+  "lt": {
+    "id": "440",
+    "name": {
+      "ja": "リトアニア",
+      "en": "Lithuania"
+    },
+    "capital": {
+      "ja": "ヴィリニュス",
+      "en": "Vilnius"
+    },
+    "flag": {
+      "ja": "黄・緑・赤の横三色旗。黄は太陽、緑は森、赤は祖国のために流れた血を表すとされる。",
+      "en": "A horizontal tricolor of yellow, green and red. Yellow is said to mean the sun, green the forests, red blood shed for the homeland."
+    },
+    "tip": {
+      "ja": "バルト三国の最南。杉原千畝が「命のビザ」を発給した領事館があったカウナスがある。",
+      "en": "The southernmost Baltic state. Kaunas had the consulate where Chiune Sugihara issued his life-saving visas."
+    }
+  },
+  "ru": {
+    "id": "643",
+    "label_point": [39, 56],
+    "name": {
+      "ja": "ロシア",
+      "en": "Russia"
+    },
+    "capital": {
+      "ja": "モスクワ",
+      "en": "Moscow"
+    },
+    "flag": {
+      "ja": "白・青・赤の横三色旗。ピョートル大帝がオランダ国旗を参考にしたと言われる。",
+      "en": "A horizontal tricolor of white, blue and red. Peter the Great is said to have modeled it on the Dutch flag."
+    },
+    "tip": {
+      "ja": "面積世界一でユーラシア大陸北部に広がり、11の標準時をもつ。同色のスロバキア旗やセルビア旗には国章がある。",
+      "en": "The world's largest country, spanning northern Eurasia with 11 time zones. Slovakia's and Serbia's flags use the same colors but have coats of arms."
+    }
+  },
+  "by": {
+    "id": "112",
+    "name": {
+      "ja": "ベラルーシ",
+      "en": "Belarus"
+    },
+    "capital": {
+      "ja": "ミンスク",
+      "en": "Minsk"
+    },
+    "flag": {
+      "ja": "上が赤、下が緑の横二色旗で、旗竿側に赤白の伝統文様の帯。赤は歴史、緑は森や希望を表すとされる。",
+      "en": "Red over green with a red-and-white traditional ornament band at the hoist. Red is said to mean history, green forests and hope."
+    },
+    "tip": {
+      "ja": "国名は「白ロシア」の意味。ロシア・ウクライナ・ポーランドなどに囲まれた内陸国。",
+      "en": "Its name means \"White Russia.\" A landlocked country bordered by Russia, Ukraine, Poland and others."
+    }
+  },
+  "pl": {
+    "id": "616",
+    "name": {
+      "ja": "ポーランド",
+      "en": "Poland"
+    },
+    "capital": {
+      "ja": "ワルシャワ",
+      "en": "Warsaw"
+    },
+    "flag": {
+      "ja": "上が白、下が赤の二色旗。国章（赤地に白い鷲）の色に由来する。インドネシアやモナコの旗とは上下逆。",
+      "en": "White over red, from the coat of arms (a white eagle on red). Upside down compared with Indonesia's and Monaco's flags."
+    },
+    "tip": {
+      "ja": "ショパンとキュリー夫人の故郷。国名は「平原の国」の意味とされ、平らな国土が広がる。",
+      "en": "Homeland of Chopin and Marie Curie. Its name is said to mean \"land of fields,\" fitting its wide, flat plains."
+    }
+  },
+  "cz": {
+    "id": "203",
+    "name": {
+      "ja": "チェコ",
+      "en": "Czechia"
+    },
+    "capital": {
+      "ja": "プラハ",
+      "en": "Prague"
+    },
+    "flag": {
+      "ja": "白と赤の横二色に旗竿側から青い三角形。白と赤はボヘミア、青はモラビアの紋章の色とされる。",
+      "en": "White over red with a blue triangle from the hoist. White and red are said to be Bohemia's colors, blue Moravia's."
+    },
+    "tip": {
+      "ja": "1993年にスロバキアと平和的に分離した（ビロード離婚）。1人あたりのビール消費量が世界トップ級。",
+      "en": "Split peacefully from Slovakia in 1993 (the \"Velvet Divorce\"). Among the world's top beer drinkers per capita."
+    }
+  },
+  "sk": {
+    "id": "703",
+    "name": {
+      "ja": "スロバキア",
+      "en": "Slovakia"
+    },
+    "capital": {
+      "ja": "ブラチスラバ",
+      "en": "Bratislava"
+    },
+    "flag": {
+      "ja": "白・青・赤の横三色旗に、三つの山の上の二重十字の国章。国章でロシア旗と見分ける。",
+      "en": "White-blue-red horizontal stripes with a double cross on three hills. The coat of arms tells it apart from Russia's flag."
+    },
+    "tip": {
+      "ja": "チェコの東隣でハンガリーの北。首都ブラチスラバはオーストリア国境に接し、ウィーンと近い。",
+      "en": "East of Czechia and north of Hungary. Bratislava sits on the Austrian border, close to Vienna."
+    }
+  },
+  "ua": {
+    "id": "804",
+    "name": {
+      "ja": "ウクライナ",
+      "en": "Ukraine"
+    },
+    "capital": {
+      "ja": "キーウ",
+      "en": "Kyiv"
+    },
+    "flag": {
+      "ja": "上が青、下が黄の二色旗。青空と黄金色の小麦畑を表すと言われる。",
+      "en": "Blue over yellow, said to represent a blue sky over golden wheat fields."
+    },
+    "tip": {
+      "ja": "ヨーロッパでロシアに次ぐ面積で、肥沃な黒土の穀倉地帯。ボルシチ発祥の地とされる。",
+      "en": "Europe's second-largest country after Russia, a breadbasket of fertile black soil. Said to be the birthplace of borscht."
+    }
+  },
+  "md": {
+    "id": "498",
+    "name": {
+      "ja": "モルドバ",
+      "en": "Moldova"
+    },
+    "capital": {
+      "ja": "キシナウ",
+      "en": "Chișinău"
+    },
+    "flag": {
+      "ja": "青・黄・赤の縦三色旗で中央に国章（鷲と牛の頭）。ルーマニア旗とは国章の有無で見分ける。",
+      "en": "A vertical tricolor of blue, yellow and red with the coat of arms (eagle and aurochs head) in the center, which sets it apart from Romania's flag."
+    },
+    "tip": {
+      "ja": "ルーマニアとウクライナに挟まれた内陸国。ワイン造りが盛んで、公用語はルーマニア語。",
+      "en": "A landlocked country between Romania and Ukraine. Known for winemaking; the official language is Romanian."
+    }
+  },
+  "ro": {
+    "id": "642",
+    "name": {
+      "ja": "ルーマニア",
+      "en": "Romania"
+    },
+    "capital": {
+      "ja": "ブカレスト",
+      "en": "Bucharest"
+    },
+    "flag": {
+      "ja": "青・黄・赤の縦三色旗。チャド国旗とほぼ同じで、チャドのほうが青がやや濃い。",
+      "en": "A vertical tricolor of blue, yellow and red. Nearly identical to Chad's flag, whose blue is slightly darker."
+    },
+    "tip": {
+      "ja": "国名は「ローマ人の国」の意味。黒海に面し、ドラキュラのモデルとされるヴラド3世ゆかりの地。",
+      "en": "Its name means \"land of the Romans.\" Borders the Black Sea and is linked to Vlad III, said to have inspired Dracula."
+    }
+  },
+  "hu": {
+    "id": "348",
+    "name": {
+      "ja": "ハンガリー",
+      "en": "Hungary"
+    },
+    "capital": {
+      "ja": "ブダペスト",
+      "en": "Budapest"
+    },
+    "flag": {
+      "ja": "赤・白・緑の横三色旗。赤は力、白は忠誠、緑は希望を表すとされる。",
+      "en": "A horizontal tricolor of red, white and green. Red is said to mean strength, white faithfulness, green hope."
+    },
+    "tip": {
+      "ja": "首都はドナウ川両岸のブダとペストなどが合併したもの。人名を姓・名の順に書く点が日本と同じ。",
+      "en": "The capital formed from Buda and Pest on opposite banks of the Danube, among others. Hungarians write the family name first, as in Japan."
+    }
+  },
+  "si": {
+    "id": "705",
+    "name": {
+      "ja": "スロベニア",
+      "en": "Slovenia"
+    },
+    "capital": {
+      "ja": "リュブリャナ",
+      "en": "Ljubljana"
+    },
+    "flag": {
+      "ja": "白・青・赤の横三色旗の左上に国章。国章には最高峰トリグラフ山の三つの峰が描かれる。",
+      "en": "White-blue-red horizontal stripes with the coat of arms at upper left, showing the three peaks of Triglav, the highest mountain."
+    },
+    "tip": {
+      "ja": "アルプスの南でイタリア・オーストリア・ハンガリー・クロアチアに接する。スロバキアと名前も旗も似ているので注意。",
+      "en": "South of the Alps, bordering Italy, Austria, Hungary and Croatia. Easy to confuse with Slovakia in both name and flag."
+    }
+  },
+  "hr": {
+    "id": "191",
+    "label_point": [15.6, 45.4],
+    "name": {
+      "ja": "クロアチア",
+      "en": "Croatia"
+    },
+    "capital": {
+      "ja": "ザグレブ",
+      "en": "Zagreb"
+    },
+    "flag": {
+      "ja": "赤・白・青の横三色旗で、中央に紅白の市松模様の国章。",
+      "en": "Red-white-blue horizontal stripes with a red-and-white checkerboard coat of arms in the center."
+    },
+    "tip": {
+      "ja": "アドリア海沿いに「く」の字形に伸びる。ネクタイ発祥の地と言われ、ドゥブロヴニクの旧市街が有名。",
+      "en": "Curves like a crescent along the Adriatic. Said to be the birthplace of the necktie; Dubrovnik's Old Town is famous."
+    }
+  },
+  "ba": {
+    "id": "070",
+    "name": {
+      "ja": "ボスニア・ヘルツェゴビナ",
+      "en": "Bosnia and Herzegovina"
+    },
+    "capital": {
+      "ja": "サラエボ",
+      "en": "Sarajevo"
+    },
+    "flag": {
+      "ja": "青地に黄色の三角形と白い星の列。三角形は国土の形と主要3民族、星はヨーロッパを表すとされる。",
+      "en": "Blue with a yellow triangle and a row of white stars. The triangle is said to represent the country's shape and three main peoples, the stars Europe."
+    },
+    "tip": {
+      "ja": "国土はハート形と言われる。首都サラエボは第一次世界大戦のきっかけとなったサラエボ事件の地。",
+      "en": "Its territory is said to be heart-shaped. Sarajevo was the site of the assassination that sparked World War I."
+    }
+  },
+  "rs": {
+    "id": "688",
+    "label_point": [20.8, 44.2],
+    "name": {
+      "ja": "セルビア",
+      "en": "Serbia"
+    },
+    "capital": {
+      "ja": "ベオグラード",
+      "en": "Belgrade"
+    },
+    "flag": {
+      "ja": "赤・青・白の横三色旗に双頭の鷲の国章。ロシア旗を上下逆にした配色。",
+      "en": "Red-blue-white horizontal stripes with a double-headed eagle coat of arms; Russia's colors turned upside down."
+    },
+    "tip": {
+      "ja": "バルカン半島の内陸国。首都ベオグラードは「白い町」の意味で、ドナウ川とサヴァ川の合流点にある。",
+      "en": "A landlocked Balkan country. Belgrade means \"white city\" and sits where the Sava meets the Danube."
+    }
+  },
+  "xk": {
+    "id": "XK",
+    "label_point": [20.9, 42.6],
+    "name": {
+      "ja": "コソボ",
+      "en": "Kosovo"
+    },
+    "capital": {
+      "ja": "プリシュティナ",
+      "en": "Pristina"
+    },
+    "flag": {
+      "ja": "青地に金色の国土の形と6つの白い星。星は主要な6民族を表すとされる。",
+      "en": "Blue with a gold map of the country and six white stars, said to represent the six main ethnic groups."
+    },
+    "tip": {
+      "ja": "2008年に独立を宣言したバルカン半島の内陸国。日本は承認しているが、セルビアなど承認していない国もある。",
+      "en": "A landlocked Balkan country that declared independence in 2008. Japan recognizes it, but some countries, including Serbia, do not."
+    }
+  },
+  "me": {
+    "id": "499",
+    "name": {
+      "ja": "モンテネグロ",
+      "en": "Montenegro"
+    },
+    "capital": {
+      "ja": "ポドゴリツァ",
+      "en": "Podgorica"
+    },
+    "flag": {
+      "ja": "金の縁取りのある赤地の中央に、金の双頭の鷲の国章。",
+      "en": "Red with a gold border and a gold double-headed eagle coat of arms in the center."
+    },
+    "tip": {
+      "ja": "国名はイタリア語系で「黒い山」の意味。アドリア海に面し、EU加盟国でないがユーロを使う。",
+      "en": "Its name, Italian in origin, means \"black mountain.\" On the Adriatic; not in the EU but uses the euro."
+    }
+  },
+  "al": {
+    "id": "008",
+    "name": {
+      "ja": "アルバニア",
+      "en": "Albania"
+    },
+    "capital": {
+      "ja": "ティラナ",
+      "en": "Tirana"
+    },
+    "flag": {
+      "ja": "赤地に黒い双頭の鷲。15世紀の英雄スカンデルベグの紋章に由来するとされる。",
+      "en": "A black double-headed eagle on red, said to come from the arms of the 15th-century hero Skanderbeg."
+    },
+    "tip": {
+      "ja": "自国名シュチパリアは「鷲の国」の意味と言われる。ギリシャの北で、アドリア海を挟んでイタリアの対岸。",
+      "en": "Its own name, Shqipëria, is said to mean \"land of eagles.\" North of Greece, across the Adriatic from Italy."
+    }
+  },
+  "mk": {
+    "id": "807",
+    "name": {
+      "ja": "北マケドニア",
+      "en": "North Macedonia"
+    },
+    "capital": {
+      "ja": "スコピエ",
+      "en": "Skopje"
+    },
+    "flag": {
+      "ja": "赤地に黄色い太陽と8本の光線。「自由の新しい太陽」を表すとされる。",
+      "en": "Red with a yellow sun and eight rays, said to represent \"the new sun of liberty.\""
+    },
+    "tip": {
+      "ja": "2019年に「マケドニア」から改名。ギリシャの北の内陸国で、マザー・テレサは首都スコピエの生まれ。",
+      "en": "Renamed from \"Macedonia\" in 2019. A landlocked country north of Greece; Mother Teresa was born in Skopje."
+    }
+  },
+  "bg": {
+    "id": "100",
+    "name": {
+      "ja": "ブルガリア",
+      "en": "Bulgaria"
+    },
+    "capital": {
+      "ja": "ソフィア",
+      "en": "Sofia"
+    },
+    "flag": {
+      "ja": "白・緑・赤の横三色旗。白は平和、緑は農業と自然、赤は勇気を表すとされる。",
+      "en": "A horizontal tricolor of white, green and red. White is said to mean peace, green farming and nature, red courage."
+    },
+    "tip": {
+      "ja": "黒海に面し、ヨーグルトとバラの谷で有名。首を縦に振ると「いいえ」の意味になると言われる。",
+      "en": "On the Black Sea, famous for yogurt and the Rose Valley. Nodding is said to mean \"no.\""
+    }
+  },
+  "gr": {
+    "id": "300",
+    "label_point": [22, 39.6],
+    "name": {
+      "ja": "ギリシャ",
+      "en": "Greece"
+    },
+    "capital": {
+      "ja": "アテネ",
+      "en": "Athens"
+    },
+    "flag": {
+      "ja": "青白9本の横縞と左上の白十字。縞の数は標語「自由か死か」の音節数と言われる。",
+      "en": "Nine blue and white horizontal stripes with a white cross at upper left. The stripes are said to match the syllables of \"Freedom or Death.\""
+    },
+    "tip": {
+      "ja": "バルカン半島の南端と多くの島々からなる。古代オリンピック発祥の地で、アテネにパルテノン神殿がある。",
+      "en": "The southern tip of the Balkans plus many islands. Birthplace of the ancient Olympics; the Parthenon stands in Athens."
+    }
+  },
+  "ca": {
+    "id": "124",
+    "label_point": [-100, 57],
+    "name": {
+      "ja": "カナダ",
+      "en": "Canada"
+    },
+    "capital": {
+      "ja": "オタワ",
+      "en": "Ottawa"
+    },
+    "flag": {
+      "ja": "赤・白・赤の縦帯で、中央の白に赤いカエデの葉（メープルリーフ）を描く。",
+      "en": "Red, white, red vertical bands with a red maple leaf on the white center."
+    },
+    "tip": {
+      "ja": "面積はロシアに次ぐ世界2位。最大都市トロントではなく首都はオタワ。メープルシロップが名物。",
+      "en": "The world's second-largest country after Russia. The capital is Ottawa, not the largest city Toronto. Famous for maple syrup."
+    }
+  },
+  "us": {
+    "id": "840",
+    "label_point": [-98, 39],
+    "name": {
+      "ja": "アメリカ合衆国",
+      "en": "United States"
+    },
+    "capital": {
+      "ja": "ワシントンD.C.",
+      "en": "Washington, D.C."
+    },
+    "flag": {
+      "ja": "星条旗。赤白13本の縞は独立時の13州、50の星は現在の州の数を表す。",
+      "en": "The Stars and Stripes. The 13 red and white stripes are the original 13 states; the 50 stars are today's states."
+    },
+    "tip": {
+      "ja": "50州からなる。首都ワシントンD.C.はどの州にも属さない特別区（コロンビア特別区）。",
+      "en": "Made up of 50 states. Washington, D.C. (District of Columbia) is a special district belonging to no state."
+    }
+  },
+  "mx": {
+    "id": "484",
+    "label_point": [-102, 24],
+    "name": {
+      "ja": "メキシコ",
+      "en": "Mexico"
+    },
+    "capital": {
+      "ja": "メキシコシティ",
+      "en": "Mexico City"
+    },
+    "flag": {
+      "ja": "緑・白・赤の縦三色で、中央にサボテンの上で蛇をくわえる鷲。アステカの建国伝説に由来する。",
+      "en": "Green, white, red vertical stripes with an eagle on a cactus eating a snake, from the Aztec founding legend."
+    },
+    "tip": {
+      "ja": "アメリカの南隣。イタリア国旗と色の配置が同じで、中央の国章で見分ける。タコスとテキーラが名物。",
+      "en": "The US's southern neighbor. Same color layout as Italy's flag; the central emblem tells them apart. Known for tacos and tequila."
+    }
+  },
+  "bz": {
+    "id": "084",
+    "name": {
+      "ja": "ベリーズ",
+      "en": "Belize"
+    },
+    "capital": {
+      "ja": "ベルモパン",
+      "en": "Belmopan"
+    },
+    "flag": {
+      "ja": "青地の上下に赤い細帯、中央の白い円に国章。国章に人物（木こり）が描かれる珍しい国旗。",
+      "en": "Blue with thin red stripes top and bottom and the coat of arms in a white disc. Rare for showing people (woodcutters) on a flag."
+    },
+    "tip": {
+      "ja": "中米で唯一英語が公用語の国。旧称イギリス領ホンジュラス。最大都市はベリーズシティ。",
+      "en": "The only Central American country with English as its official language. Formerly British Honduras. Largest city: Belize City."
+    }
+  },
+  "gt": {
+    "id": "320",
+    "name": {
+      "ja": "グアテマラ",
+      "en": "Guatemala"
+    },
+    "capital": {
+      "ja": "グアテマラシティ",
+      "en": "Guatemala City"
+    },
+    "flag": {
+      "ja": "水色・白・水色の縦三色で、中央に国鳥ケツァールを含む国章を描く。",
+      "en": "Sky blue, white, sky blue vertical stripes, with an emblem featuring the national bird, the quetzal."
+    },
+    "tip": {
+      "ja": "マヤ文明のティカル遺跡がある。中米で人口が最も多い国で、コーヒーの産地。",
+      "en": "Home of the Mayan ruins of Tikal. The most populous country in Central America and a coffee producer."
+    }
+  },
+  "sv": {
+    "id": "222",
+    "name": {
+      "ja": "エルサルバドル",
+      "en": "El Salvador"
+    },
+    "capital": {
+      "ja": "サンサルバドル",
+      "en": "San Salvador"
+    },
+    "flag": {
+      "ja": "青・白・青の横三色で中央に国章。中米連邦の旗の流れをくむ。",
+      "en": "Blue, white, blue horizontal stripes with the national emblem in the center, descended from the flag of the Central American Federation."
+    },
+    "tip": {
+      "ja": "中米で唯一カリブ海に面していない国。国名はスペイン語で「救世主」の意味。",
+      "en": "The only Central American country without a Caribbean coast. Its name means \"The Savior\" in Spanish."
+    }
+  },
+  "hn": {
+    "id": "340",
+    "name": {
+      "ja": "ホンジュラス",
+      "en": "Honduras"
+    },
+    "capital": {
+      "ja": "テグシガルパ",
+      "en": "Tegucigalpa"
+    },
+    "flag": {
+      "ja": "青・白・青の横三色で中央に5つの青い星。星は中米連邦の5か国を表す。",
+      "en": "Blue, white, blue horizontal stripes with five blue stars, representing the five nations of the Central American Federation."
+    },
+    "tip": {
+      "ja": "国名はスペイン語の「深み」に由来し、沿岸の海が深いからと言われる。マヤのコパン遺跡がある。",
+      "en": "Its name comes from Spanish for \"depths\", said to refer to deep coastal waters. Home of the Mayan ruins of Copán."
+    }
+  },
+  "ni": {
+    "id": "558",
+    "name": {
+      "ja": "ニカラグア",
+      "en": "Nicaragua"
+    },
+    "capital": {
+      "ja": "マナグア",
+      "en": "Managua"
+    },
+    "flag": {
+      "ja": "青・白・青の横三色で、中央の国章に5つの火山と虹を描く。",
+      "en": "Blue, white, blue horizontal stripes with an emblem showing five volcanoes and a rainbow."
+    },
+    "tip": {
+      "ja": "中米最大の面積を持ち、中米最大の湖ニカラグア湖がある。似た国旗のエルサルバドルとは国章で見分ける。",
+      "en": "Central America's largest country, with its largest lake, Lake Nicaragua. Tell its flag from El Salvador's by the emblem."
+    }
+  },
+  "cr": {
+    "id": "188",
+    "name": {
+      "ja": "コスタリカ",
+      "en": "Costa Rica"
+    },
+    "capital": {
+      "ja": "サンホセ",
+      "en": "San José"
+    },
+    "flag": {
+      "ja": "青・白・赤・白・青の横縞で、中央の赤が太い。",
+      "en": "Blue, white, red, white, blue horizontal stripes, with the red one widest."
+    },
+    "tip": {
+      "ja": "1949年の憲法で常備軍を廃止した国。国名は「豊かな海岸」の意味。タイ国旗とは色の並びが逆。",
+      "en": "Abolished its standing army in the 1949 constitution. Its name means \"rich coast\". Its flag reverses Thailand's color order."
+    }
+  },
+  "pa": {
+    "id": "591",
+    "label_point": [-80.3, 8.6],
+    "name": {
+      "ja": "パナマ",
+      "en": "Panama"
+    },
+    "capital": {
+      "ja": "パナマシティ",
+      "en": "Panama City"
+    },
+    "flag": {
+      "ja": "4分割で白地に青い星、赤、青、白地に赤い星。青と赤は当時の二大政党を表すとされる。",
+      "en": "Quartered: white with a blue star, red, blue, and white with a red star. Blue and red are said to be the two main parties of the time."
+    },
+    "tip": {
+      "ja": "南北アメリカをつなぐ地峡の国。太平洋とカリブ海を結ぶパナマ運河がある。",
+      "en": "The isthmus linking North and South America, home of the Panama Canal joining the Pacific and Caribbean."
+    }
+  },
+  "cu": {
+    "id": "192",
+    "label_point": [-79.5, 21.8],
+    "name": {
+      "ja": "キューバ",
+      "en": "Cuba"
+    },
+    "capital": {
+      "ja": "ハバナ",
+      "en": "Havana"
+    },
+    "flag": {
+      "ja": "青と白の5本の横縞と旗竿側の赤い三角形に白い星。プエルトリコの旗とは色が逆。",
+      "en": "Five blue and white stripes with a red triangle holding a white star at the hoist. Puerto Rico's flag has the colors reversed."
+    },
+    "tip": {
+      "ja": "カリブ海最大の島国で、ワニの形にたとえられる。葉巻やサトウキビで有名。",
+      "en": "The largest Caribbean island nation, likened to a crocodile in shape. Famous for cigars and sugarcane."
+    }
+  },
+  "bs": {
+    "id": "044",
+    "label_point": [-77.6, 24.6],
+    "name": {
+      "ja": "バハマ",
+      "en": "Bahamas"
+    },
+    "capital": {
+      "ja": "ナッソー",
+      "en": "Nassau"
+    },
+    "flag": {
+      "ja": "水色・金・水色の横三色と旗竿側の黒い三角形。水色は海、金は砂浜、黒は国民の力強さを表す。",
+      "en": "Aquamarine, gold, aquamarine stripes with a black triangle at the hoist. Blue is the sea, gold the beaches, black the people's strength."
+    },
+    "tip": {
+      "ja": "フロリダ半島の南東に連なる島国。コロンブスが最初に上陸した地とされる。",
+      "en": "An island chain southeast of Florida. Said to be where Columbus first landed."
+    }
+  },
+  "jm": {
+    "id": "388",
+    "name": {
+      "ja": "ジャマイカ",
+      "en": "Jamaica"
+    },
+    "capital": {
+      "ja": "キングストン",
+      "en": "Kingston"
+    },
+    "flag": {
+      "ja": "黄色の斜め十字で分け、上下が緑、左右が黒。赤・白・青を一切使わない珍しい国旗。",
+      "en": "A yellow diagonal cross with green top and bottom and black left and right. Rare for using no red, white or blue at all."
+    },
+    "tip": {
+      "ja": "レゲエ音楽とブルーマウンテンコーヒーで有名。陸上のウサイン・ボルト選手の出身国。",
+      "en": "Famous for reggae and Blue Mountain coffee. Home country of sprinter Usain Bolt."
+    }
+  },
+  "ht": {
+    "id": "332",
+    "label_point": [-72.6, 19],
+    "name": {
+      "ja": "ハイチ",
+      "en": "Haiti"
+    },
+    "capital": {
+      "ja": "ポルトープランス",
+      "en": "Port-au-Prince"
+    },
+    "flag": {
+      "ja": "上が青、下が赤の横二色で中央に国章。フランス国旗から白を取り除いて作ったと言われる。",
+      "en": "Blue over red with the coat of arms in the center. Said to have been made by removing the white from the French flag."
+    },
+    "tip": {
+      "ja": "イスパニョーラ島の西側。1804年に独立した世界初の黒人共和国。",
+      "en": "The western part of Hispaniola. Independent in 1804 as the world's first Black republic."
+    }
+  },
+  "do": {
+    "id": "214",
+    "name": {
+      "ja": "ドミニカ共和国",
+      "en": "Dominican Republic"
+    },
+    "capital": {
+      "ja": "サントドミンゴ",
+      "en": "Santo Domingo"
+    },
+    "flag": {
+      "ja": "白い十字で4分割し青と赤を交互に配置、中央に聖書を描いた国章。",
+      "en": "A white cross dividing alternating blue and red quarters, with a coat of arms showing a Bible in the center."
+    },
+    "tip": {
+      "ja": "イスパニョーラ島の東側でハイチと島を分け合う。島国のドミニカ国とは別の国。野球が盛ん。",
+      "en": "The eastern part of Hispaniola, shared with Haiti. Not the same as the island nation of Dominica. Baseball is hugely popular."
+    }
+  },
+  "kn": {
+    "id": "659",
+    "label_point": [-62.75, 17.3],
+    "name": {
+      "ja": "セントクリストファー・ネービス",
+      "en": "Saint Kitts and Nevis"
+    },
+    "capital": {
+      "ja": "バセテール",
+      "en": "Basseterre"
+    },
+    "flag": {
+      "ja": "緑と赤を、黄色で縁取った黒い斜めの帯で分け、黒帯に白い星2つを描く。",
+      "en": "Green and red divided by a yellow-edged black diagonal band bearing two white stars."
+    },
+    "tip": {
+      "ja": "カリブ海の2つの島からなり、南北アメリカで面積・人口ともに最小の国。",
+      "en": "Two Caribbean islands; the smallest country in the Americas by both area and population."
+    }
+  },
+  "ag": {
+    "id": "028",
+    "label_point": [-61.8, 17.1],
+    "name": {
+      "ja": "アンティグア・バーブーダ",
+      "en": "Antigua and Barbuda"
+    },
+    "capital": {
+      "ja": "セントジョンズ",
+      "en": "St. John's"
+    },
+    "flag": {
+      "ja": "赤地のV字の中に黒・青・白の横帯と昇る黄色い太陽。Vは勝利を表すとされる。",
+      "en": "A red field with a V containing black, blue and white stripes and a rising yellow sun. The V is said to stand for victory."
+    },
+    "tip": {
+      "ja": "アンティグア島とバーブーダ島などからなる。365の砂浜があると言われる。",
+      "en": "Made up of Antigua, Barbuda and smaller islands. Said to have 365 beaches."
+    }
+  },
+  "dm": {
+    "id": "212",
+    "label_point": [-61.35, 15.42],
+    "name": {
+      "ja": "ドミニカ国",
+      "en": "Dominica"
+    },
+    "capital": {
+      "ja": "ロゾー",
+      "en": "Roseau"
+    },
+    "flag": {
+      "ja": "緑地に黄・黒・白の十字、中央の赤い円に国鳥ミカドボウシインコと10の星。紫色を使う珍しい国旗。",
+      "en": "Green with a yellow-black-white cross and a red disc bearing the Sisserou parrot and 10 stars. Rare for using purple."
+    },
+    "tip": {
+      "ja": "豊かな自然から「カリブ海の植物園」とも呼ばれる。ドミニカ共和国とは別の国。",
+      "en": "Called the \"Nature Island of the Caribbean\" for its lush nature. A different country from the Dominican Republic."
+    }
+  },
+  "lc": {
+    "id": "662",
+    "label_point": [-60.97, 13.9],
+    "name": {
+      "ja": "セントルシア",
+      "en": "Saint Lucia"
+    },
+    "capital": {
+      "ja": "カストリーズ",
+      "en": "Castries"
+    },
+    "flag": {
+      "ja": "水色地に白と黒で縁取られた黄色い三角形が重なる。島の二つの尖った山ピトンを表す。",
+      "en": "Light blue with overlapping yellow and black triangles edged in white, representing the island's twin peaks, the Pitons."
+    },
+    "tip": {
+      "ja": "国名は聖ルチアに由来する。ピトン山を含む地域は世界遺産。",
+      "en": "Named after Saint Lucy. The area including the Pitons is a World Heritage Site."
+    }
+  },
+  "vc": {
+    "id": "670",
+    "label_point": [-61.2, 13.25],
+    "name": {
+      "ja": "セントビンセント・グレナディーン",
+      "en": "Saint Vincent and the Grenadines"
+    },
+    "capital": {
+      "ja": "キングスタウン",
+      "en": "Kingstown"
+    },
+    "flag": {
+      "ja": "青・黄・緑の縦三色で、中央にV字形に並ぶ緑の菱形3つ。Vは国名の頭文字を表す。",
+      "en": "Blue, yellow, green vertical stripes with three green diamonds in a V shape. The V stands for the country's initial."
+    },
+    "tip": {
+      "ja": "セントビンセント島とグレナディーン諸島からなる。映画『パイレーツ・オブ・カリビアン』のロケ地として知られる。",
+      "en": "Saint Vincent plus the Grenadines. Known as a filming location for Pirates of the Caribbean."
+    }
+  },
+  "bb": {
+    "id": "052",
+    "label_point": [-59.55, 13.17],
+    "name": {
+      "ja": "バルバドス",
+      "en": "Barbados"
+    },
+    "capital": {
+      "ja": "ブリッジタウン",
+      "en": "Bridgetown"
+    },
+    "flag": {
+      "ja": "青・金・青の縦三色で中央に黒い三叉槍の頭。柄が折れているのは植民地からの決別を表す。",
+      "en": "Blue, gold, blue vertical stripes with a black trident head. Its broken shaft symbolizes the break from colonial rule."
+    },
+    "tip": {
+      "ja": "小アンティル諸島の最も東にある島。2021年に共和制へ移行した。歌手リアーナの出身地。",
+      "en": "The easternmost island of the Lesser Antilles. Became a republic in 2021. Birthplace of singer Rihanna."
+    }
+  },
+  "gd": {
+    "id": "308",
+    "label_point": [-61.68, 12.12],
+    "name": {
+      "ja": "グレナダ",
+      "en": "Grenada"
+    },
+    "capital": {
+      "ja": "セントジョージズ",
+      "en": "St. George's"
+    },
+    "flag": {
+      "ja": "赤い枠に黄と緑の斜め分割、7つの黄色い星と旗竿側にナツメグの実を描く。",
+      "en": "A red border around yellow and green diagonal triangles, with seven yellow stars and a nutmeg at the hoist."
+    },
+    "tip": {
+      "ja": "「スパイスの島」と呼ばれ、ナツメグの産地として有名。国旗にも描かれている。",
+      "en": "Called the \"Island of Spice\" and famous for nutmeg, which even appears on its flag."
+    }
+  },
+  "tt": {
+    "id": "780",
+    "label_point": [-61.3, 10.45],
+    "name": {
+      "ja": "トリニダード・トバゴ",
+      "en": "Trinidad and Tobago"
+    },
+    "capital": {
+      "ja": "ポートオブスペイン",
+      "en": "Port of Spain"
+    },
+    "flag": {
+      "ja": "赤地に白で縁取った黒い斜めの帯。赤は太陽の活力、黒は国民の団結、白は海を表すとされる。",
+      "en": "Red with a white-edged black diagonal band. Red is said to be the sun's energy, black the people's unity, white the sea."
+    },
+    "tip": {
+      "ja": "南米ベネズエラのすぐ沖にある島国。スチールパン発祥の地で、カーニバルが有名。",
+      "en": "An island nation just off Venezuela. Birthplace of the steelpan, famous for its Carnival."
+    }
+  },
+  "co": {
+    "id": "170",
+    "name": {
+      "ja": "コロンビア",
+      "en": "Colombia"
+    },
+    "capital": {
+      "ja": "ボゴタ",
+      "en": "Bogotá"
+    },
+    "flag": {
+      "ja": "黄・青・赤の横縞で黄が上半分を占める。エクアドル・ベネズエラと共通の、大コロンビア由来の配色。",
+      "en": "Yellow, blue and red horizontal stripes, yellow filling the top half. Shared with Ecuador and Venezuela, from Gran Colombia."
+    },
+    "tip": {
+      "ja": "南米北西端で太平洋とカリブ海の両方に面する。国名はコロンブスにちなみ、コーヒーとエメラルドで有名。",
+      "en": "In northwest South America, facing both the Pacific and the Caribbean. Named after Columbus; famous for coffee and emeralds."
+    }
+  },
+  "ve": {
+    "id": "862",
+    "name": {
+      "ja": "ベネズエラ",
+      "en": "Venezuela"
+    },
+    "capital": {
+      "ja": "カラカス",
+      "en": "Caracas"
+    },
+    "flag": {
+      "ja": "黄・青・赤の均等な横三色旗で、中央に8つの白い星が弧を描き、左上に国章。",
+      "en": "Equal yellow, blue and red horizontal stripes, with an arc of eight white stars in the center and the coat of arms at upper left."
+    },
+    "tip": {
+      "ja": "国名は「小さなベネチア」の意味と言われる。世界最大の落差をもつ滝エンジェルフォールがある。",
+      "en": "Its name is said to mean \"little Venice.\" Home of Angel Falls, the world's highest waterfall."
+    }
+  },
+  "gy": {
+    "id": "328",
+    "name": {
+      "ja": "ガイアナ",
+      "en": "Guyana"
+    },
+    "capital": {
+      "ja": "ジョージタウン",
+      "en": "Georgetown"
+    },
+    "flag": {
+      "ja": "緑地に白縁の黄色い矢じり形と、黒縁の赤い三角形。「黄金の矢じり」と呼ばれる。",
+      "en": "Green with a white-edged yellow arrowhead and a black-edged red triangle, known as \"the Golden Arrowhead.\""
+    },
+    "tip": {
+      "ja": "南米で唯一英語が公用語の国。国名は先住民の言葉で「水の多い土地」の意味と言われる。",
+      "en": "The only South American country with English as its official language. Its name is said to mean \"land of many waters\" in an Indigenous language."
+    }
+  },
+  "sr": {
+    "id": "740",
+    "name": {
+      "ja": "スリナム",
+      "en": "Suriname"
+    },
+    "capital": {
+      "ja": "パラマリボ",
+      "en": "Paramaribo"
+    },
+    "flag": {
+      "ja": "緑・白・赤・白・緑の横縞で、中央の太い赤帯に黄色い星。",
+      "en": "Green-white-red-white-green horizontal stripes, with a yellow star on the wide red band in the center."
+    },
+    "tip": {
+      "ja": "ガイアナと仏領ギアナに挟まれた南米最小の国。旧オランダ領で、南米で唯一オランダ語が公用語。",
+      "en": "South America's smallest country, between Guyana and French Guiana. A former Dutch colony, the only one in South America with Dutch as official language."
+    }
+  },
+  "ec": {
+    "id": "218",
+    "label_point": [-78.4, -1.5],
+    "name": {
+      "ja": "エクアドル",
+      "en": "Ecuador"
+    },
+    "capital": {
+      "ja": "キト",
+      "en": "Quito"
+    },
+    "flag": {
+      "ja": "黄・青・赤の横縞で中央にコンドルの国章。コロンビア旗とは国章の有無で見分ける。",
+      "en": "Yellow, blue and red horizontal stripes with a condor coat of arms in the center, which sets it apart from Colombia's flag."
+    },
+    "tip": {
+      "ja": "国名はスペイン語で「赤道」。ガラパゴス諸島も領土で、首都キトは標高約2,850mの高地にある。",
+      "en": "Its name is Spanish for \"equator.\" Includes the Galápagos Islands; Quito sits high up at about 2,850 m."
+    }
+  },
+  "pe": {
+    "id": "604",
+    "name": {
+      "ja": "ペルー",
+      "en": "Peru"
+    },
+    "capital": {
+      "ja": "リマ",
+      "en": "Lima"
+    },
+    "flag": {
+      "ja": "赤・白・赤の縦三色旗。独立の英雄サン・マルティンが見たフラミンゴの色に由来するという伝説がある。",
+      "en": "A vertical tricolor of red, white and red. Legend says independence hero San Martín took the colors from flamingos he saw."
+    },
+    "tip": {
+      "ja": "インカ帝国の中心地で、マチュピチュやナスカの地上絵がある。アンデス山脈と太平洋に挟まれる。",
+      "en": "Heart of the Inca Empire, with Machu Picchu and the Nazca Lines. Lies between the Andes and the Pacific."
+    }
+  },
+  "br": {
+    "id": "076",
+    "name": {
+      "ja": "ブラジル",
+      "en": "Brazil"
+    },
+    "capital": {
+      "ja": "ブラジリア",
+      "en": "Brasília"
+    },
+    "flag": {
+      "ja": "緑地に黄色のひし形、中に星空を描いた青い円と標語「秩序と進歩」。星は州と連邦区を表す。",
+      "en": "A yellow diamond on green holding a blue starry globe with the motto \"Order and Progress.\" The stars represent the states and federal district."
+    },
+    "tip": {
+      "ja": "南米最大の国でポルトガル語が公用語。首都はリオではなく計画都市ブラジリア。日系人が多い。",
+      "en": "South America's largest country, Portuguese-speaking. The capital is the planned city Brasília, not Rio. Has a large Japanese-descended community."
+    }
+  },
+  "bo": {
+    "id": "068",
+    "name": {
+      "ja": "ボリビア",
+      "en": "Bolivia"
+    },
+    "capital": {
+      "ja": "スクレ（憲法上）／ラパス（政府所在地）",
+      "en": "Sucre (constitutional) / La Paz (seat of government)"
+    },
+    "flag": {
+      "ja": "赤・黄・緑の横三色旗。赤は独立の英雄の血、黄は鉱物資源、緑は自然を表すとされる。",
+      "en": "A horizontal tricolor of red, yellow and green. Red is said to mean heroes' blood, yellow mineral wealth, green nature."
+    },
+    "tip": {
+      "ja": "南米の内陸国で、国名は独立の英雄シモン・ボリバルにちなむ。ウユニ塩湖とチチカカ湖が有名。",
+      "en": "A landlocked South American country named after independence hero Simón Bolívar. Famous for the Uyuni salt flat and Lake Titicaca."
+    }
+  },
+  "py": {
+    "id": "600",
+    "name": {
+      "ja": "パラグアイ",
+      "en": "Paraguay"
+    },
+    "capital": {
+      "ja": "アスンシオン",
+      "en": "Asunción"
+    },
+    "flag": {
+      "ja": "赤・白・青の横三色旗で中央に紋章。表と裏で紋章が異なる珍しい国旗。",
+      "en": "Red-white-blue horizontal stripes with an emblem in the center. Unusually, the emblem differs on the front and back."
+    },
+    "tip": {
+      "ja": "ブラジル・アルゼンチン・ボリビアに囲まれた内陸国。スペイン語と先住民のグアラニー語が公用語。",
+      "en": "Landlocked between Brazil, Argentina and Bolivia. Spanish and the Indigenous Guaraní language are both official."
+    }
+  },
+  "cl": {
+    "id": "152",
+    "label_point": [-70.8, -30],
+    "name": {
+      "ja": "チリ",
+      "en": "Chile"
+    },
+    "capital": {
+      "ja": "サンティアゴ",
+      "en": "Santiago"
+    },
+    "flag": {
+      "ja": "上が白、下が赤の二色で、左上の青地に白い星。白はアンデスの雪、青は空、赤は血を表すとされる。",
+      "en": "White over red with a white star on a blue square at upper left. White is said to mean Andean snow, blue the sky, red blood."
+    },
+    "tip": {
+      "ja": "南北約4,300kmの細長い国で、アンデス山脈と太平洋に挟まれる。モアイ像のイースター島も領土。",
+      "en": "A long, thin country about 4,300 km north to south, between the Andes and the Pacific. Easter Island and its moai belong to it."
+    }
+  },
+  "ar": {
+    "id": "032",
+    "label_point": [-65, -35],
+    "name": {
+      "ja": "アルゼンチン",
+      "en": "Argentina"
+    },
+    "capital": {
+      "ja": "ブエノスアイレス",
+      "en": "Buenos Aires"
+    },
+    "flag": {
+      "ja": "水色・白・水色の横縞で中央に顔のある「五月の太陽」。水色と白は空と雲を表すとされる。",
+      "en": "Light blue-white-light blue horizontal stripes with the face-bearing \"Sun of May\" in the center. Blue and white are said to mean sky and clouds."
+    },
+    "tip": {
+      "ja": "国名はラテン語の「銀」に由来。タンゴとサッカーで有名で、西側はアンデス山脈でチリと接する。",
+      "en": "Its name comes from the Latin for \"silver.\" Famous for tango and soccer; the Andes form its western border with Chile."
+    }
+  },
+  "uy": {
+    "id": "858",
+    "name": {
+      "ja": "ウルグアイ",
+      "en": "Uruguay"
+    },
+    "capital": {
+      "ja": "モンテビデオ",
+      "en": "Montevideo"
+    },
+    "flag": {
+      "ja": "白と青の9本の横縞と、左上に「五月の太陽」。太陽はアルゼンチン旗と共通。",
+      "en": "Nine white and blue horizontal stripes with the \"Sun of May\" at upper left, the same sun as on Argentina's flag."
+    },
+    "tip": {
+      "ja": "ブラジルとアルゼンチンに挟まれた国。1930年の第1回サッカーW杯の開催国で優勝国。",
+      "en": "Lies between Brazil and Argentina. Hosted and won the first soccer World Cup in 1930."
+    }
+  },
+  "ma": {
+    "id": "504",
+    "label_point": [-6.5, 32],
+    "name": {
+      "ja": "モロッコ",
+      "en": "Morocco"
+    },
+    "capital": {
+      "ja": "ラバト",
+      "en": "Rabat"
+    },
+    "flag": {
+      "ja": "赤地の中央に緑の五芒星。赤は王家と歴史、緑の星は「ソロモンの印」とも呼ばれ、イスラムを表すとされる。",
+      "en": "A green five-pointed star on red. Red stands for the royal family and history; the star, also called the \"Seal of Solomon,\" is said to represent Islam."
+    },
+    "tip": {
+      "ja": "アフリカ北西端でジブラルタル海峡を挟みスペインと向き合う。最大都市カサブランカは首都ではないので注意。",
+      "en": "At Africa's northwest tip, facing Spain across the Strait of Gibraltar. Careful: the largest city, Casablanca, is not the capital."
+    }
+  },
+  "dz": {
+    "id": "012",
+    "name": {
+      "ja": "アルジェリア",
+      "en": "Algeria"
+    },
+    "capital": {
+      "ja": "アルジェ",
+      "en": "Algiers"
+    },
+    "flag": {
+      "ja": "左が緑・右が白の二色に赤い三日月と星。緑はイスラム、白は平和、赤は独立戦争で流された血を表すとされる。",
+      "en": "Green (left) and white (right) with a red crescent and star. Green is said to stand for Islam, white for peace, and red for blood shed in the war of independence."
+    },
+    "tip": {
+      "ja": "アフリカで面積が最大の国で、国土の大部分はサハラ砂漠。首都アルジェは国名とほぼ同じ名前。",
+      "en": "Africa's largest country by area, mostly Sahara Desert. The capital, Algiers, shares nearly the same name as the country."
+    }
+  },
+  "tn": {
+    "id": "788",
+    "name": {
+      "ja": "チュニジア",
+      "en": "Tunisia"
+    },
+    "capital": {
+      "ja": "チュニス",
+      "en": "Tunis"
+    },
+    "flag": {
+      "ja": "赤地の中央に白い円、その中に赤い三日月と星。オスマン帝国時代の旗の影響を受けたデザイン。",
+      "en": "A white disc on red holding a red crescent and star, a design influenced by Ottoman-era flags."
+    },
+    "tip": {
+      "ja": "アフリカ大陸の最北端がある国。古代カルタゴの遺跡が有名で、首都チュニスは国名とほぼ同じ名前。",
+      "en": "Home to the northernmost point of mainland Africa and famous for the ruins of ancient Carthage. The capital, Tunis, nearly matches the country's name."
+    }
+  },
+  "ly": {
+    "id": "434",
+    "name": {
+      "ja": "リビア",
+      "en": "Libya"
+    },
+    "capital": {
+      "ja": "トリポリ",
+      "en": "Tripoli"
+    },
+    "flag": {
+      "ja": "赤・黒・緑の横三色の中央に白い三日月と星。王国時代の旗で、2011年に再び採用された。",
+      "en": "Red, black and green horizontal stripes with a white crescent and star. The flag of the former kingdom, readopted in 2011."
+    },
+    "tip": {
+      "ja": "エジプトの西隣で国土の大半が砂漠。首都トリポリと同じ名前の都市がレバノンにもある。",
+      "en": "Egypt's western neighbor, mostly desert. Lebanon also has a city named Tripoli."
+    }
+  },
+  "eg": {
+    "id": "818",
+    "name": {
+      "ja": "エジプト",
+      "en": "Egypt"
+    },
+    "capital": {
+      "ja": "カイロ",
+      "en": "Cairo"
+    },
+    "flag": {
+      "ja": "赤・白・黒の横三色の中央に金色の「サラディンの鷲」。汎アラブ色を用いた旗。",
+      "en": "Red, white and black horizontal stripes with the golden Eagle of Saladin in the center, using Pan-Arab colors."
+    },
+    "tip": {
+      "ja": "ナイル川とピラミッドの国。スエズ運河の東のシナイ半島はアジア側にあり、二つの大陸にまたがる。",
+      "en": "Land of the Nile and the pyramids. The Sinai Peninsula, east of the Suez Canal, lies in Asia, so Egypt spans two continents."
+    }
+  },
+  "sd": {
+    "id": "729",
+    "name": {
+      "ja": "スーダン",
+      "en": "Sudan"
+    },
+    "capital": {
+      "ja": "ハルツーム",
+      "en": "Khartoum"
+    },
+    "flag": {
+      "ja": "赤・白・黒の横三色に、旗竿側の緑の三角形。汎アラブ色を用いた旗。",
+      "en": "Red, white and black horizontal stripes with a green triangle at the hoist, using Pan-Arab colors."
+    },
+    "tip": {
+      "ja": "首都ハルツームで青ナイルと白ナイルが合流する。2011年に南部が南スーダンとして独立した。",
+      "en": "The Blue Nile and White Nile meet at Khartoum. In 2011 the south became independent as South Sudan."
+    }
+  },
+  "mr": {
+    "id": "478",
+    "name": {
+      "ja": "モーリタニア",
+      "en": "Mauritania"
+    },
+    "capital": {
+      "ja": "ヌアクショット",
+      "en": "Nouakchott"
+    },
+    "flag": {
+      "ja": "緑地に金色の三日月と星はイスラムを表す。上下の赤い帯は2017年に追加され、独立のための血を表す。",
+      "en": "A gold crescent and star on green represent Islam. Red bands at top and bottom were added in 2017 for the blood shed for independence."
+    },
+    "tip": {
+      "ja": "アフリカ西端で大西洋に面する砂漠の国。日本に輸入されるタコの主要な産地として知られる。",
+      "en": "A desert country on Africa's western Atlantic coast, known as a major source of octopus imported to Japan."
+    }
+  },
+  "ml": {
+    "id": "466",
+    "name": {
+      "ja": "マリ",
+      "en": "Mali"
+    },
+    "capital": {
+      "ja": "バマコ",
+      "en": "Bamako"
+    },
+    "flag": {
+      "ja": "緑・黄・赤の縦三色で、汎アフリカ色を用いる。",
+      "en": "Green, yellow and red vertical stripes in Pan-African colors."
+    },
+    "tip": {
+      "ja": "古都トンブクトゥがある内陸国。ギニアの国旗は赤・黄・緑で並びが逆。マリは旗竿側が「緑」と覚えよう。",
+      "en": "A landlocked country home to ancient Timbuktu. Guinea's flag reverses the order (red-yellow-green); remember Mali starts with green at the hoist."
+    }
+  },
+  "ne": {
+    "id": "562",
+    "name": {
+      "ja": "ニジェール",
+      "en": "Niger"
+    },
+    "capital": {
+      "ja": "ニアメ",
+      "en": "Niamey"
+    },
+    "flag": {
+      "ja": "橙・白・緑の横三色に橙の円。橙はサハラ、緑は南部の草原、円は太陽を表すとされる。",
+      "en": "Orange, white and green horizontal stripes with an orange disc. Orange is said to mean the Sahara, green the southern grasslands, and the disc the sun."
+    },
+    "tip": {
+      "ja": "国名はニジェール川から。南隣ナイジェリアと名前が似る。国旗はインドと似るが中央が円（インドは法輪）。",
+      "en": "Named after the Niger River; easy to confuse with southern neighbor Nigeria. Its flag resembles India's, but with a disc instead of a wheel."
+    }
+  },
+  "td": {
+    "id": "148",
+    "name": {
+      "ja": "チャド",
+      "en": "Chad"
+    },
+    "capital": {
+      "ja": "ンジャメナ",
+      "en": "N'Djamena"
+    },
+    "flag": {
+      "ja": "青・黄・赤の縦三色。ルーマニアの国旗とほぼ同じで、チャドの青のほうがやや濃い。",
+      "en": "Blue, yellow and red vertical stripes, almost identical to Romania's flag; Chad's blue is slightly darker."
+    },
+    "tip": {
+      "ja": "国名はチャド湖に由来する内陸国。首都ンジャメナは「ン」で始まる珍しい地名。",
+      "en": "A landlocked country named after Lake Chad. Its capital, N'Djamena, stands out for the apostrophe in its name."
+    }
+  },
+  "cv": {
+    "id": "132",
+    "label_point": [-23.6, 15.1],
+    "name": {
+      "ja": "カーボベルデ",
+      "en": "Cabo Verde"
+    },
+    "capital": {
+      "ja": "プライア",
+      "en": "Praia"
+    },
+    "flag": {
+      "ja": "青地に白・赤・白の横線と、10個の黄色い星の輪。星は主要な10の島を表す。",
+      "en": "Blue with white-red-white horizontal lines and a ring of ten yellow stars representing the ten main islands."
+    },
+    "tip": {
+      "ja": "国名はポルトガル語で「緑の岬」。セネガル沖の大西洋に浮かぶ島国で、岬の名もセネガルのヴェルデ岬から。",
+      "en": "Portuguese for \"Green Cape,\" named after Senegal's Cape Verde. An island nation in the Atlantic off Senegal."
+    }
+  },
+  "sn": {
+    "id": "686",
+    "label_point": [-14.6, 14.6],
+    "name": {
+      "ja": "セネガル",
+      "en": "Senegal"
+    },
+    "capital": {
+      "ja": "ダカール",
+      "en": "Dakar"
+    },
+    "flag": {
+      "ja": "緑・黄・赤の縦三色の中央に緑の星。汎アフリカ色を用いる。",
+      "en": "Green, yellow and red vertical stripes with a green star in the center, in Pan-African colors."
+    },
+    "tip": {
+      "ja": "アフリカ大陸最西端のヴェルデ岬がある。マリの国旗に緑の星を足すとセネガルと覚えよう。",
+      "en": "Home to Cape Verde, mainland Africa's westernmost point. Remember: Mali's flag plus a green star equals Senegal."
+    }
+  },
+  "gm": {
+    "id": "270",
+    "label_point": [-15.4, 13.45],
+    "name": {
+      "ja": "ガンビア",
+      "en": "Gambia"
+    },
+    "capital": {
+      "ja": "バンジュール",
+      "en": "Banjul"
+    },
+    "flag": {
+      "ja": "赤・青・緑の横縞を白い細線で区切る。中央の青はガンビア川を表す。",
+      "en": "Red, blue and green horizontal stripes separated by thin white lines. The central blue represents the Gambia River."
+    },
+    "tip": {
+      "ja": "ガンビア川沿いに細長く、海側以外をセネガルに囲まれる。アフリカ大陸本土で最も小さい国。",
+      "en": "A thin strip along the Gambia River, surrounded by Senegal except at the coast. The smallest country on mainland Africa."
+    }
+  },
+  "gw": {
+    "id": "624",
+    "label_point": [-15, 12],
+    "name": {
+      "ja": "ギニアビサウ",
+      "en": "Guinea-Bissau"
+    },
+    "capital": {
+      "ja": "ビサウ",
+      "en": "Bissau"
+    },
+    "flag": {
+      "ja": "旗竿側の赤い縦帯に黒い星、右側は上が黄・下が緑。汎アフリカ色で、黒い星はアフリカを表す。",
+      "en": "A red vertical band with a black star at the hoist, yellow over green on the right. Pan-African colors; the black star represents Africa."
+    },
+    "tip": {
+      "ja": "旧ポルトガル領。首都名ビサウを国名に付けて、旧フランス領のギニアと区別している。",
+      "en": "A former Portuguese colony. It adds its capital's name, Bissau, to distinguish itself from former French Guinea."
+    }
+  },
+  "gn": {
+    "id": "324",
+    "name": {
+      "ja": "ギニア",
+      "en": "Guinea"
+    },
+    "capital": {
+      "ja": "コナクリ",
+      "en": "Conakry"
+    },
+    "flag": {
+      "ja": "赤・黄・緑の縦三色（汎アフリカ色）。国の標語「労働・正義・連帯」を表すとされる。",
+      "en": "Red, yellow and green vertical stripes (Pan-African colors), said to stand for the motto \"Work, Justice, Solidarity.\""
+    },
+    "tip": {
+      "ja": "マリの国旗と色の並びが逆で、ギニアは旗竿側が「赤」。アルミの原料ボーキサイトの埋蔵量が世界有数。",
+      "en": "Its flag reverses Mali's: Guinea starts with red at the hoist. Holds some of the world's largest reserves of bauxite, the ore of aluminum."
+    }
+  },
+  "sl": {
+    "id": "694",
+    "name": {
+      "ja": "シエラレオネ",
+      "en": "Sierra Leone"
+    },
+    "capital": {
+      "ja": "フリータウン",
+      "en": "Freetown"
+    },
+    "flag": {
+      "ja": "緑・白・青の横三色。緑は農業と山、白は統一と正義、青は大西洋と港を表す。",
+      "en": "Green, white and blue horizontal stripes: green for agriculture and mountains, white for unity and justice, blue for the Atlantic and harbor."
+    },
+    "tip": {
+      "ja": "国名はポルトガル語の「ライオンの山」に由来。首都フリータウンは解放奴隷の入植地として始まった。",
+      "en": "The name comes from Portuguese for \"Lion Mountains.\" The capital, Freetown, began as a settlement of freed slaves."
+    }
+  },
+  "lr": {
+    "id": "430",
+    "name": {
+      "ja": "リベリア",
+      "en": "Liberia"
+    },
+    "capital": {
+      "ja": "モンロビア",
+      "en": "Monrovia"
+    },
+    "flag": {
+      "ja": "赤白11本の横縞と、左上の青い四角に白い星1つ。米国旗がモデル。",
+      "en": "Eleven red and white horizontal stripes with one white star in a blue square at top left, modeled on the US flag."
+    },
+    "tip": {
+      "ja": "米国の解放奴隷の入植で建国された国。首都モンロビアは米大統領モンローにちなむ。",
+      "en": "Founded by freed slaves from the United States. The capital, Monrovia, is named after US President James Monroe."
+    }
+  },
+  "ci": {
+    "id": "384",
+    "name": {
+      "ja": "コートジボワール",
+      "en": "Côte d'Ivoire"
+    },
+    "capital": {
+      "ja": "ヤムスクロ（法律上。経済の中心はアビジャン）",
+      "en": "Yamoussoukro (official; Abidjan is the economic center)"
+    },
+    "flag": {
+      "ja": "橙・白・緑の縦三色。アイルランドの国旗と並びが逆で、旗竿側が橙なのがコートジボワール。",
+      "en": "Orange, white and green vertical stripes. Ireland's flag reverses the order; Côte d'Ivoire has orange at the hoist."
+    },
+    "tip": {
+      "ja": "国名はフランス語で「象牙海岸」。カカオ豆の生産量が世界一の国。",
+      "en": "The name is French for \"Ivory Coast.\" The world's largest producer of cocoa beans."
+    }
+  },
+  "bf": {
+    "id": "854",
+    "name": {
+      "ja": "ブルキナファソ",
+      "en": "Burkina Faso"
+    },
+    "capital": {
+      "ja": "ワガドゥグー",
+      "en": "Ouagadougou"
+    },
+    "flag": {
+      "ja": "上が赤、下が緑の二色の中央に黄色い星。赤は革命、緑は豊かさ、星は革命の導きを表すとされる。",
+      "en": "Red over green with a yellow star in the center. Red is said to mean revolution, green abundance, and the star the revolution's guiding light."
+    },
+    "tip": {
+      "ja": "国名は「高潔な人々の国」の意味で、旧名はオートボルタ。首都ワガドゥグーの響きで覚えよう。",
+      "en": "The name means \"land of upright people\"; formerly Upper Volta. The capital's memorable name, Ouagadougou, is a classic quiz favorite."
+    }
+  },
+  "gh": {
+    "id": "288",
+    "name": {
+      "ja": "ガーナ",
+      "en": "Ghana"
+    },
+    "capital": {
+      "ja": "アクラ",
+      "en": "Accra"
+    },
+    "flag": {
+      "ja": "赤・黄・緑の横三色に黒い星。旧植民地で初めて汎アフリカ色を採用し、黒い星はアフリカの自由を表す。",
+      "en": "Red, yellow and green horizontal stripes with a black star. The first former colony to adopt Pan-African colors; the star represents African freedom."
+    },
+    "tip": {
+      "ja": "1957年に独立した、サハラ以南の旧植民地で最初期の独立国。カカオの産地で、野口英世が亡くなった地。",
+      "en": "Independent in 1957, one of the first sub-Saharan colonies to gain independence. A cocoa producer, and where Japanese scientist Hideyo Noguchi died."
+    }
+  },
+  "tg": {
+    "id": "768",
+    "label_point": [1, 8.6],
+    "name": {
+      "ja": "トーゴ",
+      "en": "Togo"
+    },
+    "capital": {
+      "ja": "ロメ",
+      "en": "Lomé"
+    },
+    "flag": {
+      "ja": "緑と黄の5本の横縞と、左上の赤い四角に白い星。5本の縞は国内の5つの地方を表す。",
+      "en": "Five green and yellow horizontal stripes with a white star on a red square at top left. The stripes represent the five regions."
+    },
+    "tip": {
+      "ja": "ガーナとベナンに挟まれた、南北に細長い国。海岸に面した首都ロメは国の南端にある。",
+      "en": "A long, narrow country between Ghana and Benin. The coastal capital, Lomé, sits at its southern tip."
+    }
+  },
+  "bj": {
+    "id": "204",
+    "label_point": [2.3, 9.6],
+    "name": {
+      "ja": "ベナン",
+      "en": "Benin"
+    },
+    "capital": {
+      "ja": "ポルトノボ（憲法上。政府機能はコトヌー）",
+      "en": "Porto-Novo (constitutional; government functions are in Cotonou)"
+    },
+    "flag": {
+      "ja": "旗竿側に緑の縦帯、右側は上が黄・下が赤。汎アフリカ色を用いる。",
+      "en": "A green vertical band at the hoist, yellow over red on the right, in Pan-African colors."
+    },
+    "tip": {
+      "ja": "旧名はダホメー。トーゴとナイジェリアの間の細長い国で、ブードゥー教の発祥地と言われる。",
+      "en": "Formerly Dahomey. A narrow country between Togo and Nigeria, said to be the birthplace of Vodun (voodoo)."
+    }
+  },
+  "ng": {
+    "id": "566",
+    "name": {
+      "ja": "ナイジェリア",
+      "en": "Nigeria"
+    },
+    "capital": {
+      "ja": "アブジャ",
+      "en": "Abuja"
+    },
+    "flag": {
+      "ja": "緑・白・緑の縦三色。緑は農業と森林、白は平和と統一を表す。",
+      "en": "Green, white and green vertical stripes: green for agriculture and forests, white for peace and unity."
+    },
+    "tip": {
+      "ja": "アフリカで人口が最も多い国。国名はニジェール川から。1991年に首都がラゴスからアブジャへ移った。",
+      "en": "Africa's most populous country, named after the Niger River. The capital moved from Lagos to Abuja in 1991."
+    }
+  },
+  "cf": {
+    "id": "140",
+    "name": {
+      "ja": "中央アフリカ",
+      "en": "Central African Republic"
+    },
+    "capital": {
+      "ja": "バンギ",
+      "en": "Bangui"
+    },
+    "flag": {
+      "ja": "青・白・緑・黄の横縞を赤い縦帯が貫き、左上に黄色い星。仏国旗の色と汎アフリカ色を組み合わせた。",
+      "en": "Blue, white, green and yellow horizontal stripes crossed by a red vertical band, with a yellow star at top left. Combines French and Pan-African colors."
+    },
+    "tip": {
+      "ja": "名前の通りアフリカ大陸のほぼ中央にある内陸国。首都バンギはウバンギ川に面する。",
+      "en": "As the name says, a landlocked country near the center of Africa. The capital, Bangui, lies on the Ubangi River."
+    }
+  },
+  "cm": {
+    "id": "120",
+    "name": {
+      "ja": "カメルーン",
+      "en": "Cameroon"
+    },
+    "capital": {
+      "ja": "ヤウンデ",
+      "en": "Yaoundé"
+    },
+    "flag": {
+      "ja": "緑・赤・黄の縦三色の中央に黄色い星。汎アフリカ色を用いる。",
+      "en": "Green, red and yellow vertical stripes with a yellow star in the center, in Pan-African colors."
+    },
+    "tip": {
+      "ja": "国名はポルトガル語の「エビ」に由来。多様な自然から「アフリカの縮図」と呼ばれる。サッカー強豪国。",
+      "en": "The name comes from Portuguese for \"shrimp.\" Called \"Africa in miniature\" for its diverse nature; a football powerhouse."
+    }
+  },
+  "gq": {
+    "id": "226",
+    "label_point": [10.4, 1.6],
+    "name": {
+      "ja": "赤道ギニア",
+      "en": "Equatorial Guinea"
+    },
+    "capital": {
+      "ja": "マラボ",
+      "en": "Malabo"
+    },
+    "flag": {
+      "ja": "緑・白・赤の横三色に旗竿側の青い三角形、中央に国章（パンヤの木）。",
+      "en": "Green, white and red horizontal stripes with a blue triangle at the hoist and the national emblem (a silk cotton tree) in the center."
+    },
+    "tip": {
+      "ja": "アフリカで唯一スペイン語を公用語とする国。首都マラボは本土ではなくビオコ島にある。",
+      "en": "The only African country with Spanish as an official language. The capital, Malabo, is on Bioko Island, not the mainland."
+    }
+  },
+  "st": {
+    "id": "678",
+    "label_point": [6.6, 0.25],
+    "name": {
+      "ja": "サントメ・プリンシペ",
+      "en": "São Tomé and Príncipe"
+    },
+    "capital": {
+      "ja": "サントメ",
+      "en": "São Tomé"
+    },
+    "flag": {
+      "ja": "緑・黄・緑の横縞と旗竿側の赤い三角形。黄帯の黒い星2つは2つの主な島を表す。",
+      "en": "Green-yellow-green horizontal stripes with a red triangle at the hoist. Two black stars on the yellow represent the two main islands."
+    },
+    "tip": {
+      "ja": "ギニア湾に浮かぶサントメ島とプリンシペ島が国名。赤道直下にあり、カカオの産地として知られる。",
+      "en": "Named after its two islands, São Tomé and Príncipe, in the Gulf of Guinea. Lies near the equator and is known for cocoa."
+    }
+  },
+  "ga": {
+    "id": "266",
+    "name": {
+      "ja": "ガボン",
+      "en": "Gabon"
+    },
+    "capital": {
+      "ja": "リーブルビル",
+      "en": "Libreville"
+    },
+    "flag": {
+      "ja": "緑・黄・青の横三色。緑は森林、黄は赤道と太陽、青は海を表す。",
+      "en": "Green, yellow and blue horizontal stripes: green for forests, yellow for the equator and sun, blue for the sea."
+    },
+    "tip": {
+      "ja": "赤道が通り国土の大半が熱帯雨林。首都リーブルビルはフランス語で「自由の町」で、解放奴隷の入植に由来。",
+      "en": "The equator crosses it, and most of it is rainforest. Libreville means \"free town\" in French, from a freed-slave settlement."
+    }
+  },
+  "cg": {
+    "id": "178",
+    "name": {
+      "ja": "コンゴ共和国",
+      "en": "Republic of the Congo"
+    },
+    "capital": {
+      "ja": "ブラザビル",
+      "en": "Brazzaville"
+    },
+    "flag": {
+      "ja": "緑と赤を黄色の斜め帯で区切る。汎アフリカ色を用いる。",
+      "en": "Green and red divided by a diagonal yellow band, in Pan-African colors."
+    },
+    "tip": {
+      "ja": "旧フランス領。コンゴ川を挟んで首都ブラザビルとコンゴ民主共和国の首都キンシャサが向かい合う。",
+      "en": "A former French colony. Its capital, Brazzaville, faces Kinshasa, capital of the DR Congo, across the Congo River."
+    }
+  },
+  "cd": {
+    "id": "180",
+    "name": {
+      "ja": "コンゴ民主共和国",
+      "en": "DR Congo"
+    },
+    "capital": {
+      "ja": "キンシャサ",
+      "en": "Kinshasa"
+    },
+    "flag": {
+      "ja": "水色の地に黄色の縁取りの赤い斜め帯、左上に黄色い星。",
+      "en": "Sky blue with a yellow-edged red diagonal band and a yellow star at top left."
+    },
+    "tip": {
+      "ja": "アフリカで2番目に広い国で旧ベルギー領。一時期ザイールと呼ばれた。西隣のコンゴ共和国よりずっと大きい。",
+      "en": "Africa's second-largest country, a former Belgian colony once called Zaire. Much bigger than its western neighbor, the Republic of the Congo."
+    }
+  },
+  "ss": {
+    "id": "728",
+    "name": {
+      "ja": "南スーダン",
+      "en": "South Sudan"
+    },
+    "capital": {
+      "ja": "ジュバ",
+      "en": "Juba"
+    },
+    "flag": {
+      "ja": "黒・赤・緑の横縞を白い細線で区切り、旗竿側の青い三角形に黄色い星。",
+      "en": "Black, red and green stripes separated by thin white lines, with a yellow star in a blue triangle at the hoist."
+    },
+    "tip": {
+      "ja": "2011年にスーダンから独立した、国連加盟国の中で最も新しい国。白ナイルが国を南北に流れる。",
+      "en": "Became independent from Sudan in 2011, the newest UN member state. The White Nile flows through it from south to north."
+    }
+  },
+  "er": {
+    "id": "232",
+    "label_point": [38.5, 15.6],
+    "name": {
+      "ja": "エリトリア",
+      "en": "Eritrea"
+    },
+    "capital": {
+      "ja": "アスマラ",
+      "en": "Asmara"
+    },
+    "flag": {
+      "ja": "旗竿側から伸びる赤い三角形で上の緑と下の青を分け、赤の中に金色のオリーブの枝と輪。",
+      "en": "A red triangle from the hoist divides green (top) and blue (bottom); inside the red is a gold olive branch and wreath."
+    },
+    "tip": {
+      "ja": "紅海沿岸の国で、1993年にエチオピアから独立。首都アスマラにはイタリア統治時代の建築が残る。",
+      "en": "On the Red Sea coast, independent from Ethiopia since 1993. Asmara retains architecture from the Italian colonial era."
+    }
+  },
+  "et": {
+    "id": "231",
+    "name": {
+      "ja": "エチオピア",
+      "en": "Ethiopia"
+    },
+    "capital": {
+      "ja": "アディスアベバ",
+      "en": "Addis Ababa"
+    },
+    "flag": {
+      "ja": "緑・黄・赤の横三色の中央に青い円と星。この3色は汎アフリカ色の起源となった。",
+      "en": "Green, yellow and red horizontal stripes with a blue disc and star. These three colors became the origin of the Pan-African colors."
+    },
+    "tip": {
+      "ja": "一時期を除き植民地化されなかった独立国で、各国がその国旗の色を手本にした。コーヒー発祥の地と言われる。",
+      "en": "Apart from a brief period, never colonized, so other nations copied its flag colors. Said to be the birthplace of coffee."
+    }
+  },
+  "dj": {
+    "id": "262",
+    "name": {
+      "ja": "ジブチ",
+      "en": "Djibouti"
+    },
+    "capital": {
+      "ja": "ジブチ",
+      "en": "Djibouti"
+    },
+    "flag": {
+      "ja": "上が水色・下が緑、旗竿側の白い三角形に赤い星。水色はイッサ人、緑はアファル人を表すとされる。",
+      "en": "Light blue over green with a red star in a white triangle at the hoist. Blue is said to represent the Issa, green the Afar."
+    },
+    "tip": {
+      "ja": "国名と首都名が同じ。紅海の入口バブ・エル・マンデブ海峡に面し、日本の自衛隊の活動拠点がある。",
+      "en": "Country and capital share the same name. Faces the Bab-el-Mandeb Strait at the Red Sea's mouth; hosts a Japan Self-Defense Forces base."
+    }
+  },
+  "so": {
+    "id": "706",
+    "label_point": [45.5, 4],
+    "name": {
+      "ja": "ソマリア",
+      "en": "Somalia"
+    },
+    "capital": {
+      "ja": "モガディシュ",
+      "en": "Mogadishu"
+    },
+    "flag": {
+      "ja": "水色の地に白い五芒星。星の5つの角はソマリ人が住む5つの地域を表す。",
+      "en": "A white five-pointed star on light blue. The five points represent the five regions where Somalis live."
+    },
+    "tip": {
+      "ja": "「アフリカの角」と呼ばれる東端の半島にある。アフリカ大陸の国で最も長い海岸線をもつ。",
+      "en": "Located on the \"Horn of Africa\" at the continent's eastern tip. Has the longest coastline of any mainland African country."
+    }
+  },
+  "ug": {
+    "id": "800",
+    "name": {
+      "ja": "ウガンダ",
+      "en": "Uganda"
+    },
+    "capital": {
+      "ja": "カンパラ",
+      "en": "Kampala"
+    },
+    "flag": {
+      "ja": "黒・黄・赤の6本の横縞の中央の白い円に、国鳥ホオジロカンムリヅル。",
+      "en": "Six black, yellow and red horizontal stripes with the national bird, the grey crowned crane, in a white central disc."
+    },
+    "tip": {
+      "ja": "ナイル川の源流ヴィクトリア湖の北岸にある。チャーチルが「アフリカの真珠」と呼んだと言われる。",
+      "en": "On the north shore of Lake Victoria, source of the Nile. Churchill is said to have called it \"the Pearl of Africa.\""
+    }
+  },
+  "ke": {
+    "id": "404",
+    "name": {
+      "ja": "ケニア",
+      "en": "Kenya"
+    },
+    "capital": {
+      "ja": "ナイロビ",
+      "en": "Nairobi"
+    },
+    "flag": {
+      "ja": "黒・赤・緑の横縞を白い細線で区切り、中央にマサイの盾と2本の槍。",
+      "en": "Black, red and green stripes separated by thin white lines, with a Maasai shield and two spears in the center."
+    },
+    "tip": {
+      "ja": "国名はアフリカ第2の高峰ケニア山から。赤道が通る国で、マラソンの強豪国として有名。",
+      "en": "Named after Mount Kenya, Africa's second-highest peak. The equator crosses it, and it is famous for marathon runners."
+    }
+  },
+  "rw": {
+    "id": "646",
+    "name": {
+      "ja": "ルワンダ",
+      "en": "Rwanda"
+    },
+    "capital": {
+      "ja": "キガリ",
+      "en": "Kigali"
+    },
+    "flag": {
+      "ja": "青・黄・緑の横縞（青が最も太い）で、右上に24本の光をもつ黄色い太陽。",
+      "en": "Blue, yellow and green horizontal stripes (blue widest) with a yellow sun of 24 rays at top right."
+    },
+    "tip": {
+      "ja": "「千の丘の国」と呼ばれる。南隣のブルンジとは形も大きさもよく似ており、セットで覚えよう。",
+      "en": "Known as the \"Land of a Thousand Hills.\" Very similar in shape and size to its southern neighbor Burundi; learn them as a pair."
+    }
+  },
+  "bi": {
+    "id": "108",
+    "name": {
+      "ja": "ブルンジ",
+      "en": "Burundi"
+    },
+    "capital": {
+      "ja": "ギテガ（政治上。経済の中心はブジュンブラ）",
+      "en": "Gitega (political; Bujumbura is the economic center)"
+    },
+    "flag": {
+      "ja": "白い斜め十字で赤と緑に分け、中央の白い円に赤い星3つ。星は国の標語の3つの理念を表す。",
+      "en": "A white diagonal cross divides red and green; a white central disc holds three red stars for the three ideals of the national motto."
+    },
+    "tip": {
+      "ja": "タンガニーカ湖の北東岸の小さな内陸国。北隣のルワンダと双子のような形と位置関係。",
+      "en": "A small landlocked country on the northeast shore of Lake Tanganyika, like a twin to Rwanda just to the north."
+    }
+  },
+  "tz": {
+    "id": "834",
+    "name": {
+      "ja": "タンザニア",
+      "en": "Tanzania"
+    },
+    "capital": {
+      "ja": "ドドマ（法律上。経済の中心はダルエスサラーム）",
+      "en": "Dodoma (official; Dar es Salaam is the economic center)"
+    },
+    "flag": {
+      "ja": "黄色く縁取られた黒い斜め帯で、左上の緑と右下の青を区切る。",
+      "en": "A yellow-edged black diagonal band separates green (top left) and blue (bottom right)."
+    },
+    "tip": {
+      "ja": "タンガニーカとザンジバルが合併してできた国名。アフリカ最高峰キリマンジャロがある。",
+      "en": "Its name combines Tanganyika and Zanzibar, which merged to form it. Home to Kilimanjaro, Africa's highest peak."
+    }
+  },
+  "ao": {
+    "id": "024",
+    "name": {
+      "ja": "アンゴラ",
+      "en": "Angola"
+    },
+    "capital": {
+      "ja": "ルアンダ",
+      "en": "Luanda"
+    },
+    "flag": {
+      "ja": "上が赤・下が黒の二色の中央に、黄色の歯車・山刀（マチェーテ）・星。",
+      "en": "Red over black with a yellow cog, machete and star in the center."
+    },
+    "tip": {
+      "ja": "旧ポルトガル領でポルトガル語が公用語。コンゴ民主共和国を挟んだ北に飛び地カビンダがある。",
+      "en": "A former Portuguese colony with Portuguese as its official language. Its exclave Cabinda lies to the north, beyond a strip of the DR Congo."
+    }
+  },
+  "zm": {
+    "id": "894",
+    "name": {
+      "ja": "ザンビア",
+      "en": "Zambia"
+    },
+    "capital": {
+      "ja": "ルサカ",
+      "en": "Lusaka"
+    },
+    "flag": {
+      "ja": "緑地の右下に赤・黒・橙の縦縞、その上に飛ぶ橙色の鷲。",
+      "en": "Green with red, black and orange vertical stripes at bottom right, topped by a flying orange eagle."
+    },
+    "tip": {
+      "ja": "国名はザンベジ川に由来。ジンバブエとの国境に世界三大瀑布のヴィクトリアの滝がある。",
+      "en": "Named after the Zambezi River. Victoria Falls, one of the world's great waterfalls, is on the border with Zimbabwe."
+    }
+  },
+  "mw": {
+    "id": "454",
+    "label_point": [34, -13],
+    "name": {
+      "ja": "マラウイ",
+      "en": "Malawi"
+    },
+    "capital": {
+      "ja": "リロングウェ",
+      "en": "Lilongwe"
+    },
+    "flag": {
+      "ja": "黒・赤・緑の横三色で、黒い帯に昇る赤い太陽が描かれる。",
+      "en": "Black, red and green horizontal stripes with a rising red sun on the black band."
+    },
+    "tip": {
+      "ja": "国土の約2割を細長いマラウイ湖が占める内陸国。湖は固有種の魚が多いことで有名。",
+      "en": "A landlocked country about one-fifth covered by long, narrow Lake Malawi, famous for its many endemic fish."
+    }
+  },
+  "mz": {
+    "id": "508",
+    "label_point": [37.5, -15.5],
+    "name": {
+      "ja": "モザンビーク",
+      "en": "Mozambique"
+    },
+    "capital": {
+      "ja": "マプト",
+      "en": "Maputo"
+    },
+    "flag": {
+      "ja": "緑・黒・黄の横縞と旗竿側の赤い三角形。三角形には本・鍬・自動小銃が描かれる。",
+      "en": "Green, black and yellow stripes with a red triangle at the hoist bearing a book, a hoe and an assault rifle."
+    },
+    "tip": {
+      "ja": "国旗に自動小銃が描かれた珍しい国。マダガスカルとモザンビーク海峡を挟んで向かい合う。",
+      "en": "A rare flag featuring an assault rifle. Faces Madagascar across the Mozambique Channel."
+    }
+  },
+  "zw": {
+    "id": "716",
+    "name": {
+      "ja": "ジンバブエ",
+      "en": "Zimbabwe"
+    },
+    "capital": {
+      "ja": "ハラレ",
+      "en": "Harare"
+    },
+    "flag": {
+      "ja": "緑・黄・赤・黒の7本の横縞と、旗竿側の白い三角形に「ジンバブエ鳥」と赤い星。",
+      "en": "Seven green, yellow, red and black stripes with the Zimbabwe Bird and a red star in a white triangle at the hoist."
+    },
+    "tip": {
+      "ja": "国名は「石の家」の意味で、グレート・ジンバブエ遺跡に由来。旧名はローデシア。",
+      "en": "The name means \"houses of stone,\" from the Great Zimbabwe ruins. Formerly called Rhodesia."
+    }
+  },
+  "na": {
+    "id": "516",
+    "name": {
+      "ja": "ナミビア",
+      "en": "Namibia"
+    },
+    "capital": {
+      "ja": "ウィントフック",
+      "en": "Windhoek"
+    },
+    "flag": {
+      "ja": "白く縁取られた赤い斜め帯で青と緑を区切り、左上に12本の光をもつ黄色い太陽。",
+      "en": "A white-edged red diagonal band divides blue and green, with a yellow sun of 12 rays at top left."
+    },
+    "tip": {
+      "ja": "国名はナミブ砂漠に由来し、赤い砂丘が有名。1990年に南アフリカから独立した。",
+      "en": "Named after the Namib Desert, famous for its red dunes. Became independent from South Africa in 1990."
+    }
+  },
+  "bw": {
+    "id": "072",
+    "name": {
+      "ja": "ボツワナ",
+      "en": "Botswana"
+    },
+    "capital": {
+      "ja": "ハボローネ",
+      "en": "Gaborone"
+    },
+    "flag": {
+      "ja": "水色の地に白く縁取られた黒い横帯。水色は雨と水、黒と白は人種の調和を表す。",
+      "en": "Light blue with a white-edged black horizontal band. Blue stands for rain and water; black and white for racial harmony."
+    },
+    "tip": {
+      "ja": "南アフリカの北にある内陸国。世界有数のダイヤモンド産出国で、カラハリ砂漠が広がる。",
+      "en": "A landlocked country north of South Africa, a leading diamond producer, covered largely by the Kalahari Desert."
+    }
+  },
+  "za": {
+    "id": "710",
+    "label_point": [24, -30],
+    "name": {
+      "ja": "南アフリカ",
+      "en": "South Africa"
+    },
+    "capital": {
+      "ja": "プレトリア（行政）",
+      "en": "Pretoria (executive)"
+    },
+    "flag": {
+      "ja": "横向きのY字形の緑の帯を中心に6色を使う。1994年、アパルトヘイト撤廃後に制定された。",
+      "en": "Six colors centered on a sideways green Y. Adopted in 1994 after the end of apartheid."
+    },
+    "tip": {
+      "ja": "首都が行政プレトリア・立法ケープタウン・司法ブルームフォンテーンの3つ。国内にレソトが完全に囲まれる。",
+      "en": "Three capitals: Pretoria (executive), Cape Town (legislative), Bloemfontein (judicial). It completely surrounds Lesotho."
+    }
+  },
+  "sz": {
+    "id": "748",
+    "name": {
+      "ja": "エスワティニ",
+      "en": "Eswatini"
+    },
+    "capital": {
+      "ja": "ムババーネ（行政）",
+      "en": "Mbabane (executive)"
+    },
+    "flag": {
+      "ja": "青・黄・赤の横縞の中央に、黒と白の盾と2本の槍。",
+      "en": "Blue, yellow and red horizontal stripes with a black-and-white shield and two spears in the center."
+    },
+    "tip": {
+      "ja": "2018年にスワジランドから改名。南アフリカとモザンビークに囲まれた、国王が強い権限をもつ王国。",
+      "en": "Renamed from Swaziland in 2018. A kingdom with a powerful monarch, bordered by South Africa and Mozambique."
+    }
+  },
+  "ls": {
+    "id": "426",
+    "name": {
+      "ja": "レソト",
+      "en": "Lesotho"
+    },
+    "capital": {
+      "ja": "マセル",
+      "en": "Maseru"
+    },
+    "flag": {
+      "ja": "青・白・緑の横三色の中央に、伝統的な黒いバソト帽。",
+      "en": "Blue, white and green horizontal stripes with a traditional black Basotho hat in the center."
+    },
+    "tip": {
+      "ja": "四方を南アフリカに囲まれた国。国土全体が標高約1,400m以上にあり「天空の王国」と呼ばれる。",
+      "en": "Completely surrounded by South Africa. All of it lies above about 1,400 m, earning it the name \"Kingdom in the Sky.\""
+    }
+  },
+  "mg": {
+    "id": "450",
+    "name": {
+      "ja": "マダガスカル",
+      "en": "Madagascar"
+    },
+    "capital": {
+      "ja": "アンタナナリボ",
+      "en": "Antananarivo"
+    },
+    "flag": {
+      "ja": "旗竿側に白い縦帯、右側は上が赤・下が緑。",
+      "en": "A white vertical band at the hoist, red over green on the right."
+    },
+    "tip": {
+      "ja": "世界で4番目に大きい島。キツネザルやバオバブの並木など、独自の生き物が多い。",
+      "en": "The world's fourth-largest island, home to many unique species such as lemurs and its avenue of baobabs."
+    }
+  },
+  "km": {
+    "id": "174",
+    "label_point": [43.4, -11.8],
+    "name": {
+      "ja": "コモロ",
+      "en": "Comoros"
+    },
+    "capital": {
+      "ja": "モロニ",
+      "en": "Moroni"
+    },
+    "flag": {
+      "ja": "黄・白・赤・青の4本の横縞と、緑の三角形に白い三日月と星4つ。4は主要な4島を表す。",
+      "en": "Yellow, white, red and blue stripes with a white crescent and four stars on a green triangle. Four represents the four main islands."
+    },
+    "tip": {
+      "ja": "マダガスカル北西のモザンビーク海峡にある島国。香水の原料イランイランの産地として知られる。",
+      "en": "An island nation in the Mozambique Channel northwest of Madagascar, known for ylang-ylang, a perfume ingredient."
+    }
+  },
+  "sc": {
+    "id": "690",
+    "label_point": [55.45, -4.6],
+    "name": {
+      "ja": "セーシェル",
+      "en": "Seychelles"
+    },
+    "capital": {
+      "ja": "ビクトリア",
+      "en": "Victoria"
+    },
+    "flag": {
+      "ja": "左下の角から放射状に広がる青・黄・赤・白・緑の5本の帯。",
+      "en": "Five bands of blue, yellow, red, white and green fanning out from the bottom-left corner."
+    },
+    "tip": {
+      "ja": "インド洋に浮かぶ115の島からなる、アフリカで最も人口の少ない国。高級リゾート地として有名。",
+      "en": "115 islands in the Indian Ocean, Africa's least populous country, and famous as a luxury resort destination."
+    }
+  },
+  "mu": {
+    "id": "480",
+    "label_point": [57.55, -20.25],
+    "name": {
+      "ja": "モーリシャス",
+      "en": "Mauritius"
+    },
+    "capital": {
+      "ja": "ポートルイス",
+      "en": "Port Louis"
+    },
+    "flag": {
+      "ja": "赤・青・黄・緑の4本の横縞。",
+      "en": "Four horizontal stripes: red, blue, yellow and green."
+    },
+    "tip": {
+      "ja": "マダガスカルの東にある島国。17世紀に絶滅した飛べない鳥ドードーが生息していた島として有名。",
+      "en": "An island nation east of Madagascar, famous as home of the dodo, a flightless bird that went extinct in the 17th century."
+    }
+  },
+  "au": {
+    "id": "036",
+    "label_point": [134, -25],
+    "name": {
+      "ja": "オーストラリア",
+      "en": "Australia"
+    },
+    "capital": {
+      "ja": "キャンベラ",
+      "en": "Canberra"
+    },
+    "flag": {
+      "ja": "青地の左上にユニオンジャック、その下に七稜の連邦の星、右側に南十字星。",
+      "en": "Blue with the Union Jack at top left, the seven-pointed Commonwealth Star below it, and the Southern Cross on the right."
+    },
+    "tip": {
+      "ja": "首都はシドニーでもメルボルンでもなくキャンベラ。両都市の首都争いの妥協で新たに建設された。",
+      "en": "The capital is neither Sydney nor Melbourne but Canberra, built new as a compromise in their rivalry to be capital."
+    }
+  },
+  "pg": {
+    "id": "598",
+    "label_point": [144, -6.5],
+    "name": {
+      "ja": "パプアニューギニア",
+      "en": "Papua New Guinea"
+    },
+    "capital": {
+      "ja": "ポートモレスビー",
+      "en": "Port Moresby"
+    },
+    "flag": {
+      "ja": "対角線で分け、右上の赤地に金色の極楽鳥、左下の黒地に白い南十字星。",
+      "en": "Divided diagonally: a gold bird-of-paradise on red at top right, the white Southern Cross on black at bottom left."
+    },
+    "tip": {
+      "ja": "ニューギニア島の東半分を占める（西半分はインドネシア）。800以上の言語が話されている。",
+      "en": "Occupies the eastern half of New Guinea (the western half is Indonesia). More than 800 languages are spoken."
+    }
+  },
+  "pw": {
+    "id": "585",
+    "label_point": [134.55, 7.5],
+    "name": {
+      "ja": "パラオ",
+      "en": "Palau"
+    },
+    "capital": {
+      "ja": "マルキョク（ンゲルルムッド）",
+      "en": "Melekeok (Ngerulmud)"
+    },
+    "flag": {
+      "ja": "水色の地に、中央より少し旗竿寄りの黄色い満月。青は海、月は国の独立を表すとされる。",
+      "en": "A yellow full moon set slightly toward the hoist on light blue. Blue is said to represent the sea and the moon independence."
+    },
+    "tip": {
+      "ja": "国旗が日の丸に似ていると言われる。旧日本統治領で、日本語由来の言葉が今も残る。",
+      "en": "Its flag is often said to resemble Japan's. A former Japanese-administered territory where Japanese-derived words remain in use."
+    }
+  },
+  "fm": {
+    "id": "583",
+    "label_point": [158.2, 6.9],
+    "name": {
+      "ja": "ミクロネシア連邦",
+      "en": "Micronesia"
+    },
+    "capital": {
+      "ja": "パリキール",
+      "en": "Palikir"
+    },
+    "flag": {
+      "ja": "水色の地に白い星4つ。星は4つの州を表す。",
+      "en": "Four white stars on light blue, representing the four states."
+    },
+    "tip": {
+      "ja": "ヤップ・チューク・ポンペイ・コスラエの4州からなる。首都パリキールはポンペイ島にある。",
+      "en": "Made up of four states: Yap, Chuuk, Pohnpei and Kosrae. The capital, Palikir, is on Pohnpei."
+    }
+  },
+  "mh": {
+    "id": "584",
+    "label_point": [171.2, 7.1],
+    "name": {
+      "ja": "マーシャル諸島",
+      "en": "Marshall Islands"
+    },
+    "capital": {
+      "ja": "マジュロ",
+      "en": "Majuro"
+    },
+    "flag": {
+      "ja": "青地に左下から右上へ橙と白の斜め帯、左上に24本の光をもつ白い星。",
+      "en": "Blue with orange and white diagonal bands rising from bottom left to top right, and a white star with 24 rays at top left."
+    },
+    "tip": {
+      "ja": "核実験が行われたビキニ環礁がある。水着「ビキニ」の名の由来と言われる。",
+      "en": "Home to Bikini Atoll, site of nuclear tests, said to be the origin of the name of the \"bikini\" swimsuit."
+    }
+  },
+  "nr": {
+    "id": "520",
+    "label_point": [166.93, -0.53],
+    "name": {
+      "ja": "ナウル",
+      "en": "Nauru"
+    },
+    "capital": {
+      "ja": "ヤレン（事実上）",
+      "en": "Yaren (de facto)"
+    },
+    "flag": {
+      "ja": "青地に赤道を表す黄色の横線、その下に12本の光をもつ白い星。",
+      "en": "Blue with a yellow horizontal line for the equator and a white 12-pointed star below it."
+    },
+    "tip": {
+      "ja": "赤道のすぐ南にある、世界で3番目に小さい国。リン鉱石の採掘で一時は豊かになった。",
+      "en": "Just south of the equator, the world's third-smallest country. Phosphate mining once made it wealthy."
+    }
+  },
+  "ki": {
+    "id": "296",
+    "label_point": [173, 1.4],
+    "name": {
+      "ja": "キリバス",
+      "en": "Kiribati"
+    },
+    "capital": {
+      "ja": "タラワ（南タラワ）",
+      "en": "Tarawa (South Tarawa)"
+    },
+    "flag": {
+      "ja": "上の赤地に昇る太陽とグンカンドリ、下は青と白の波。",
+      "en": "A frigatebird over a rising sun on red at top, with blue and white waves below."
+    },
+    "tip": {
+      "ja": "赤道と日付変更線をまたぐ島国。東部のライン諸島は世界で最も早く新しい日を迎える。",
+      "en": "An island nation straddling the equator and the 180th meridian. Its eastern Line Islands are the first in the world to greet each new day."
+    }
+  },
+  "sb": {
+    "id": "090",
+    "label_point": [160, -9.3],
+    "name": {
+      "ja": "ソロモン諸島",
+      "en": "Solomon Islands"
+    },
+    "capital": {
+      "ja": "ホニアラ",
+      "en": "Honiara"
+    },
+    "flag": {
+      "ja": "黄色の細い斜め帯で左上の青と右下の緑を区切り、左上に白い星5つ。",
+      "en": "A thin yellow diagonal band separates blue (top left) and green (bottom right), with five white stars at top left."
+    },
+    "tip": {
+      "ja": "首都ホニアラは太平洋戦争の激戦地ガダルカナル島にある。パプアニューギニアの東隣。",
+      "en": "Honiara is on Guadalcanal, scene of fierce fighting in the Pacific War. Lies just east of Papua New Guinea."
+    }
+  },
+  "vu": {
+    "id": "548",
+    "label_point": [167, -15.8],
+    "name": {
+      "ja": "バヌアツ",
+      "en": "Vanuatu"
+    },
+    "capital": {
+      "ja": "ポートビラ",
+      "en": "Port Vila"
+    },
+    "flag": {
+      "ja": "赤と緑を黄色のY字と黒い三角形で区切る。黒い三角形に豚の牙とナメレの葉。",
+      "en": "Red and green separated by a yellow Y and a black triangle; the triangle bears a pig's tusk and namele leaves."
+    },
+    "tip": {
+      "ja": "ペンテコスト島の伝統儀式「ナゴール」はバンジージャンプの起源と言われる。",
+      "en": "The traditional land-diving ritual \"Naghol\" on Pentecost Island is said to be the origin of bungee jumping."
+    }
+  },
+  "tv": {
+    "id": "798",
+    "label_point": [179.2, -8.5],
+    "name": {
+      "ja": "ツバル",
+      "en": "Tuvalu"
+    },
+    "capital": {
+      "ja": "フナフティ",
+      "en": "Funafuti"
+    },
+    "flag": {
+      "ja": "水色の地に左上のユニオンジャックと、9つの黄色い星。星は国を構成する9つの島を表す。",
+      "en": "Light blue with the Union Jack at top left and nine yellow stars representing the nine islands."
+    },
+    "tip": {
+      "ja": "最高地点でも海抜数メートルで、海面上昇の影響が心配される。国別ドメイン「.tv」の収入でも有名。",
+      "en": "Even its highest point is only a few meters above sea level, raising concerns about sea-level rise. Also known for income from its \".tv\" domain."
+    }
+  },
+  "fj": {
+    "id": "242",
+    "label_point": [178, -17.8],
+    "name": {
+      "ja": "フィジー",
+      "en": "Fiji"
+    },
+    "capital": {
+      "ja": "スバ",
+      "en": "Suva"
+    },
+    "flag": {
+      "ja": "水色の地に左上のユニオンジャックと、右側に国章の盾。",
+      "en": "Light blue with the Union Jack at top left and the national coat of arms shield on the right."
+    },
+    "tip": {
+      "ja": "東経・西経180度の経線が通る島国。ラグビーの強豪で、7人制ラグビーでは五輪金メダルを獲得。",
+      "en": "The 180th meridian passes through it. A rugby powerhouse that has won Olympic gold in rugby sevens."
+    }
+  },
+  "ws": {
+    "id": "882",
+    "label_point": [-172.2, -13.7],
+    "name": {
+      "ja": "サモア",
+      "en": "Samoa"
+    },
+    "capital": {
+      "ja": "アピア",
+      "en": "Apia"
+    },
+    "flag": {
+      "ja": "赤地の左上の青い四角に、白い5つの星で描いた南十字星。",
+      "en": "Red with a blue rectangle at top left holding the Southern Cross in five white stars."
+    },
+    "tip": {
+      "ja": "2011年末に日付変更線の西側に移り、12月30日がなくなった。米領サモアとは別の国。",
+      "en": "At the end of 2011 it moved west of the International Date Line, skipping December 30. A separate country from American Samoa."
+    }
+  },
+  "to": {
+    "id": "776",
+    "label_point": [-175.2, -21.2],
+    "name": {
+      "ja": "トンガ",
+      "en": "Tonga"
+    },
+    "capital": {
+      "ja": "ヌクアロファ",
+      "en": "Nuku'alofa"
+    },
+    "flag": {
+      "ja": "赤地の左上の白い四角に赤い十字。キリスト教への信仰を表す。",
+      "en": "Red with a red cross on a white rectangle at top left, representing Christian faith."
+    },
+    "tip": {
+      "ja": "ポリネシアで唯一、植民地化されなかった王国（英保護領の時期はある）。ラグビーが盛ん。",
+      "en": "Polynesia's only kingdom never colonized (though it was a British protectorate for a time). Rugby is very popular."
+    }
+  },
+  "nz": {
+    "id": "554",
+    "label_point": [172.5, -41.5],
+    "name": {
+      "ja": "ニュージーランド",
+      "en": "New Zealand"
+    },
+    "capital": {
+      "ja": "ウェリントン",
+      "en": "Wellington"
+    },
+    "flag": {
+      "ja": "青地にユニオンジャックと、白く縁取られた赤い4つの星の南十字星。",
+      "en": "Blue with the Union Jack and the Southern Cross as four white-edged red stars."
+    },
+    "tip": {
+      "ja": "オーストラリア国旗と似るが、星が赤い4つで七稜星がない。最大都市はオークランドで首都はウェリントン。",
+      "en": "Like Australia's flag, but with four red stars and no seven-pointed star. Auckland is the largest city; Wellington is the capital."
+    }
+  }
+}

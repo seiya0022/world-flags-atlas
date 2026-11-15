@@ -1,0 +1,339 @@
+[
+  {
+    "key": "east-asia",
+    "name": {
+      "ja": "東アジア",
+      "en": "East Asia"
+    },
+    "bbox": [72, 17, 147, 54],
+    "countries": [
+      "mn",
+      "cn",
+      "kp",
+      "kr",
+      "jp",
+      "tw"
+    ]
+  },
+  {
+    "key": "southeast-asia",
+    "name": {
+      "ja": "東南アジア",
+      "en": "Southeast Asia"
+    },
+    "bbox": [91, -11, 142, 28],
+    "countries": [
+      "mm",
+      "th",
+      "la",
+      "vn",
+      "kh",
+      "my",
+      "sg",
+      "bn",
+      "ph",
+      "id",
+      "tl"
+    ]
+  },
+  {
+    "key": "south-asia",
+    "name": {
+      "ja": "南アジア",
+      "en": "South Asia"
+    },
+    "bbox": [59, -2, 98, 39],
+    "countries": [
+      "af",
+      "pk",
+      "in",
+      "np",
+      "bt",
+      "bd",
+      "lk",
+      "mv"
+    ]
+  },
+  {
+    "key": "central-asia",
+    "name": {
+      "ja": "中央アジア・コーカサス",
+      "en": "Central Asia & Caucasus"
+    },
+    "bbox": [38, 35, 88, 56],
+    "countries": [
+      "ge",
+      "am",
+      "az",
+      "kz",
+      "tm",
+      "uz",
+      "kg",
+      "tj"
+    ]
+  },
+  {
+    "key": "middle-east",
+    "name": {
+      "ja": "中近東",
+      "en": "Middle East"
+    },
+    "bbox": [25, 11, 64, 43],
+    "countries": [
+      "tr",
+      "cy",
+      "sy",
+      "lb",
+      "il",
+      "ps",
+      "jo",
+      "iq",
+      "ir",
+      "kw",
+      "sa",
+      "bh",
+      "qa",
+      "ae",
+      "om",
+      "ye"
+    ]
+  },
+  {
+    "key": "west-europe",
+    "name": {
+      "ja": "西・北ヨーロッパ",
+      "en": "Western & Northern Europe"
+    },
+    "bbox": [-25, 35, 32, 71],
+    "countries": [
+      "is",
+      "no",
+      "se",
+      "fi",
+      "dk",
+      "ie",
+      "gb",
+      "nl",
+      "be",
+      "lu",
+      "de",
+      "fr",
+      "mc",
+      "ad",
+      "es",
+      "pt",
+      "ch",
+      "li",
+      "at",
+      "it",
+      "sm",
+      "va",
+      "mt"
+    ]
+  },
+  {
+    "key": "east-europe",
+    "name": {
+      "ja": "東ヨーロッパ・バルカン",
+      "en": "Eastern Europe & Balkans"
+    },
+    "bbox": [12, 34, 45, 61],
+    "countries": [
+      "ee",
+      "lv",
+      "lt",
+      "ru",
+      "by",
+      "pl",
+      "cz",
+      "sk",
+      "ua",
+      "md",
+      "ro",
+      "hu",
+      "si",
+      "hr",
+      "ba",
+      "rs",
+      "xk",
+      "me",
+      "al",
+      "mk",
+      "bg",
+      "gr"
+    ]
+  },
+  {
+    "key": "north-america",
+    "name": {
+      "ja": "北アメリカ",
+      "en": "North America"
+    },
+    "bbox": [-170, 18, -50, 75],
+    "countries": [
+      "ca",
+      "us"
+    ]
+  },
+  {
+    "key": "central-america",
+    "name": {
+      "ja": "中央アメリカ",
+      "en": "Central America"
+    },
+    "bbox": [-118, 6, -76, 33],
+    "countries": [
+      "mx",
+      "bz",
+      "gt",
+      "sv",
+      "hn",
+      "ni",
+      "cr",
+      "pa"
+    ]
+  },
+  {
+    "key": "caribbean",
+    "name": {
+      "ja": "カリブ海",
+      "en": "Caribbean"
+    },
+    "bbox": [-86, 9, -58, 27.5],
+    "countries": [
+      "cu",
+      "bs",
+      "jm",
+      "ht",
+      "do",
+      "kn",
+      "ag",
+      "dm",
+      "lc",
+      "vc",
+      "bb",
+      "gd",
+      "tt"
+    ]
+  },
+  {
+    "key": "south-america",
+    "name": {
+      "ja": "南アメリカ",
+      "en": "South America"
+    },
+    "bbox": [-82, -56, -34, 13],
+    "countries": [
+      "co",
+      "ve",
+      "gy",
+      "sr",
+      "ec",
+      "pe",
+      "br",
+      "bo",
+      "py",
+      "cl",
+      "ar",
+      "uy"
+    ]
+  },
+  {
+    "key": "north-west-africa",
+    "name": {
+      "ja": "北・西アフリカ",
+      "en": "North & West Africa"
+    },
+    "bbox": [-26, 3, 38, 38],
+    "countries": [
+      "ma",
+      "dz",
+      "tn",
+      "ly",
+      "eg",
+      "sd",
+      "mr",
+      "ml",
+      "ne",
+      "td",
+      "cv",
+      "sn",
+      "gm",
+      "gw",
+      "gn",
+      "sl",
+      "lr",
+      "ci",
+      "bf",
+      "gh",
+      "tg",
+      "bj",
+      "ng"
+    ]
+  },
+  {
+    "key": "south-africa",
+    "name": {
+      "ja": "中部・東・南部アフリカ",
+      "en": "Central, East & Southern Africa"
+    },
+    "bbox": [5, -35, 60, 24],
+    "countries": [
+      "cf",
+      "cm",
+      "gq",
+      "st",
+      "ga",
+      "cg",
+      "cd",
+      "ss",
+      "er",
+      "et",
+      "dj",
+      "so",
+      "ug",
+      "ke",
+      "rw",
+      "bi",
+      "tz",
+      "ao",
+      "zm",
+      "mw",
+      "mz",
+      "zw",
+      "na",
+      "bw",
+      "za",
+      "sz",
+      "ls",
+      "mg",
+      "km",
+      "sc",
+      "mu"
+    ]
+  },
+  {
+    "key": "oceania",
+    "name": {
+      "ja": "オセアニア",
+      "en": "Oceania"
+    },
+    "bbox": [110, -48, 190, 14],
+    "countries": [
+      "au",
+      "pg",
+      "pw",
+      "fm",
+      "mh",
+      "nr",
+      "ki",
+      "sb",
+      "vu",
+      "tv",
+      "fj",
+      "ws",
+      "to",
+      "nz"
+    ]
+  }
+]
