@@ -97,6 +97,7 @@ path.c.cur { fill: var(--mark); stroke: var(--mark); }
 .mk circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; }
 .mk text { font: 600 14px var(--f-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .mk.learned circle { stroke: var(--good); }
+.mk.blank circle { transform: scale(.5); }
 .mk.cur circle { fill: var(--mark); stroke: var(--mark-ink); stroke-width: 2; }
 .mk.cur text { fill: var(--mark-ink); }
 line.lead { stroke: var(--ink); stroke-width: .8; opacity: .55; }
@@ -175,7 +176,7 @@ dd { margin: 0; font-size: .95rem; }
         </div>
         <div class="hint" data-t="hint">ドラッグで移動・ホイールで拡大／番号をクリックで選択</div>
       </div>
-      <div class="section-h">
+      <div class="section-h" id="legend-head">
         <h2 id="legend-h">この地域の国</h2>
         <button class="linkish" id="reset-learned" data-t="reset">この地域の「覚えた」をリセット</button>
       </div>
@@ -210,7 +211,7 @@ const T = {
     legendH: (r, n) => `${r}の国（${n}か国）`, numSuffix: "番", random: "ランダム",
     flagOf: n => `${n}の国旗`, flagAlt: "国旗", flagHidden: "国旗は答えを見ると表示",
     capital: "首都", flagOrigin: "国旗の由来", tipH: "覚えるコツ",
-    ask: n => `地図で赤くなっている ${n} 番の国はどこ？`, reveal: "答えを見る", spaceKey: "でも表示",
+    ask: "地図で赤くなっている国はどこ？", hiddenMarker: "国", reveal: "答えを見る", spaceKey: "でも表示",
     shape: "形クイズ", askShape: "この形の国はどこ？", noShape: "この国は地図データに形がありません",
     prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
     keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
@@ -222,7 +223,7 @@ const T = {
     legendH: (r, n) => `Countries in ${r} (${n})`, numSuffix: "", random: "shuffled",
     flagOf: n => `Flag of ${n}`, flagAlt: "Flag", flagHidden: "Flag appears with the answer",
     capital: "Capital", flagOrigin: "About the flag", tipH: "Memory tip",
-    ask: n => `Which country is No. ${n}, highlighted in red?`, reveal: "Show answer", spaceKey: "also reveals",
+    ask: "Which country is highlighted in red?", hiddenMarker: "Country", reveal: "Show answer", spaceKey: "also reveals",
     shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
     prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
     keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
@@ -270,6 +271,25 @@ function applyStatic() {
 // ---------- geometry ----------
 const geoms = TOPO.objects.countries.geometries;
 geoms.forEach(g => { if (!g.id && ALIAS[g.properties.name]) g.id = ALIAS[g.properties.name]; else if (ALIAS[g.properties.name]) g.id = ALIAS[g.properties.name]; });
+
+// Crimea: the source data (Natural Earth, "de facto" view) draws it as part of Russia.
+// Japan and UN General Assembly resolution 68/262 recognise it as Ukrainian territory,
+// so move the peninsula's polygon(s) into Ukraine and dissolve the border at the isthmus.
+(function crimeaToUkraine() {
+  const ru = geoms.find(g => g.id === "643"), ua = geoms.find(g => g.id === "804");
+  const inCrimea = [[34.1, 44.95], [33.52, 44.6], [36.47, 45.35]];  // Simferopol, Sevastopol, Kerch
+  const moved = [];
+  ru.arcs = ru.arcs.filter(polyArcs => {
+    const f = topojson.feature(TOPO, { type: "Polygon", arcs: polyArcs });
+    const hit = inCrimea.some(p => d3.geoContains(f, p));
+    if (hit) moved.push({ type: "Polygon", arcs: polyArcs });
+    return !hit;
+  });
+  if (!moved.length) return;
+  const merged = topojson.mergeArcs(TOPO, [ua, ...moved]);
+  ua.type = merged.type; ua.arcs = merged.arcs;
+})();
+
 const world = topojson.feature(TOPO, TOPO.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
 const byId = d3.group(world, f => f.id);
 
@@ -376,12 +396,14 @@ function renderTabs() {
 
 function renderLegend() {
   const r = S.region;
+  // the list would hint at answers, so quizzes hide it
+  el("legend-head").hidden = el("legend").hidden = S.quiz;
   el("legend-h").textContent = t().legendH(regionName(r), r.list.length);
   el("legend").innerHTML = r.list.map((c, i) => {
     const shown = !S.quiz || learned.has(c[1]);
     const cur = S.order[S.pos] === i;
     return `<button data-i="${i}" class="${learned.has(c[1]) ? "learned" : ""}" aria-current="${cur}">
-      <span class="n">${i + 1}</span>${S.quiz && S.hideFlag && !shown ? `<span></span>` : `<img alt="" src="${flagSrc(c[1])}">`}
+      <span class="n">${S.quiz ? "" : i + 1}</span>${S.quiz && S.hideFlag && !shown ? `<span></span>` : `<img alt="" src="${flagSrc(c[1])}">`}
       <span class="t">${shown ? esc(countryName(c)) : "？"}</span></button>`;
   }).join("");
   el("legend").querySelectorAll("button").forEach(b => b.onclick = () => goToNumber(+b.dataset.i));
@@ -395,7 +417,8 @@ function renderCard() {
   const flagShown = !(S.quiz && S.hideFlag && !S.revealed);
   const isL = learned.has(iso);
   el("card").innerHTML = `
-    <div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span><span>${S.pos + 1} / ${r.list.length}${S.rand ? "　" + L.random : ""}</span></div>
+    ${!S.quiz ? `<div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span><span>${S.pos + 1} / ${r.list.length}${S.rand ? "　" + L.random : ""}</span></div>`
+      : S.revealed ? `<div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span></div>` : ""}
     <div class="flagbox">${flagShown ? `<img alt="${show ? esc(L.flagOf(name)) : L.flagAlt}" src="${flagSrc(iso)}">` : `<span class="hidden">${L.flagHidden}</span>`}</div>
     ${show ? `
       <div><h2 class="name">${esc(name)}</h2><div class="en">${esc(sub)}</div></div>
@@ -404,7 +427,7 @@ function renderCard() {
         <div><dt>${L.flagOrigin}</dt><dd>${esc(info.flag || "—")}</dd></div>
         <div><dt>${L.tipH}</dt><dd>${esc(info.tip || "—")}</dd></div>
       </dl>` : `
-      <div class="veil">${S.shape ? L.askShape : L.ask(i + 1)}<button class="btn primary" id="reveal">${L.reveal}</button><span class="keys"><kbd>Space</kbd> ${L.spaceKey}</span></div>`}
+      <div class="veil">${S.shape ? L.askShape : L.ask}<button class="btn primary" id="reveal">${L.reveal}</button><span class="keys"><kbd>Space</kbd> ${L.spaceKey}</span></div>`}
     <div class="nav">
       <button class="btn" id="prev">${L.prev}</button>
       <button class="btn learnbtn" id="learn" aria-pressed="${isL}">${isL ? L.learned : L.learn}</button>
@@ -419,6 +442,11 @@ function renderCard() {
   gReg.selectAll("path.c").classed("cur", f => f.id === c[0]).classed("learned", f => { const e = r.list.find(x => x[0] === f.id); return e && learned.has(e[1]); });
   gMk.selectAll("g.mk").classed("cur", d => d.i === i).classed("learned", d => learned.has(d.iso));
   gMk.selectAll("g.mk").filter(d => d.i === i).raise();
+  // in quizzes the numbers would give the answer away; show only the answered country's number
+  const numOn = d => !S.quiz || (S.revealed && d.i === i);
+  gMk.selectAll("g.mk").classed("blank", d => !numOn(d))
+    .attr("aria-label", d => numOn(d) ? L.markerLabel(d.i + 1) : L.hiddenMarker);
+  gMk.selectAll("g.mk text").text(d => numOn(d) ? d.i + 1 : "");
   renderShape(c);
 }
 
@@ -535,7 +563,6 @@ window.addEventListener("hashchange", () => { const r = REGIONS.find(r => r.key 
 function setLang(lang) {
   S.lang = lang; store.set("atlas.lang", lang);
   applyStatic(); renderAll();
-  gMk.selectAll("g.mk").attr("aria-label", d => t().markerLabel(d.i + 1));
   gLand.selectAll("path title").text(f => { const h = HOME.get(f.id); return `${countryName(h.region.list[h.index])} → ${regionName(h.region)}`; });
 }
 el("l-ja").onclick = () => setLang("ja");
