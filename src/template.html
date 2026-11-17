@@ -606,7 +606,16 @@ function setRegion(r, focusIndex) {
 }
 function step(d) {
   const n = S.order.length;
-  S.pos = (S.pos + d + n) % n; S.revealed = false; S.result = null;
+  if (S.rand && d > 0 && S.pos + d >= n) {
+    // finished a round in shuffle mode: deal a fresh order so rounds never repeat,
+    // and don't open the new round with the country that just closed the old one
+    const last = S.order[n - 1];
+    do { d3.shuffle(S.order); } while (n > 1 && S.order[0] === last);
+    S.pos = 0;
+  } else {
+    S.pos = (S.pos + d + n) % n;
+  }
+  S.revealed = false; S.result = null;
   renderLegend(); renderCard();
 }
 function goToNumber(i) { S.pos = S.order.indexOf(i); S.revealed = false; S.result = null; renderLegend(); renderCard(); }
