@@ -62,6 +62,29 @@ h1 small { font-family: var(--f-mono); font-size: .72rem; font-weight: 500; colo
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-soft); cursor: pointer; }
 
+.search { position: relative; max-width: 420px; width: 100%; }
+.search input {
+  width: 100%; font: inherit; font-size: .95rem; color: var(--ink); background: var(--card);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px 8px 34px;
+  background-image: radial-gradient(circle at 15px 50%, transparent 5px, var(--ink-soft) 5.5px, var(--ink-soft) 6.5px, transparent 7px);
+}
+.search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search ul {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  max-height: 360px; overflow-y: auto;
+}
+.search li {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 6px 8px; border-radius: 6px; cursor: pointer;
+}
+.search li img { width: 28px; height: 21px; object-fit: cover; border-radius: 2px; border: 1px solid var(--rule); }
+.search li .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search li .nm small { color: var(--ink-soft); margin-left: .5em; }
+.search li .rg { font-size: .74rem; color: var(--ink-soft); white-space: nowrap; }
+.search li[aria-selected="true"], .search li:hover { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.search li.empty { display: block; color: var(--ink-soft); cursor: default; }
+.search li.empty:hover { background: none; }
 nav.regions { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 nav.regions button {
   flex: none; font: inherit; font-size: .9rem; cursor: pointer;
@@ -163,6 +186,13 @@ dd { margin: 0; font-size: .95rem; }
     </div>
   </header>
 
+  <div class="search" id="search-wrap">
+    <input id="search" type="search" autocomplete="off" spellcheck="false"
+      role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list"
+      data-t-ph="searchPh" data-t-aria="searchLabel" placeholder="国名で検索" aria-label="国名で検索">
+    <ul id="search-list" role="listbox" hidden></ul>
+  </div>
+
   <nav class="regions" id="regions" data-t-aria="regionsNav" aria-label="地域"></nav>
 
   <div class="main">
@@ -212,6 +242,7 @@ const T = {
     flagOf: n => `${n}の国旗`, flagAlt: "国旗", flagHidden: "国旗は答えを見ると表示",
     capital: "首都", flagOrigin: "国旗の由来", tipH: "覚えるコツ",
     ask: "地図で赤くなっている国はどこ？", hiddenMarker: "国", reveal: "答えを見る", spaceKey: "でも表示",
+    searchPh: "国名で検索（例：ブラジル、brazil）", searchLabel: "国名で検索", noMatch: "該当する国がありません",
     shape: "形クイズ", askShape: "この形の国はどこ？", noShape: "この国は地図データに形がありません",
     prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
     keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
@@ -224,6 +255,7 @@ const T = {
     flagOf: n => `Flag of ${n}`, flagAlt: "Flag", flagHidden: "Flag appears with the answer",
     capital: "Capital", flagOrigin: "About the flag", tipH: "Memory tip",
     ask: "Which country is highlighted in red?", hiddenMarker: "Country", reveal: "Show answer", spaceKey: "also reveals",
+    searchPh: "Search countries (e.g. Brazil, ブラジル)", searchLabel: "Search countries", noMatch: "No matching country",
     shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
     prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
     keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
@@ -263,6 +295,7 @@ function applyStatic() {
   document.documentElement.lang = S.lang;
   document.querySelectorAll("[data-t]").forEach(n => { n.textContent = t()[n.dataset.t]; });
   document.querySelectorAll("[data-t-aria]").forEach(n => { n.setAttribute("aria-label", t()[n.dataset.tAria]); });
+  document.querySelectorAll("[data-t-ph]").forEach(n => { n.placeholder = t()[n.dataset.tPh]; });
   document.title = t().title;
   el("l-ja").setAttribute("aria-pressed", S.lang === "ja");
   el("l-en").setAttribute("aria-pressed", S.lang === "en");
@@ -537,6 +570,8 @@ function setPressed() {
   el("m-shape").setAttribute("aria-pressed", S.shape);
   el("o-seq").setAttribute("aria-pressed", !S.rand); el("o-rand").setAttribute("aria-pressed", S.rand);
   el("hideflag-wrap").hidden = !S.quiz; el("hideflag").checked = S.hideFlag;
+  el("search-wrap").hidden = S.quiz;  // searching would give quiz answers away
+  if (S.quiz) closeSearch();
 }
 function setMode(quiz, shape) {
   S.quiz = quiz; S.shape = shape; S.revealed = false;
@@ -559,6 +594,76 @@ document.addEventListener("keydown", e => {
   else if (e.key === "l" || e.key === "L") toggleLearned();
 });
 window.addEventListener("hashchange", () => { const r = REGIONS.find(r => r.key === location.hash.slice(1)); if (r && r !== S.region) setRegion(r); });
+
+// ---------- search (study mode) ----------
+// Matches either language, ignoring case, accents, spaces and punctuation;
+// hiragana input matches katakana names (ぶらじる → ブラジル).
+function norm(s) {
+  return s.normalize("NFKC")
+    .replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60))
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[\s・·.,'’()\-ー]/g, "");
+}
+const SEARCH_INDEX = REGIONS.flatMap(region => region.list.map((c, index) => {
+  const n = COUNTRIES[c[1]].name;
+  return { region, index, c, keys: [norm(n.ja), norm(n.en)] };
+}));
+let searchHits = [], searchActive = -1;
+
+function runSearch() {
+  const q = norm(el("search").value);
+  if (!q) { closeSearch(); return; }
+  searchHits = SEARCH_INDEX
+    .map(h => ({ h, pos: Math.min(...h.keys.map(k => { const i = k.indexOf(q); return i < 0 ? Infinity : i; })) }))
+    .filter(x => x.pos !== Infinity)
+    .sort((a, b) => (a.pos > 0) - (b.pos > 0) || countryName(a.h.c).length - countryName(b.h.c).length)
+    .slice(0, 12).map(x => x.h);
+  searchActive = searchHits.length ? 0 : -1;
+  renderSearch();
+}
+function renderSearch() {
+  const list = el("search-list"), other = S.lang === "en" ? "ja" : "en";
+  list.innerHTML = searchHits.length ? searchHits.map((h, i) => `
+    <li id="sr-${i}" role="option" data-i="${i}" aria-selected="${i === searchActive}">
+      <img alt="" src="${flagSrc(h.c[1])}">
+      <span class="nm">${esc(countryName(h.c))}<small>${esc(COUNTRIES[h.c[1]].name[other])}</small></span>
+      <span class="rg">${esc(regionName(h.region))}</span>
+    </li>`).join("") : `<li class="empty">${t().noMatch}</li>`;
+  list.hidden = false;
+  el("search").setAttribute("aria-expanded", "true");
+  if (searchActive >= 0) el("search").setAttribute("aria-activedescendant", `sr-${searchActive}`);
+  else el("search").removeAttribute("aria-activedescendant");
+  list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+}
+function closeSearch() {
+  el("search-list").hidden = true;
+  el("search").setAttribute("aria-expanded", "false");
+  el("search").removeAttribute("aria-activedescendant");
+  searchHits = []; searchActive = -1;
+}
+function pickSearch(i) {
+  const h = searchHits[i]; if (!h) return;
+  if (h.region !== S.region) setRegion(h.region, h.index);
+  goToNumber(h.index);
+  el("search").value = ""; closeSearch(); el("search").blur();
+}
+el("search").addEventListener("input", runSearch);
+el("search").addEventListener("focus", () => { if (el("search").value) runSearch(); });
+el("search").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!searchHits.length) return;
+    e.preventDefault();
+    searchActive = (searchActive + (e.key === "ArrowDown" ? 1 : -1) + searchHits.length) % searchHits.length;
+    renderSearch();
+  } else if (e.key === "Enter") { e.preventDefault(); pickSearch(searchActive); }
+  else if (e.key === "Escape") { closeSearch(); }
+});
+// mousedown (not click) so the choice lands before the input loses focus
+el("search-list").addEventListener("mousedown", e => {
+  const li = e.target.closest("li[data-i]"); if (!li) return;
+  e.preventDefault(); pickSearch(+li.dataset.i);
+});
+el("search").addEventListener("blur", () => setTimeout(closeSearch, 100));
 
 function setLang(lang) {
   S.lang = lang; store.set("atlas.lang", lang);
