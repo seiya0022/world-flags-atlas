@@ -83,6 +83,14 @@ label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--in
 .search li .nm small { color: var(--ink-soft); margin-left: .5em; }
 .search li .rg { font-size: .74rem; color: var(--ink-soft); white-space: nowrap; }
 .search li[aria-selected="true"], .search li:hover { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.search li.plain { grid-template-columns: minmax(0, 1fr); }
+.quiz-pick { max-width: none; text-align: left; }
+.answer-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: 100%; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.quiz-pick input { background-image: none; padding-left: 12px; }
+.verdict { font-weight: 700; font-size: 1.05rem; padding: 8px 12px; border-radius: 8px; border: 1px solid; }
+.verdict.ok { color: var(--good); border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--card)); }
+.verdict.ng { color: var(--mark); border-color: var(--mark); background: color-mix(in srgb, var(--mark) 10%, var(--card)); }
 .search li.empty { display: block; color: var(--ink-soft); cursor: default; }
 .search li.empty:hover { background: none; }
 nav.regions { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -243,6 +251,8 @@ const T = {
     capital: "首都", flagOrigin: "国旗の由来", tipH: "覚えるコツ",
     ask: "地図で赤くなっている国はどこ？", hiddenMarker: "国", reveal: "答えを見る", spaceKey: "でも表示",
     searchPh: "国名で検索（例：ブラジル、brazil）", searchLabel: "国名で検索", noMatch: "該当する国がありません",
+    answerPh: "国名を入力して候補から選ぶ", answerLabel: "答えの国名", submit: "提出",
+    correct: "⭕ 正解！", wrong: n => `❌ ハズレ　あなたの答え：${n}`,
     shape: "形クイズ", askShape: "この形の国はどこ？", noShape: "この国は地図データに形がありません",
     prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
     keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
@@ -256,6 +266,8 @@ const T = {
     capital: "Capital", flagOrigin: "About the flag", tipH: "Memory tip",
     ask: "Which country is highlighted in red?", hiddenMarker: "Country", reveal: "Show answer", spaceKey: "also reveals",
     searchPh: "Search countries (e.g. Brazil, ブラジル)", searchLabel: "Search countries", noMatch: "No matching country",
+    answerPh: "Type a country, then pick it", answerLabel: "Your answer", submit: "Submit",
+    correct: "⭕ Correct!", wrong: n => `❌ Not quite. You answered ${n}`,
     shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
     prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
     keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
@@ -284,7 +296,7 @@ const S = {
   shape: store.get("atlas.shape", false),  // shape quiz: one country's outline fills the map, zoom off
   rand: false,
   hideFlag: store.get("atlas.hideflag", false),
-  order: [], pos: 0, revealed: false,
+  order: [], pos: 0, revealed: false, result: null,  // result: quiz answer { ok, iso }
   lang: store.get("atlas.lang", "ja") === "en" ? "en" : "ja",
 };
 const t = () => T[S.lang];
@@ -454,13 +466,26 @@ function renderCard() {
       : S.revealed ? `<div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span></div>` : ""}
     <div class="flagbox">${flagShown ? `<img alt="${show ? esc(L.flagOf(name)) : L.flagAlt}" src="${flagSrc(iso)}">` : `<span class="hidden">${L.flagHidden}</span>`}</div>
     ${show ? `
+      ${S.result ? `<div class="verdict ${S.result.ok ? "ok" : "ng"}" role="status">${S.result.ok ? L.correct : L.wrong(esc(countryName([null, S.result.iso])))}</div>` : ""}
       <div><h2 class="name">${esc(name)}</h2><div class="en">${esc(sub)}</div></div>
       <dl>
         <div><dt>${L.capital}</dt><dd>${esc(info.capital || "—")}</dd></div>
         <div><dt>${L.flagOrigin}</dt><dd>${esc(info.flag || "—")}</dd></div>
         <div><dt>${L.tipH}</dt><dd>${esc(info.tip || "—")}</dd></div>
       </dl>` : `
-      <div class="veil">${S.shape ? L.askShape : L.ask}<button class="btn primary" id="reveal">${L.reveal}</button><span class="keys"><kbd>Space</kbd> ${L.spaceKey}</span></div>`}
+      <div class="veil">
+        <span>${S.shape ? L.askShape : L.ask}</span>
+        <div class="answer-row">
+          <div class="search quiz-pick">
+            <input id="answer" type="text" autocomplete="off" spellcheck="false"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="answer-list"
+              placeholder="${L.answerPh}" aria-label="${L.answerLabel}">
+            <ul id="answer-list" role="listbox" hidden></ul>
+          </div>
+          <button class="btn primary" id="submit" disabled>${L.submit}</button>
+        </div>
+        <button class="btn" id="reveal">${L.reveal}</button>
+      </div>`}
     <div class="nav">
       <button class="btn" id="prev">${L.prev}</button>
       <button class="btn learnbtn" id="learn" aria-pressed="${isL}">${isL ? L.learned : L.learn}</button>
@@ -470,7 +495,33 @@ function renderCard() {
   el("prev").onclick = () => step(-1);
   el("next").onclick = () => step(1);
   el("learn").onclick = toggleLearned;
-  const rv = el("reveal"); if (rv) rv.onclick = reveal;
+  const rv = el("reveal"); if (rv) rv.onclick = () => { S.focusNext = true; reveal(); };
+  // after grading, put focus on Next so Enter moves on. Deferred so the Enter that
+  // submitted the answer doesn't also land on the newly focused button.
+  if (S.focusNext) {
+    S.focusNext = false;
+    setTimeout(() => el("next")?.focus({ preventScroll: true }), 0);
+  }
+  // quiz: pick a country from the dropdown, then press Submit (or Enter again) to check it
+  if (el("answer")) {
+    const input = el("answer"), submitBtn = el("submit");
+    let chosen = null;
+    const submit = () => {
+      if (!chosen) return;
+      S.result = { ok: chosen === iso, iso: chosen }; S.revealed = true; S.focusNext = true; renderCard();
+    };
+    // registered before the picker's own handler: Enter submits only when a choice is made and the list is closed
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter" && chosen && el("answer-list").hidden) { e.preventDefault(); submit(); }
+    });
+    input.addEventListener("input", () => { chosen = null; submitBtn.disabled = true; });
+    attachPicker(input, el("answer-list"), {
+      quiz: true, keepChoice: true,
+      onPick: h => { chosen = h.c[1]; submitBtn.disabled = false; },
+    });
+    submitBtn.onclick = submit;
+    input.focus({ preventScroll: true });
+  }
 
   gReg.selectAll("path.c").classed("cur", f => f.id === c[0]).classed("learned", f => { const e = r.list.find(x => x[0] === f.id); return e && learned.has(e[1]); });
   gMk.selectAll("g.mk").classed("cur", d => d.i === i).classed("learned", d => learned.has(d.iso));
@@ -533,7 +584,7 @@ function buildOrder() {
   const n = S.region.list.length;
   S.order = d3.range(n);
   if (S.rand) d3.shuffle(S.order);
-  S.pos = 0; S.revealed = false;
+  S.pos = 0; S.revealed = false; S.result = null;
 }
 // focusIndex: country to centre on after switching; otherwise the new region's centre.
 // The on-screen map scale carries over from the previous region (⤢ refits the region).
@@ -553,10 +604,10 @@ function setRegion(r, focusIndex) {
 }
 function step(d) {
   const n = S.order.length;
-  S.pos = (S.pos + d + n) % n; S.revealed = false;
+  S.pos = (S.pos + d + n) % n; S.revealed = false; S.result = null;
   renderLegend(); renderCard();
 }
-function goToNumber(i) { S.pos = S.order.indexOf(i); S.revealed = false; renderLegend(); renderCard(); }
+function goToNumber(i) { S.pos = S.order.indexOf(i); S.revealed = false; S.result = null; renderLegend(); renderCard(); }
 function reveal() { S.revealed = true; renderCard(); }
 function toggleLearned() {
   const iso = S.region.list[S.order[S.pos]][1];
@@ -574,7 +625,7 @@ function setPressed() {
   if (S.quiz) closeSearch();
 }
 function setMode(quiz, shape) {
-  S.quiz = quiz; S.shape = shape; S.revealed = false;
+  S.quiz = quiz; S.shape = shape; S.revealed = false; S.result = null;
   store.set("atlas.quiz", quiz); store.set("atlas.shape", shape);
   setPressed(); renderAll();
 }
@@ -595,7 +646,7 @@ document.addEventListener("keydown", e => {
 });
 window.addEventListener("hashchange", () => { const r = REGIONS.find(r => r.key === location.hash.slice(1)); if (r && r !== S.region) setRegion(r); });
 
-// ---------- search (study mode) ----------
+// ---------- country picker (study search + quiz answers) ----------
 // Matches either language, ignoring case, accents, spaces and punctuation;
 // hiragana input matches katakana names (ぶらじる → ブラジル).
 function norm(s) {
@@ -608,62 +659,82 @@ const SEARCH_INDEX = REGIONS.flatMap(region => region.list.map((c, index) => {
   const n = COUNTRIES[c[1]].name;
   return { region, index, c, keys: [norm(n.ja), norm(n.en)] };
 }));
-let searchHits = [], searchActive = -1;
-
-function runSearch() {
-  const q = norm(el("search").value);
-  if (!q) { closeSearch(); return; }
-  searchHits = SEARCH_INDEX
+function matchCountries(text) {
+  const q = norm(text);
+  if (!q) return null;
+  return SEARCH_INDEX
     .map(h => ({ h, pos: Math.min(...h.keys.map(k => { const i = k.indexOf(q); return i < 0 ? Infinity : i; })) }))
     .filter(x => x.pos !== Infinity)
     .sort((a, b) => (a.pos > 0) - (b.pos > 0) || countryName(a.h.c).length - countryName(b.h.c).length)
     .slice(0, 12).map(x => x.h);
-  searchActive = searchHits.length ? 0 : -1;
-  renderSearch();
 }
-function renderSearch() {
-  const list = el("search-list"), other = S.lang === "en" ? "ja" : "en";
-  list.innerHTML = searchHits.length ? searchHits.map((h, i) => `
-    <li id="sr-${i}" role="option" data-i="${i}" aria-selected="${i === searchActive}">
-      <img alt="" src="${flagSrc(h.c[1])}">
-      <span class="nm">${esc(countryName(h.c))}<small>${esc(COUNTRIES[h.c[1]].name[other])}</small></span>
-      <span class="rg">${esc(regionName(h.region))}</span>
-    </li>`).join("") : `<li class="empty">${t().noMatch}</li>`;
-  list.hidden = false;
-  el("search").setAttribute("aria-expanded", "true");
-  if (searchActive >= 0) el("search").setAttribute("aria-activedescendant", `sr-${searchActive}`);
-  else el("search").removeAttribute("aria-activedescendant");
-  list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+
+// Wires an <input role=combobox> and its <ul role=listbox> into a dropdown of countries.
+// quiz: true leaves out flags and regions, which would hint at the answer.
+// keepChoice: leave the chosen name in the box instead of clearing it.
+function attachPicker(input, list, { quiz, onPick, keepChoice = false }) {
+  let hits = [], active = -1;
+  const optId = i => `${list.id}-${i}`;
+  function render() {
+    const other = S.lang === "en" ? "ja" : "en";
+    list.innerHTML = hits.length ? hits.map((h, i) => `
+      <li id="${optId(i)}" role="option" data-i="${i}" aria-selected="${i === active}"${quiz ? ' class="plain"' : ""}>
+        ${quiz ? "" : `<img alt="" src="${flagSrc(h.c[1])}">`}
+        <span class="nm">${esc(countryName(h.c))}<small>${esc(COUNTRIES[h.c[1]].name[other])}</small></span>
+        ${quiz ? "" : `<span class="rg">${esc(regionName(h.region))}</span>`}
+      </li>`).join("") : `<li class="empty">${t().noMatch}</li>`;
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    if (active >= 0) input.setAttribute("aria-activedescendant", optId(active));
+    else input.removeAttribute("aria-activedescendant");
+    list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+  }
+  function close() {
+    list.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    hits = []; active = -1;
+  }
+  function run() {
+    const found = matchCountries(input.value);
+    if (!found) { close(); return; }
+    hits = found; active = hits.length ? 0 : -1;
+    render();
+  }
+  function pick(i) {
+    const h = hits[i]; if (!h) return;
+    input.value = keepChoice ? countryName(h.c) : ""; close();
+    onPick(h);
+  }
+  input.addEventListener("input", run);
+  input.addEventListener("focus", () => { if (input.value) run(); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!hits.length) return;
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length;
+      render();
+    } else if (e.key === "Enter") { e.preventDefault(); pick(active); }
+    else if (e.key === "Escape") { close(); }
+  });
+  // mousedown (not click) so the choice lands before the input loses focus
+  list.addEventListener("mousedown", e => {
+    const li = e.target.closest("li[data-i]"); if (!li) return;
+    e.preventDefault(); pick(+li.dataset.i);
+  });
+  input.addEventListener("blur", () => setTimeout(close, 100));
+  return { close };
 }
-function closeSearch() {
-  el("search-list").hidden = true;
-  el("search").setAttribute("aria-expanded", "false");
-  el("search").removeAttribute("aria-activedescendant");
-  searchHits = []; searchActive = -1;
-}
-function pickSearch(i) {
-  const h = searchHits[i]; if (!h) return;
-  if (h.region !== S.region) setRegion(h.region, h.index);
-  goToNumber(h.index);
-  el("search").value = ""; closeSearch(); el("search").blur();
-}
-el("search").addEventListener("input", runSearch);
-el("search").addEventListener("focus", () => { if (el("search").value) runSearch(); });
-el("search").addEventListener("keydown", e => {
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    if (!searchHits.length) return;
-    e.preventDefault();
-    searchActive = (searchActive + (e.key === "ArrowDown" ? 1 : -1) + searchHits.length) % searchHits.length;
-    renderSearch();
-  } else if (e.key === "Enter") { e.preventDefault(); pickSearch(searchActive); }
-  else if (e.key === "Escape") { closeSearch(); }
+
+const studyPicker = attachPicker(el("search"), el("search-list"), {
+  quiz: false,
+  onPick: h => {
+    if (h.region !== S.region) setRegion(h.region, h.index);
+    goToNumber(h.index);
+    el("search").blur();
+  },
 });
-// mousedown (not click) so the choice lands before the input loses focus
-el("search-list").addEventListener("mousedown", e => {
-  const li = e.target.closest("li[data-i]"); if (!li) return;
-  e.preventDefault(); pickSearch(+li.dataset.i);
-});
-el("search").addEventListener("blur", () => setTimeout(closeSearch, 100));
+function closeSearch() { studyPicker.close(); }
 
 function setLang(lang) {
   S.lang = lang; store.set("atlas.lang", lang);
