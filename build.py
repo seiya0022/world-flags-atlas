@@ -128,8 +128,9 @@ def main():
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(html)
-    total = sum(len(r["countries"]) for r in regions)
-    print(f"Built {os.path.relpath(args.out, ROOT)}: {len(regions)} regions, {total} countries, "
+    territories = sum(1 for c in countries.values() if c.get("territory"))
+    print(f"Built {os.path.relpath(args.out, ROOT)}: {len(regions)} regions, "
+          f"{len(countries) - territories} countries + {territories} territories, "
           f"{os.path.getsize(args.out) / 1e6:.1f} MB")
 
 

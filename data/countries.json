@@ -3832,5 +3832,26 @@
       "ja": "オーストラリア国旗と似るが、星が赤い4つで七稜星がない。最大都市はオークランドで首都はウェリントン。",
       "en": "Like Australia's flag, but with four red stars and no seven-pointed star. Auckland is the largest city; Wellington is the capital."
     }
+  },
+  "gf": {
+    "id": "254",
+    "territory": true,
+    "label_point": [-53.1, 3.95],
+    "name": {
+      "ja": "フランス領ギアナ",
+      "en": "French Guiana"
+    },
+    "capital": {
+      "ja": "カイエンヌ（フランスの海外県の県都）",
+      "en": "Cayenne (seat of a French overseas department)"
+    },
+    "flag": {
+      "ja": "独立国ではなくフランスの海外県なので、正式な旗はフランスの三色旗。現地では黄と緑の斜め二色に赤い星を置いた地域旗も使われるが、公式の旗ではない。",
+      "en": "Not an independent country but an overseas department of France, so its official flag is the French tricolour. A local flag, diagonally split yellow and green with a red star, is also flown but is not official."
+    },
+    "tip": {
+      "ja": "南米大陸にあるフランスの一部で、通貨はユーロ、EUにも含まれる。ヨーロッパの宇宙ロケットを打ち上げるクールー宇宙センターがある。スリナムとブラジルの間。",
+      "en": "A part of France on the South American mainland: it uses the euro and is inside the EU. Home to the Kourou spaceport, where European rockets launch. It sits between Suriname and Brazil."
+    }
   }
 }

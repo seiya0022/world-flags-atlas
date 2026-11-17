@@ -322,6 +322,8 @@ if (!store.get("atlas.quizRegions", null)) S.picked.add(S.region.key);
 const t = () => T[S.lang];
 const cur = () => S.pool[S.order[S.pos]];
 const regionName = r => r.names[S.lang];
+// territories (e.g. French Guiana) are listed and quizzed, but not counted as countries
+const isCountry = iso => !COUNTRIES[iso].territory;
 const countryName = c => COUNTRIES[c[1]].name[S.lang];
 const countryInfo = iso => { const c = COUNTRIES[iso]; return { capital: c.capital[S.lang], flag: c.flag[S.lang], tip: c.tip[S.lang] }; };
 function applyStatic() {
@@ -354,6 +356,21 @@ geoms.forEach(g => { if (!g.id && ALIAS[g.properties.name]) g.id = ALIAS[g.prope
   if (!moved.length) return;
   const merged = topojson.mergeArcs(TOPO, [ua, ...moved]);
   ua.type = merged.type; ua.arcs = merged.arcs;
+})();
+
+// French Guiana: in the source data it is part of France's outline. It is listed on its own
+// in South America (as a French overseas department), so split it off as its own shape.
+(function frenchGuiana() {
+  const fr = geoms.find(g => g.id === "250");
+  if (!fr || fr.type !== "MultiPolygon" || geoms.some(g => g.id === "254")) return;
+  const isGuiana = polyArcs => {
+    const [lon, lat] = d3.geoCentroid(topojson.feature(TOPO, { type: "Polygon", arcs: polyArcs }));
+    return lon > -55 && lon < -51 && lat > 1.5 && lat < 6.5;  // not Guadeloupe/Martinique in the Caribbean
+  };
+  const gf = fr.arcs.filter(isGuiana);
+  if (!gf.length) return;
+  fr.arcs = fr.arcs.filter(a => !isGuiana(a));
+  geoms.push({ type: "MultiPolygon", arcs: gf, id: "254", properties: { name: "French Guiana" } });
 })();
 
 const world = topojson.feature(TOPO, TOPO.objects.countries).features.filter(f => f.properties.name !== "Antarctica");
@@ -465,7 +482,7 @@ function renderTabs() {
   const all = S.picked.size === REGIONS.length;
   nav.innerHTML = `<span class="pick-h">${L.pickH}</span>` + REGIONS.map((r, i) =>
     `<label class="pick"><input type="checkbox" data-i="${i}"${S.picked.has(r.key) ? " checked" : ""}>${esc(regionName(r))}<span class="cnt">${done(r)}/${r.list.length}</span></label>`).join("")
-    + `<button class="linkish" id="pick-all">${all ? L.pickNone : L.pickAll}</button><span class="pool">${L.pool(S.pool.length)}</span>`;
+    + `<button class="linkish" id="pick-all">${all ? L.pickNone : L.pickAll}</button><span class="pool">${L.pool(S.pool.filter(e => isCountry(e.region.list[e.index][1])).length)}</span>`;
   nav.querySelectorAll("input").forEach(b => b.onchange = () => {
     const k = REGIONS[+b.dataset.i].key;
     b.checked ? S.picked.add(k) : S.picked.delete(k);
@@ -482,7 +499,7 @@ function renderLegend() {
   const r = S.region;
   // the list would hint at answers, so quizzes hide it
   el("legend-head").hidden = el("legend").hidden = S.quiz;
-  el("legend-h").textContent = t().legendH(regionName(r), r.list.length);
+  el("legend-h").textContent = t().legendH(regionName(r), r.list.filter(c => isCountry(c[1])).length);
   el("legend").innerHTML = r.list.map((c, i) => {
     const shown = !S.quiz || learned.has(c[1]);
     const cur = S.pool.length > 0 && S.pool[S.order[S.pos]].index === i;
