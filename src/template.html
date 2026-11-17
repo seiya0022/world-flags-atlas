@@ -102,6 +102,18 @@ nav.regions button {
 nav.regions button .cnt { font-family: var(--f-mono); font-size: .72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 nav.regions button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 nav.regions button[aria-current="true"] .cnt { color: var(--paper); opacity: .75; }
+/* quiz: regions become checkboxes, several can be picked */
+nav.regions.picking { flex-wrap: wrap; align-items: center; }
+nav.regions .pick-h { font-size: .8rem; color: var(--ink-soft); font-weight: 700; margin-right: 4px; }
+nav.regions label.pick {
+  flex: none; font-size: .9rem; cursor: pointer; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+  padding: 5px 10px; border-radius: 8px; display: inline-flex; gap: 6px; align-items: center;
+}
+nav.regions label.pick input { margin: 0; accent-color: var(--accent); }
+nav.regions label.pick .cnt { font-family: var(--f-mono); font-size: .72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+nav.regions label.pick:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+nav.regions label.pick:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+nav.regions .pool { font-size: .8rem; color: var(--ink-soft); margin-left: 4px; }
 
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
 @media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
@@ -256,6 +268,8 @@ const T = {
     shape: "形クイズ", askShape: "この形の国はどこ？", noShape: "この国は地図データに形がありません",
     prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
     keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
+    pickH: "出題する地域", pickAll: "すべて選択", pickNone: "すべて解除", pool: n => `${n}か国から出題`,
+    emptyPool: "出題する地域を上で選んでください",
   },
   en: {
     title: "Flags & Nations Atlas", study: "Study", quiz: "Quiz", seq: "In order", rand: "Shuffle", hideFlag: "Hide flags too",
@@ -271,6 +285,8 @@ const T = {
     shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
     prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
     keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
+    pickH: "Quiz regions", pickAll: "Select all", pickNone: "Clear", pool: n => `${n} countries in play`,
+    emptyPool: "Pick at least one region above",
   },
 };
 // Built from data/regions.json + data/countries.json.
@@ -296,10 +312,15 @@ const S = {
   shape: store.get("atlas.shape", false),  // shape quiz: one country's outline fills the map, zoom off
   rand: false,
   hideFlag: store.get("atlas.hideflag", false),
-  order: [], pos: 0, revealed: false, result: null,  // result: quiz answer { ok, iso }
+  // pool: the countries being stepped through, as { region, index } — the shown region in study,
+  // every picked region in quizzes. order: shuffled or in-order indices into pool.
+  pool: [], order: [], pos: 0, revealed: false, result: null,  // result: quiz answer { ok, iso }
+  picked: new Set(store.get("atlas.quizRegions", null) ?? []),  // region keys picked for quizzes
   lang: store.get("atlas.lang", "ja") === "en" ? "en" : "ja",
 };
+if (!store.get("atlas.quizRegions", null)) S.picked.add(S.region.key);
 const t = () => T[S.lang];
+const cur = () => S.pool[S.order[S.pos]];
 const regionName = r => r.names[S.lang];
 const countryName = c => COUNTRIES[c[1]].name[S.lang];
 const countryInfo = iso => { const c = COUNTRIES[iso]; return { capital: c.capital[S.lang], flag: c.flag[S.lang], tip: c.tip[S.lang] }; };
@@ -375,8 +396,7 @@ function drawRegion() {
   gLand.selectAll("path").data(world.filter(f => !ids.has(f.id))).join("path")
     .attr("class", f => HOME.has(f.id) ? "land other" : "land").attr("d", path)
     .on("click", (ev, f) => {
-      const h = HOME.get(f.id); if (!h) return;
-      setRegion(h.region, h.index); goToNumber(h.index);
+      const h = HOME.get(f.id); if (h) jumpTo(h.region, h.index);
     })
     .selectAll("title").data(f => HOME.has(f.id) ? [f] : []).join("title")
     .text(f => { const h = HOME.get(f.id); return `${countryName(h.region.list[h.index])} → ${regionName(h.region)}`; });
@@ -432,11 +452,30 @@ const el = (id) => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function renderTabs() {
-  el("regions").innerHTML = REGIONS.map((r, i) => {
-    const done = r.list.filter(c => learned.has(c[1])).length;
-    return `<button data-i="${i}" aria-current="${r === S.region}">${esc(regionName(r))}<span class="cnt">${done}/${r.list.length}</span></button>`;
-  }).join("");
-  el("regions").querySelectorAll("button").forEach(b => b.onclick = () => setRegion(REGIONS[+b.dataset.i]));
+  const nav = el("regions"), L = t();
+  const done = r => r.list.filter(c => learned.has(c[1])).length;
+  nav.classList.toggle("picking", S.quiz);
+  if (!S.quiz) {
+    nav.innerHTML = REGIONS.map((r, i) =>
+      `<button data-i="${i}" aria-current="${r === S.region}">${esc(regionName(r))}<span class="cnt">${done(r)}/${r.list.length}</span></button>`).join("");
+    nav.querySelectorAll("button").forEach(b => b.onclick = () => setRegion(REGIONS[+b.dataset.i]));
+    return;
+  }
+  // quizzes: tick any number of regions; the questions come from all of them
+  const all = S.picked.size === REGIONS.length;
+  nav.innerHTML = `<span class="pick-h">${L.pickH}</span>` + REGIONS.map((r, i) =>
+    `<label class="pick"><input type="checkbox" data-i="${i}"${S.picked.has(r.key) ? " checked" : ""}>${esc(regionName(r))}<span class="cnt">${done(r)}/${r.list.length}</span></label>`).join("")
+    + `<button class="linkish" id="pick-all">${all ? L.pickNone : L.pickAll}</button><span class="pool">${L.pool(S.pool.length)}</span>`;
+  nav.querySelectorAll("input").forEach(b => b.onchange = () => {
+    const k = REGIONS[+b.dataset.i].key;
+    b.checked ? S.picked.add(k) : S.picked.delete(k);
+    pickedChanged();
+  });
+  el("pick-all").onclick = () => { S.picked = new Set(all ? [] : REGIONS.map(r => r.key)); pickedChanged(); };
+}
+function pickedChanged() {
+  store.set("atlas.quizRegions", [...S.picked]);
+  buildOrder(); renderAll();
 }
 
 function renderLegend() {
@@ -446,7 +485,7 @@ function renderLegend() {
   el("legend-h").textContent = t().legendH(regionName(r), r.list.length);
   el("legend").innerHTML = r.list.map((c, i) => {
     const shown = !S.quiz || learned.has(c[1]);
-    const cur = S.order[S.pos] === i;
+    const cur = S.pool.length > 0 && S.pool[S.order[S.pos]].index === i;
     return `<button data-i="${i}" class="${learned.has(c[1]) ? "learned" : ""}" aria-current="${cur}">
       <span class="n">${S.quiz ? "" : i + 1}</span>${S.quiz && S.hideFlag && !shown ? `<span></span>` : `<img alt="" src="${flagSrc(c[1])}">`}
       <span class="t">${shown ? esc(countryName(c)) : "？"}</span></button>`;
@@ -455,14 +494,29 @@ function renderLegend() {
 }
 
 function renderCard() {
-  const r = S.region, i = S.order[S.pos], c = r.list[i], iso = c[1];
+  if (!S.pool.length) {
+    el("card").innerHTML = `<div class="veil">${t().emptyPool}</div>`;
+    gReg.selectAll("path.c").classed("cur", false); gMk.selectAll("g.mk").classed("cur", false);
+    gShape.selectAll("*").remove();
+    return;
+  }
+  // a quiz can span several regions: bring up the map of the region the question is in
+  if (cur().region !== S.region) showRegion(cur().region, cur().index);
+  const r = S.region, i = cur().index, c = r.list[i], iso = c[1];
+  // quizzes: if the asked country is off-screen, pan to it at the same scale
+  const m = markers[i];
+  if (S.quiz && !S.shape && m) {
+    const [x, y] = zt.apply([m.ax, m.ay]);
+    if (x < 40 || x > W - 40 || y < 40 || y > H - 40)
+      svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - zt.k * m.ax, H / 2 - zt.k * m.ay).scale(zt.k));
+  }
   const info = countryInfo(iso), L = t(), name = countryName(c);
   const sub = COUNTRIES[iso].name[S.lang === "en" ? "ja" : "en"];
   const show = !S.quiz || S.revealed;
   const flagShown = !(S.quiz && S.hideFlag && !S.revealed);
   const isL = learned.has(iso);
   el("card").innerHTML = `
-    ${!S.quiz ? `<div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span><span>${S.pos + 1} / ${r.list.length}${S.rand ? "　" + L.random : ""}</span></div>`
+    ${!S.quiz ? `<div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span><span>${S.pos + 1} / ${S.pool.length}${S.rand ? "　" + L.random : ""}</span></div>`
       : S.revealed ? `<div class="num"><span><b>${i + 1}</b>${L.numSuffix ? "　" + L.numSuffix : ""}</span></div>` : ""}
     <div class="flagbox">${flagShown ? `<img alt="${show ? esc(L.flagOf(name)) : L.flagAlt}" src="${flagSrc(iso)}">` : `<span class="hidden">${L.flagHidden}</span>`}</div>
     ${show ? `
@@ -583,18 +637,19 @@ function renderShape(c) {
 function renderAll() { renderTabs(); renderLegend(); renderCard(); }
 
 function buildOrder() {
-  const n = S.region.list.length;
-  S.order = d3.range(n);
+  const regions = S.quiz ? REGIONS.filter(r => S.picked.has(r.key)) : [S.region];
+  S.pool = regions.flatMap(region => region.list.map((c, index) => ({ region, index })));
+  S.order = d3.range(S.pool.length);
   if (S.rand) d3.shuffle(S.order);
   S.pos = 0; S.revealed = false; S.result = null;
 }
 // focusIndex: country to centre on after switching; otherwise the new region's centre.
 // The on-screen map scale carries over from the previous region (⤢ refits the region).
-function setRegion(r, focusIndex) {
+function showRegion(r, focusIndex) {
   const prevScale = projection ? projection.scale() * zt.k : null;
   S.region = r; store.set("atlas.region", REGIONS.indexOf(r));
   try { history.replaceState(null, "", "#" + r.key); } catch (e) {}
-  buildOrder(); drawRegion();
+  drawRegion();
   if (prevScale) {
     const [k0, k1] = zoom.scaleExtent();
     const k = Math.min(k1, Math.max(k0, prevScale / projection.scale()));
@@ -602,10 +657,11 @@ function setRegion(r, focusIndex) {
     const [fx, fy] = m ? [m.ax, m.ay] : [W / 2, H / 2];
     svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * fx, H / 2 - k * fy).scale(k));
   }
-  renderAll();
 }
+function setRegion(r, focusIndex) { showRegion(r, focusIndex); buildOrder(); renderAll(); }
 function step(d) {
   const n = S.order.length;
+  if (!n) return;
   if (S.rand && d > 0 && S.pos + d >= n) {
     // finished a round in shuffle mode: deal a fresh order so rounds never repeat,
     // and don't open the new round with the country that just closed the old one
@@ -618,10 +674,18 @@ function step(d) {
   S.revealed = false; S.result = null;
   renderLegend(); renderCard();
 }
-function goToNumber(i) { S.pos = S.order.indexOf(i); S.revealed = false; S.result = null; renderLegend(); renderCard(); }
+// go to a country; in quizzes only countries from the picked regions can be chosen
+function jumpTo(region, index) {
+  if (!S.quiz && region !== S.region) setRegion(region, index);
+  const k = S.pool.findIndex(e => e.region === region && e.index === index);
+  if (k < 0) return;
+  S.pos = S.order.indexOf(k); S.revealed = false; S.result = null; renderLegend(); renderCard();
+}
+function goToNumber(i) { jumpTo(S.region, i); }
 function reveal() { S.revealed = true; renderCard(); }
 function toggleLearned() {
-  const iso = S.region.list[S.order[S.pos]][1];
+  if (!S.pool.length) return;
+  const iso = cur().region.list[cur().index][1];
   learned.has(iso) ? learned.delete(iso) : learned.add(iso);
   store.set("atlas.learned", [...learned]);
   renderAll();
@@ -636,8 +700,14 @@ function setPressed() {
   if (S.quiz) closeSearch();
 }
 function setMode(quiz, shape) {
+  const was = S.quiz, at = cur();
   S.quiz = quiz; S.shape = shape; S.revealed = false; S.result = null;
   store.set("atlas.quiz", quiz); store.set("atlas.shape", shape);
+  if (was !== quiz) {
+    // the pool differs between study and quiz; back in study, stay on the country the quiz was on
+    buildOrder();
+    if (!quiz && at && at.region === S.region) S.pos = S.order.indexOf(at.index);
+  }
   setPressed(); renderAll();
 }
 el("m-study").onclick = () => setMode(false, false);
@@ -655,7 +725,7 @@ document.addEventListener("keydown", e => {
   else if ((e.key === " " || e.key === "Enter") && S.quiz && !S.revealed && !e.target.closest("button, .mk")) { e.preventDefault(); reveal(); }
   else if (e.key === "l" || e.key === "L") toggleLearned();
 });
-window.addEventListener("hashchange", () => { const r = REGIONS.find(r => r.key === location.hash.slice(1)); if (r && r !== S.region) setRegion(r); });
+window.addEventListener("hashchange", () => { const r = REGIONS.find(r => r.key === location.hash.slice(1)); if (r && r !== S.region && !S.quiz) setRegion(r); });
 
 // ---------- country picker (study search + quiz answers) ----------
 // Matches either language, ignoring case, accents, spaces and punctuation;
@@ -741,8 +811,7 @@ const studyPicker = attachPicker(el("search"), el("search-list"), {
   quiz: false,
   onPick: h => {
     el("search").blur();  // first, so the card below can take focus for Next
-    if (h.region !== S.region) setRegion(h.region, h.index);
-    goToNumber(h.index);
+    jumpTo(h.region, h.index);
   },
 });
 function closeSearch() { studyPicker.close(); }
