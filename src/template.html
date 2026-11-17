@@ -498,9 +498,11 @@ function renderCard() {
   const rv = el("reveal"); if (rv) rv.onclick = () => { S.focusNext = true; reveal(); };
   // after grading, put focus on Next so Enter moves on. Deferred so the Enter that
   // submitted the answer doesn't also land on the newly focused button.
-  if (S.focusNext) {
+  // Study mode does the same on every card, unless the user is typing somewhere (e.g. search).
+  const typing = () => document.activeElement?.closest?.("input, textarea");
+  if (S.focusNext || (!S.quiz && !typing())) {
     S.focusNext = false;
-    setTimeout(() => el("next")?.focus({ preventScroll: true }), 0);
+    setTimeout(() => { if (S.quiz || !typing()) el("next")?.focus({ preventScroll: true }); }, 0);
   }
   // quiz: pick a country from the dropdown, then press Submit (or Enter again) to check it
   if (el("answer")) {
@@ -729,9 +731,9 @@ function attachPicker(input, list, { quiz, onPick, keepChoice = false }) {
 const studyPicker = attachPicker(el("search"), el("search-list"), {
   quiz: false,
   onPick: h => {
+    el("search").blur();  // first, so the card below can take focus for Next
     if (h.region !== S.region) setRegion(h.region, h.index);
     goToNumber(h.index);
-    el("search").blur();
   },
 });
 function closeSearch() { studyPicker.close(); }
