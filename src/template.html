@@ -135,7 +135,8 @@ path.land.other:hover { fill: color-mix(in srgb, var(--land) 70%, var(--region))
 path.c { fill: var(--region); stroke: var(--region-line); stroke-width: .8; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s; }
 path.c.learned { fill: var(--learned); }
 path.c:hover { filter: brightness(1.05); }
-path.c.cur { fill: var(--mark); stroke: var(--mark); }
+/* selected: red fill with an ink outline, so even a tiny island reads as selected, not as a border */
+path.c.cur { fill: var(--mark); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 .mk { cursor: pointer; }
 .mk circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; }
 .mk text { font: 600 14px var(--f-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
@@ -624,6 +625,7 @@ function renderCard() {
     input.focus({ preventScroll: true });
   }
 
+  gReg.selectAll("path.c").filter(f => f.id === c[0]).raise();  // its outline on top of neighbours'
   gReg.selectAll("path.c").classed("cur", f => f.id === c[0]).classed("learned", f => { const e = r.list.find(x => x[0] === f.id); return e && learned.has(e[1]); });
   gMk.selectAll("g.mk").classed("cur", d => d.i === i).classed("learned", d => learned.has(d.iso));
   gMk.selectAll("g.mk").filter(d => d.i === i).raise();
