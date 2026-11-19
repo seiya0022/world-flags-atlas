@@ -358,6 +358,34 @@ geoms.forEach(g => { if (!g.id && ALIAS[g.properties.name]) g.id = ALIAS[g.prope
   ua.type = merged.type; ua.arcs = merged.arcs;
 })();
 
+// Northern Territories (Etorofu, Kunashiri, Shikotan, Habomai): the source data draws them as Russian,
+// which administers them. Japan claims them, and this atlas follows Japan's position (as with
+// Crimea), so move those islands from Russia to Japan. Urup, just north-east of Etorofu, stays Russian.
+(function northernTerritoriesToJapan() {
+  const ru = geoms.find(g => g.id === "643"), jp = geoms.find(g => g.id === "392");
+  if (!ru || !jp || ru.type !== "MultiPolygon") return;
+  const isNT = polyArcs => {
+    const [lon, lat] = d3.geoCentroid(topojson.feature(TOPO, { type: "Polygon", arcs: polyArcs }));
+    return lon > 145 && lon < 149 && lat > 43 && lat < 46;
+  };
+  const moved = ru.arcs.filter(isNT);
+  if (!moved.length) return;
+  ru.arcs = ru.arcs.filter(a => !isNT(a));
+  const merged = topojson.mergeArcs(TOPO, [jp, ...moved.map(arcs => ({ type: "Polygon", arcs }))]);
+  jp.type = merged.type; jp.arcs = merged.arcs;
+})();
+
+// Somaliland: the source data draws it apart from Somalia. Japan and the UN treat it as part of
+// Somalia (and so does this atlas: it maps to Somalia's id), so dissolve the border between them.
+(function somalilandToSomalia() {
+  const so = geoms.find(g => g.id === "706" && g.properties.name === "Somalia");
+  const sl = geoms.find(g => g.properties.name === "Somaliland");
+  if (!so || !sl) return;
+  const merged = topojson.mergeArcs(TOPO, [so, sl]);
+  so.type = merged.type; so.arcs = merged.arcs;
+  geoms.splice(geoms.indexOf(sl), 1);
+})();
+
 // French Guiana: in the source data it is part of France's outline. It is listed on its own
 // in South America (as a French overseas department), so split it off as its own shape.
 (function frenchGuiana() {
