@@ -19,6 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TEXT_FIELDS = ("name", "capital", "flag", "tip")
 LANGS = ("ja", "en")
+SITE_URL = "https://world-flags-atlas.zy2gtm7mn8.workers.dev/"  # where the site is published
 
 
 def path(*p):
@@ -79,12 +80,12 @@ def social_tags(site_url, html):
     import html as h
     import re
     base = site_url.rstrip("/") + "/"
-    title = re.search(r"<title>(.*?)</title>", html).group(1)
+    title = h.unescape(re.search(r"<title>(.*?)</title>", html).group(1))
     desc = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
     tags = {
         "og:type": "website", "og:url": base, "og:title": title, "og:description": desc,
         "og:image": base + "og.png", "og:image:width": "1200", "og:image:height": "630",
-        "og:locale": "ja_JP", "og:locale:alternate": "en_US",
+        "og:locale": "en_US", "og:locale:alternate": "ja_JP",
     }
     out = [f'<meta property="{k}" content="{h.escape(v)}">' for k, v in tags.items()]
     out.append('<meta name="twitter:card" content="summary_large_image">')
@@ -97,8 +98,9 @@ def main():
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--accept-translations", action="store_true")
     ap.add_argument("--out", default=path("dist", "index.html"))
-    ap.add_argument("--site-url", default=os.environ.get("SITE_URL", ""),
-                    help="public URL of the site (or env SITE_URL); enables share-card (OGP) tags")
+    ap.add_argument("--site-url", default=os.environ.get("SITE_URL", SITE_URL),
+                    help="public URL of the site, for share-card (OGP) tags; '' leaves them out "
+                         "(default: env SITE_URL, else SITE_URL in build.py)")
     args = ap.parse_args()
 
     countries = load("data", "countries.json")

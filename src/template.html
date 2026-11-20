@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>国名と国旗の地図帳</title>
-<meta name="description" content="地図の番号をたどって世界197か国の国名・国旗・首都を覚える学習ツール。国旗の由来や覚えるコツ、地図クイズ・形クイズ付き。日本語／English.">
+<title>Flags &amp; Nations Atlas</title>
+<meta name="description" content="Learn the names, flags and capitals of all 197 countries by following numbered maps, with flag stories, memory tips and map and shape quizzes. English / 日本語.">
 <meta name="theme-color" content="#0f5c6e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%230f5c6e'/%3E%3Cg fill='none' stroke='%23f4dfae' stroke-width='3'%3E%3Cellipse cx='32' cy='32' rx='12' ry='29'/%3E%3Cpath d='M3 32h58M8 18h48M8 46h48'/%3E%3C/g%3E%3Ccircle cx='44' cy='22' r='6' fill='%23d2462a'/%3E%3C/svg%3E">
 <!--__SOCIAL__-->
@@ -68,6 +68,14 @@ h1 small { font-family: var(--f-mono); font-size: .72rem; font-weight: 500; colo
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--card); }
 .seg button { border: 0; background: transparent; color: var(--ink-soft); font: inherit; padding: 5px 12px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.langsel {
+  font: inherit; color: var(--ink); background-color: var(--card); cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 999px; padding: 5px 30px 5px 12px;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: right 15px top 55%, right 10px top 55%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.langsel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-soft); cursor: pointer; }
 
 .search { position: relative; max-width: 420px; width: 100%; }
@@ -203,7 +211,7 @@ dd { margin: 0; font-size: .95rem; }
 .section-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .section-h h2 { font-size: .8rem; letter-spacing: .14em; color: var(--ink-soft); margin: 0; font-weight: 700; }
 .linkish { font: inherit; font-size: .8rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
-.foot { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .8rem; color: var(--ink-soft); display: grid; gap: 8px; }
+.foot { margin-top: 106px; /* + the 14px grid gap = 120px below the map and card */ border-top: 1px solid var(--rule); padding-top: 20px; font-size: .8rem; color: var(--ink-soft); display: grid; gap: 8px; }
 .foot p { margin: 0; }
 .foot a { color: var(--accent); }
 .foot details summary { cursor: pointer; color: var(--accent); width: fit-content; }
@@ -215,12 +223,12 @@ dd { margin: 0; font-size: .95rem; }
 
 <div class="wrap">
   <header class="top">
-    <h1><span data-t="title">国名と国旗の地図帳</span><small>WORLD ATLAS · 197 COUNTRIES</small></h1>
+    <h1><span data-t="title">Flags &amp; Nations Atlas</span><small>WORLD ATLAS · 197 COUNTRIES</small></h1>
     <div class="modes">
-      <div class="seg" role="group" aria-label="Language / 言語">
-        <button id="l-ja" aria-pressed="true" lang="ja">日本語</button>
-        <button id="l-en" aria-pressed="false" lang="en">English</button>
-      </div>
+      <select id="lang" class="langsel" aria-label="Language / 言語">
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+      </select>
       <div class="seg" role="group" data-t-aria="modeGroup" aria-label="モード">
         <button id="m-study" aria-pressed="true" data-t="study">見て覚える</button>
         <button id="m-quiz" aria-pressed="false" data-t="quiz">クイズ</button>
@@ -361,8 +369,7 @@ const S = {
   // every picked region in quizzes. order: shuffled or in-order indices into pool.
   pool: [], order: [], pos: 0, revealed: false, result: null,  // result: quiz answer { ok, iso }
   picked: new Set(store.get("atlas.quizRegions", null) ?? []),  // region keys picked for quizzes
-  // first visit: follow the browser's language (Japanese browsers get Japanese, others English)
-  lang: store.get("atlas.lang", /^ja\b/i.test(navigator.language || "ja") ? "ja" : "en") === "en" ? "en" : "ja",
+  lang: store.get("atlas.lang", "en") === "ja" ? "ja" : "en",  // English unless the viewer picked Japanese
 };
 if (!store.get("atlas.quizRegions", null)) S.picked.add(S.region.key);
 const t = () => T[S.lang];
@@ -378,8 +385,7 @@ function applyStatic() {
   document.querySelectorAll("[data-t-aria]").forEach(n => { n.setAttribute("aria-label", t()[n.dataset.tAria]); });
   document.querySelectorAll("[data-t-ph]").forEach(n => { n.placeholder = t()[n.dataset.tPh]; });
   document.title = t().title;
-  el("l-ja").setAttribute("aria-pressed", S.lang === "ja");
-  el("l-en").setAttribute("aria-pressed", S.lang === "en");
+  el("lang").value = S.lang;
 }
 
 // ---------- geometry ----------
@@ -924,8 +930,7 @@ function setLang(lang) {
   applyStatic(); renderAll(); renderFooter();
   gLand.selectAll("path title").text(f => { const h = HOME.get(f.id); return `${countryName(h.region.list[h.index])} → ${regionName(h.region)}`; });
 }
-el("l-ja").onclick = () => setLang("ja");
-el("l-en").onclick = () => setLang("en");
+el("lang").onchange = e => setLang(e.target.value);
 
 applyStatic();
 renderFooter();

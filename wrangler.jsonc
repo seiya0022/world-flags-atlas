@@ -4,6 +4,8 @@
 {
   "name": "world-flags-atlas",
   "compatibility_date": "2026-10-01",
+  "workers_dev": true,     // serve at world-flags-atlas.<account>.workers.dev
+  "preview_urls": false,   // no extra preview URLs per upload
   "assets": {
     "directory": "./dist"
   }
