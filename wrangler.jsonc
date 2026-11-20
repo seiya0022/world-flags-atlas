@@ -1,0 +1,10 @@
+// Cloudflare Workers static-assets config. The site is built first with
+// `python3 build.py --strict` (set as the build command in Cloudflare), then
+// `npx wrangler deploy` uploads dist/ as-is: no Worker code runs.
+{
+  "name": "world-flags-atlas",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -26,16 +26,17 @@ python3 build.py
 
 `public/` の中身（共有用画像 `og.png`、Cloudflare 用の `_headers`）は `dist/` にそのままコピーされます。
 
-## Web 公開（Cloudflare Pages）
+## Web 公開（Cloudflare Workers）
 
-GitHub と連携すると、`main` に push するたびに Cloudflare がビルドして公開します。設定は次のとおりです。
+GitHub と連携すると、`main` に push するたびに Cloudflare がビルドして公開します。公開するフォルダ（`dist`）は `wrangler.jsonc` に書いてあります。Cloudflare の Worker の設定画面（Settings → Build）では次のように設定します。
 
 | 項目 | 値 |
 |---|---|
-| Framework preset | None |
 | Build command | `python3 build.py --strict` |
-| Build output directory | `dist` |
-| 環境変数 `SITE_URL` | 公開 URL（例 `https://world-flags-atlas.pages.dev`） |
+| Deploy command | `npx wrangler deploy` |
+| Build variables `SITE_URL` | 公開 URL（例 `https://world-flags-atlas.<アカウント名>.workers.dev`） |
+
+Worker の名前は `wrangler.jsonc` の `name`（`world-flags-atlas`）と同じにします。
 
 `SITE_URL` を設定すると、SNS で共有したときのタイトル・説明・画像（OGP タグ）がページに入ります。未設定でもサイトは動きます。
 
