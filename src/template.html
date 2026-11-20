@@ -109,7 +109,7 @@ label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--in
 .verdict.ng { color: var(--mark); border-color: var(--mark); background: color-mix(in srgb, var(--mark) 10%, var(--card)); }
 .search li.empty { display: block; color: var(--ink-soft); cursor: default; }
 .search li.empty:hover { background: none; }
-nav.regions { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+nav.regions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 nav.regions button {
   flex: none; font: inherit; font-size: .9rem; cursor: pointer;
   border: 1px solid var(--rule); background: var(--card); color: var(--ink);
@@ -119,7 +119,6 @@ nav.regions button .cnt { font-family: var(--f-mono); font-size: .72rem; color: 
 nav.regions button[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 nav.regions button[aria-current="true"] .cnt { color: var(--paper); opacity: .75; }
 /* quiz: regions become checkboxes, several can be picked */
-nav.regions.picking { flex-wrap: wrap; align-items: center; }
 nav.regions .pick-h { font-size: .8rem; color: var(--ink-soft); font-weight: 700; margin-right: 4px; }
 nav.regions label.pick {
   flex: none; font-size: .9rem; cursor: pointer; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
@@ -130,6 +129,9 @@ nav.regions label.pick .cnt { font-family: var(--f-mono); font-size: .72rem; col
 nav.regions label.pick:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
 nav.regions label.pick:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 nav.regions .pool { font-size: .8rem; color: var(--ink-soft); margin-left: 4px; }
+/* phones: the region list folds away behind a Show all / Hide toggle */
+nav.regions .navtoggle, nav.regions .summary { display: none; }
+nav.regions .summary { font-size: .86rem; min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
 .main > .left { display: grid; gap: 14px; min-width: 0; }
@@ -141,8 +143,10 @@ nav.regions .pool { font-size: .8rem; color: var(--ink-soft); margin-left: 4px; 
 }
 @media (max-width: 600px) {
   .plate .hint { display: none !important; }
-  nav.regions.picking { flex-wrap: nowrap; }  /* one scrolling row, like the study tabs */
-  nav.regions .pick-h, nav.regions .pool, nav.regions .linkish { flex: none; white-space: nowrap; }
+  nav.regions .navtoggle { display: inline-flex; margin-left: auto; }
+  nav.regions:not(.open) > :not(.navtoggle):not([aria-current="true"]):not(.pick-h):not(.summary) { display: none; }
+  nav.regions.picking:not(.open) { flex-wrap: nowrap; }
+  nav.regions.picking:not(.open) .summary { display: block; }
   .card .flagbox { max-width: 240px; }
 }
 
@@ -307,6 +311,7 @@ const T = {
     shape: "形クイズ", askShape: "この形の国はどこ？", noShape: "この国は地図データに形がありません",
     prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
     keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
+    navShow: "すべての地域 ▾", navHide: "閉じる ▴", noneSel: "（未選択）",
     pickH: "出題する地域", pickAll: "すべて選択", pickNone: "すべて解除", pool: n => `${n}か国から出題`,
     emptyPool: "出題する地域を上で選んでください",
     foot: [
@@ -331,6 +336,7 @@ const T = {
     shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
     prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
     keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
+    navShow: "All regions ▾", navHide: "Hide ▴", noneSel: "(none)",
     pickH: "Quiz regions", pickAll: "Select all", pickNone: "Clear", pool: n => `${n} countries in play`,
     emptyPool: "Pick at least one region above",
     foot: [
@@ -368,6 +374,7 @@ const S = {
   // pool: the countries being stepped through, as { region, index } — the shown region in study,
   // every picked region in quizzes. order: shuffled or in-order indices into pool.
   pool: [], order: [], pos: 0, revealed: false, result: null,  // result: quiz answer { ok, iso }
+  navOpen: false,  // phones: is the folded region list shown?
   picked: new Set(store.get("atlas.quizRegions", null) ?? []),  // region keys picked for quizzes
   lang: store.get("atlas.lang", "en") === "ja" ? "ja" : "en",  // English unless the viewer picked Japanese
 };
@@ -552,17 +559,24 @@ function renderTabs() {
   const nav = el("regions"), L = t();
   const done = r => r.list.filter(c => learned.has(c[1])).length;
   nav.classList.toggle("picking", S.quiz);
+  nav.classList.toggle("open", S.navOpen);
+  // only shown on phones (CSS): folds the list down to the current region / a summary of picked ones
+  const toggle = `<button class="linkish navtoggle" id="navtoggle" aria-expanded="${S.navOpen}">${S.navOpen ? L.navHide : L.navShow}</button>`;
+  const wireToggle = () => el("navtoggle").onclick = () => { S.navOpen = !S.navOpen; renderTabs(); };
   if (!S.quiz) {
     nav.innerHTML = REGIONS.map((r, i) =>
-      `<button data-i="${i}" aria-current="${r === S.region}">${esc(regionName(r))}<span class="cnt">${done(r)}/${r.list.length}</span></button>`).join("");
-    nav.querySelectorAll("button").forEach(b => b.onclick = () => setRegion(REGIONS[+b.dataset.i]));
+      `<button data-i="${i}" aria-current="${r === S.region}">${esc(regionName(r))}<span class="cnt">${done(r)}/${r.list.length}</span></button>`).join("") + toggle;
+    nav.querySelectorAll("button[data-i]").forEach(b => b.onclick = () => { S.navOpen = false; setRegion(REGIONS[+b.dataset.i]); });
+    wireToggle();
     return;
   }
   // quizzes: tick any number of regions; the questions come from all of them
   const all = S.picked.size === REGIONS.length;
-  nav.innerHTML = `<span class="pick-h">${L.pickH}</span>` + REGIONS.map((r, i) =>
+  const summary = REGIONS.filter(r => S.picked.has(r.key)).map(regionName).join(S.lang === "ja" ? "・" : ", ") || L.noneSel;
+  nav.innerHTML = `<span class="pick-h">${L.pickH}</span><span class="summary">${esc(summary)}</span>` + REGIONS.map((r, i) =>
     `<label class="pick"><input type="checkbox" data-i="${i}"${S.picked.has(r.key) ? " checked" : ""}>${esc(regionName(r))}<span class="cnt">${done(r)}/${r.list.length}</span></label>`).join("")
-    + `<button class="linkish" id="pick-all">${all ? L.pickNone : L.pickAll}</button><span class="pool">${L.pool(S.pool.filter(e => isCountry(e.region.list[e.index][1])).length)}</span>`;
+    + `<button class="linkish" id="pick-all">${all ? L.pickNone : L.pickAll}</button><span class="pool">${L.pool(S.pool.filter(e => isCountry(e.region.list[e.index][1])).length)}</span>` + toggle;
+  wireToggle();
   nav.querySelectorAll("input").forEach(b => b.onchange = () => {
     const k = REGIONS[+b.dataset.i].key;
     b.checked ? S.picked.add(k) : S.picked.delete(k);
