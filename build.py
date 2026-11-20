@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dist/world-atlas.html from src/template.html, data/ and vendor/.
+"""Build dist/index.html from src/template.html, data/ and vendor/.
 
 Usage:
   python3 build.py                        # check data, warn about stale English, build
@@ -71,11 +71,34 @@ def stale_translations(countries, lock):
     return stale
 
 
+def social_tags(site_url, html):
+    """Open Graph / Twitter card tags. They need absolute URLs, so they are only added
+    when the site's public URL is known (--site-url or SITE_URL)."""
+    if not site_url:
+        return ""
+    import html as h
+    import re
+    base = site_url.rstrip("/") + "/"
+    title = re.search(r"<title>(.*?)</title>", html).group(1)
+    desc = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
+    tags = {
+        "og:type": "website", "og:url": base, "og:title": title, "og:description": desc,
+        "og:image": base + "og.png", "og:image:width": "1200", "og:image:height": "630",
+        "og:locale": "ja_JP", "og:locale:alternate": "en_US",
+    }
+    out = [f'<meta property="{k}" content="{h.escape(v)}">' for k, v in tags.items()]
+    out.append('<meta name="twitter:card" content="summary_large_image">')
+    out.append(f'<link rel="canonical" href="{h.escape(base)}">')
+    return "\n".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--accept-translations", action="store_true")
-    ap.add_argument("--out", default=path("dist", "world-atlas.html"))
+    ap.add_argument("--out", default=path("dist", "index.html"))
+    ap.add_argument("--site-url", default=os.environ.get("SITE_URL", ""),
+                    help="public URL of the site (or env SITE_URL); enables share-card (OGP) tags")
     args = ap.parse_args()
 
     countries = load("data", "countries.json")
@@ -108,6 +131,11 @@ def main():
             flags[iso] = f.read().strip()
     topo = load("vendor", "world-atlas", "countries-50m.json")
     lakes = load("vendor", "natural-earth", "lakes-50m.json")
+    licenses = []
+    for name, rel in (("flag-icons", ("vendor", "flag-icons", "LICENSE")),
+                      ("world-atlas", ("vendor", "world-atlas", "LICENSE"))):
+        with open(path(*rel), encoding="utf-8") as f:
+            licenses.append({"name": name, "text": f.read().strip()})
 
     def js(o):
         return json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -120,12 +148,20 @@ def main():
         ("/*__FLAGS__*/{}", flags),
         ("/*__COUNTRIES__*/{}", countries),
         ("/*__REGIONS__*/[]", regions),
+        ("/*__LICENSES__*/[]", licenses),
     ):
         if placeholder not in html:
             sys.exit(f"template is missing {placeholder}")
         html = html.replace(placeholder, js(value))
 
+    html = html.replace("<!--__SOCIAL__-->", social_tags(args.site_url, html))
+
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    # static files served next to the page (e.g. the share-card image og.png)
+    import shutil
+    public = path("public")
+    if os.path.isdir(public):
+        shutil.copytree(public, os.path.dirname(args.out), dirs_exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(html)
     territories = sum(1 for c in countries.values() if c.get("territory"))

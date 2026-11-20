@@ -1,5 +1,13 @@
+<!doctype html>
+<html lang="ja">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>国名と国旗の地図帳</title>
+<meta name="description" content="地図の番号をたどって世界197か国の国名・国旗・首都を覚える学習ツール。国旗の由来や覚えるコツ、地図クイズ・形クイズ付き。日本語／English.">
+<meta name="theme-color" content="#0f5c6e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%230f5c6e'/%3E%3Cg fill='none' stroke='%23f4dfae' stroke-width='3'%3E%3Cellipse cx='32' cy='32' rx='12' ry='29'/%3E%3Cpath d='M3 32h58M8 18h48M8 46h48'/%3E%3C/g%3E%3Ccircle cx='44' cy='22' r='6' fill='%23d2462a'/%3E%3C/svg%3E">
+<!--__SOCIAL__-->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +124,19 @@ nav.regions label.pick:has(input:focus-visible) { outline: 2px solid var(--accen
 nav.regions .pool { font-size: .8rem; color: var(--ink-soft); margin-left: 4px; }
 
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
-@media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.main > .left { display: grid; gap: 14px; min-width: 0; }
+@media (max-width: 900px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  /* one column: map, then the country card (with Next), then the country list */
+  .main > .left { display: contents; }
+  .plate { order: 1; } .card { order: 2; } #legend-head { order: 3; } #legend { order: 4; }
+}
+@media (max-width: 600px) {
+  .plate .hint { display: none !important; }
+  nav.regions.picking { flex-wrap: nowrap; }  /* one scrolling row, like the study tabs */
+  nav.regions .pick-h, nav.regions .pool, nav.regions .linkish { flex: none; white-space: nowrap; }
+  .card .flagbox { max-width: 240px; }
+}
 
 .plate { background: var(--sea); border: 1px solid var(--sea-line); border-radius: 10px; position: relative; overflow: hidden; }
 .plate svg { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; max-width: 100%; touch-action: none; cursor: grab; }
@@ -183,8 +203,15 @@ dd { margin: 0; font-size: .95rem; }
 .section-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .section-h h2 { font-size: .8rem; letter-spacing: .14em; color: var(--ink-soft); margin: 0; font-weight: 700; }
 .linkish { font: inherit; font-size: .8rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+.foot { border-top: 1px solid var(--rule); padding-top: 14px; font-size: .8rem; color: var(--ink-soft); display: grid; gap: 8px; }
+.foot p { margin: 0; }
+.foot a { color: var(--accent); }
+.foot details summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.foot pre { white-space: pre-wrap; font-family: var(--f-mono); font-size: .72rem; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 10px; margin: 6px 0 0; max-height: 280px; overflow: auto; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header class="top">
@@ -217,7 +244,7 @@ dd { margin: 0; font-size: .95rem; }
   <nav class="regions" id="regions" data-t-aria="regionsNav" aria-label="地域"></nav>
 
   <div class="main">
-    <div style="display:grid;gap:14px;min-width:0">
+    <div class="left">
       <div class="plate">
         <svg id="map" viewBox="0 0 1000 700" role="img" data-t-aria="mapLabel" aria-label="地域の地図"></svg>
         <div class="zoomctl">
@@ -236,6 +263,8 @@ dd { margin: 0; font-size: .95rem; }
 
     <aside class="card" id="card" aria-live="polite"></aside>
   </div>
+
+  <footer class="foot" id="foot"></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -246,6 +275,7 @@ const FLAGS = /*__FLAGS__*/{};
 const COUNTRIES = /*__COUNTRIES__*/{};
 const REGION_DATA = /*__REGIONS__*/[];
 const LAKES = /*__LAKES__*/null;
+const LICENSES = /*__LICENSES__*/[];  // [{ name, text }] from vendor/*/LICENSE
 // d3 treats a ring's winding as which side is "inside"; flip any lake that came out inside-out
 LAKES.features.forEach(f => {
   if (d3.geoArea(f) > 2 * Math.PI) {
@@ -271,6 +301,13 @@ const T = {
     keys: "<kbd>←</kbd> <kbd>→</kbd> で移動・<kbd>L</kbd> で「覚えた」", markerLabel: n => `${n}番`,
     pickH: "出題する地域", pickAll: "すべて選択", pickNone: "すべて解除", pool: n => `${n}か国から出題`,
     emptyPool: "出題する地域を上で選んでください",
+    foot: [
+      "国の解説文（国旗の由来・覚えるコツなど）は AI が作成したもので、1件ずつの事実確認はしていません。誤りを含む可能性があります。",
+      "国境と領土は日本政府の立場に合わせて表示しています（クリミアはウクライナ、北方領土は日本、ソマリランドはソマリアの一部）。フランス領ギアナは国ではなくフランスの海外県で、国の数（197か国）には含みません。",
+      "「覚えた」の記録や設定はこのブラウザの中にだけ保存され、どこにも送信されません。",
+    ],
+    credits: "出典：",
+    licensesH: "ライセンス全文",
   },
   en: {
     title: "Flags & Nations Atlas", study: "Study", quiz: "Quiz", seq: "In order", rand: "Shuffle", hideFlag: "Hide flags too",
@@ -288,6 +325,13 @@ const T = {
     keys: "<kbd>←</kbd> <kbd>→</kbd> to move · <kbd>L</kbd> to mark learned", markerLabel: n => `No. ${n}`,
     pickH: "Quiz regions", pickAll: "Select all", pickNone: "Clear", pool: n => `${n} countries in play`,
     emptyPool: "Pick at least one region above",
+    foot: [
+      "The country notes (flag origins, memory tips and so on) were written by AI and have not been fact-checked one by one; they may contain mistakes.",
+      "Borders and territories follow the position of the Japanese government (Crimea as Ukraine, the Northern Territories as Japan, Somaliland as part of Somalia). French Guiana is an overseas department of France, not a country, and is not counted among the 197 countries.",
+      "Your “learned” marks and settings are stored only in this browser and are never sent anywhere.",
+    ],
+    credits: "Sources: ",
+    licensesH: "Full license texts",
   },
 };
 // Built from data/regions.json + data/countries.json.
@@ -317,7 +361,8 @@ const S = {
   // every picked region in quizzes. order: shuffled or in-order indices into pool.
   pool: [], order: [], pos: 0, revealed: false, result: null,  // result: quiz answer { ok, iso }
   picked: new Set(store.get("atlas.quizRegions", null) ?? []),  // region keys picked for quizzes
-  lang: store.get("atlas.lang", "ja") === "en" ? "en" : "ja",
+  // first visit: follow the browser's language (Japanese browsers get Japanese, others English)
+  lang: store.get("atlas.lang", /^ja\b/i.test(navigator.language || "ja") ? "ja" : "en") === "en" ? "en" : "ja",
 };
 if (!store.get("atlas.quizRegions", null)) S.picked.add(S.region.key);
 const t = () => T[S.lang];
@@ -683,6 +728,17 @@ function renderShape(c) {
 
 function renderAll() { renderTabs(); renderLegend(); renderCard(); }
 
+function renderFooter() {
+  const L = t(), a = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+  el("foot").innerHTML = L.foot.map(p => `<p>${esc(p)}</p>`).join("") + `
+    <p>${L.credits}${a("https://www.naturalearthdata.com/", "Natural Earth")} (public domain) ·
+      ${a("https://github.com/topojson/world-atlas", "world-atlas")} © Mike Bostock, ISC ·
+      ${a("https://github.com/lipis/flag-icons", "flag-icons")} © Panayiotis Lipiridis, MIT ·
+      ${a("https://d3js.org/", "D3")} · ${a("https://github.com/topojson/topojson-client", "topojson-client")} ·
+      ${a("https://fonts.google.com/", "Google Fonts")}</p>
+    <details><summary>${L.licensesH}</summary>${LICENSES.map(l => `<pre>${esc(l.name)}\n\n${esc(l.text)}</pre>`).join("")}</details>`;
+}
+
 function buildOrder() {
   const regions = S.quiz ? REGIONS.filter(r => S.picked.has(r.key)) : [S.region];
   S.pool = regions.flatMap(region => region.list.map((c, index) => ({ region, index })));
@@ -865,13 +921,16 @@ function closeSearch() { studyPicker.close(); }
 
 function setLang(lang) {
   S.lang = lang; store.set("atlas.lang", lang);
-  applyStatic(); renderAll();
+  applyStatic(); renderAll(); renderFooter();
   gLand.selectAll("path title").text(f => { const h = HOME.get(f.id); return `${countryName(h.region.list[h.index])} → ${regionName(h.region)}`; });
 }
 el("l-ja").onclick = () => setLang("ja");
 el("l-en").onclick = () => setLang("en");
 
 applyStatic();
+renderFooter();
 setPressed();
 setRegion(S.region);
 </script>
+</body>
+</html>

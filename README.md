@@ -13,7 +13,7 @@ data/
   translations.lock.json   英語訳がどの日本語から訳されたかの記録（自動生成）
 src/template.html          ページ本体（HTML/CSS/JS）
 vendor/                    地図データ（world-atlas）と国旗 SVG（flag-icons）
-build.py                   データを検査して dist/world-atlas.html を作る
+build.py                   データを検査して dist/index.html を作る
 ```
 
 ## ビルド
@@ -22,7 +22,24 @@ build.py                   データを検査して dist/world-atlas.html を作
 python3 build.py
 ```
 
-出力は `dist/world-atlas.html`（git 管理外）。Python 3 だけで動き、追加パッケージは不要です。
+出力は `dist/index.html`（git 管理外）。Python 3 だけで動き、追加パッケージは不要です。
+
+`public/` の中身（共有用画像 `og.png`、Cloudflare 用の `_headers`）は `dist/` にそのままコピーされます。
+
+## Web 公開（Cloudflare Pages）
+
+GitHub と連携すると、`main` に push するたびに Cloudflare がビルドして公開します。設定は次のとおりです。
+
+| 項目 | 値 |
+|---|---|
+| Framework preset | None |
+| Build command | `python3 build.py --strict` |
+| Build output directory | `dist` |
+| 環境変数 `SITE_URL` | 公開 URL（例 `https://world-flags-atlas.pages.dev`） |
+
+`SITE_URL` を設定すると、SNS で共有したときのタイトル・説明・画像（OGP タグ）がページに入ります。未設定でもサイトは動きます。
+
+共有用画像を作り直すときは `python3 tools/make_og.py` で `tools/og.svg` を作り、ブラウザで 1200×630 の PNG にして `public/og.png` を置き換えます。
 
 ## データの編集
 
