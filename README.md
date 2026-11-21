@@ -39,7 +39,7 @@ Worker の名前は `wrangler.jsonc` の `name`（`world-flags-atlas`）と同�
 
 公開 URL は `build.py` の `SITE_URL` に書いてあり、SNS で共有したときのタイトル・説明・画像（OGP タグ）に使われます。独自ドメインに移ったらここを書き換えます（環境変数 `SITE_URL` でも上書きできます）。
 
-公開中のサイト: https://world-flags-atlas.zy2gtm7mn8.workers.dev/
+公開中のサイト: https://world-flags-atlas.seiya0022.workers.dev/
 
 共有用画像を作り直すときは `python3 tools/make_og.py` で `tools/og.svg` を作り、ブラウザで 1200×630 の PNG にして `public/og.png` を置き換えます。
 

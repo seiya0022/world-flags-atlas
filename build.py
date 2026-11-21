@@ -19,7 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TEXT_FIELDS = ("name", "capital", "flag", "tip")
 LANGS = ("ja", "en")
-SITE_URL = "https://world-flags-atlas.zy2gtm7mn8.workers.dev/"  # where the site is published
+SITE_URL = "https://world-flags-atlas.seiya0022.workers.dev/"  # where the site is published
 # Cloudflare Web Analytics (cookie-free page-view counts). The token is public by design.
 ANALYTICS_TOKEN = "9e3c969009cf47f9895d6737476e9b9e"
 
