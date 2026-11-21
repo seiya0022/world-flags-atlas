@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 TEXT_FIELDS = ("name", "capital", "flag", "tip")
 LANGS = ("ja", "en")
 SITE_URL = "https://world-flags-atlas.zy2gtm7mn8.workers.dev/"  # where the site is published
+# Cloudflare Web Analytics (cookie-free page-view counts). The token is public by design.
+ANALYTICS_TOKEN = "9e3c969009cf47f9895d6737476e9b9e"
 
 
 def path(*p):
@@ -93,6 +95,22 @@ def social_tags(site_url, html):
     return "\n".join(out)
 
 
+def analytics_tag(site_url):
+    """Cloudflare Web Analytics beacon, loaded only on the published host so that local
+    previews and other copies of the page are not counted."""
+    if not (site_url and ANALYTICS_TOKEN):
+        return ""
+    from urllib.parse import urlparse
+    host = urlparse(site_url).hostname
+    beacon = json.dumps({"token": ANALYTICS_TOKEN})
+    return (
+        "\n<script>if (location.hostname === " + json.dumps(host) + ") {"
+        " const s = document.createElement(\"script\"); s.type = \"module\";"
+        " s.src = \"https://static.cloudflareinsights.com/beacon.min.js\";"
+        " s.dataset.cfBeacon = " + json.dumps(beacon) + "; document.head.appendChild(s); }</script>"
+    )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
@@ -156,7 +174,7 @@ def main():
             sys.exit(f"template is missing {placeholder}")
         html = html.replace(placeholder, js(value))
 
-    html = html.replace("<!--__SOCIAL__-->", social_tags(args.site_url, html))
+    html = html.replace("<!--__SOCIAL__-->", social_tags(args.site_url, html) + analytics_tag(args.site_url))
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     # static files served next to the page (e.g. the share-card image og.png)
