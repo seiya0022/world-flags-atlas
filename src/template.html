@@ -696,7 +696,9 @@ function renderCard() {
       onPick: h => { chosen = h.c[1]; submitBtn.disabled = false; },
     });
     submitBtn.onclick = submit;
-    input.focus({ preventScroll: true });
+    // keyboard users type straight away; on touch screens an on-screen keyboard would cover the
+    // map, so leave it closed until the answer box is tapped
+    if (!isTouch()) input.focus({ preventScroll: true });
   }
 
   gReg.selectAll("path.c").filter(f => f.id === c[0]).raise();  // its outline on top of neighbours'
@@ -791,7 +793,10 @@ function showRegion(r, focusIndex) {
   }
 }
 function setRegion(r, focusIndex) { showRegion(r, focusIndex); buildOrder(); renderAll(); }
+// phones and tablets: no hover and a finger-sized pointer
+const isTouch = () => matchMedia("(hover: none) and (pointer: coarse)").matches;
 function step(d) {
+  if (isTouch()) document.activeElement?.blur?.();  // put the on-screen keyboard away
   const n = S.order.length;
   if (!n) return;
   if (S.rand && d > 0 && S.pos + d >= n) {
