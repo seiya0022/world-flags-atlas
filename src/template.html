@@ -810,6 +810,17 @@ function step(d) {
   }
   S.revealed = false; S.result = null;
   renderLegend(); renderCard();
+  if (isTouch()) bringMapIntoView();
+}
+// phones: the map sits above the card, so after Prev/Next scroll up until the map's top is on screen
+function bringMapIntoView() {
+  requestAnimationFrame(() => {
+    const top = document.querySelector(".plate").getBoundingClientRect().top;
+    if (top < 0) {
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: top - 12, behavior: smooth ? "smooth" : "auto" });
+    }
+  });
 }
 // go to a country; in quizzes only countries from the picked regions can be chosen
 function jumpTo(region, index) {
