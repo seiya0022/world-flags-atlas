@@ -6,12 +6,17 @@ save it as a 1200x630 PNG (for example by drawing it onto a canvas and saving th
 Only needed again if the design changes; public/og.png is committed."""
 import base64, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FLAGS = ["jp", "br", "ca", "za", "in", "kr", "mx", "gb", "ke", "au", "tr", "ar",
-         "np", "se", "eg", "pe", "vn", "fr", "gh", "nz", "us", "ch", "mn", "cu"]
-W, H, COLS = 1200, 630, 6
-fw, fh, gap = 92, 69, 14
-x0 = W - 60 - COLS * fw - (COLS - 1) * gap
-y0 = (H - 4 * fh - 3 * gap) // 2
+# No text: link previews crop the image (often to the centre), and they print the page
+# title under it anyway. A centred grid of flags reads well at any crop.
+FLAGS = ["jp", "br", "ca", "za", "in", "kr", "mx", "gb",
+         "ke", "au", "tr", "ar", "np", "se", "eg", "pe",
+         "vn", "fr", "gh", "nz", "us", "ch", "mn", "cu",
+         "de", "it", "ng", "th", "cl", "gr", "jm", "fi"]
+W, H, COLS = 1200, 630, 8
+ROWS = len(FLAGS) // COLS
+fw, fh, gap = 124, 93, 16
+x0 = (W - COLS * fw - (COLS - 1) * gap) // 2
+y0 = (H - ROWS * fh - (ROWS - 1) * gap) // 2
 imgs = []
 for k, iso in enumerate(FLAGS):
     with open(os.path.join(ROOT, "vendor", "flag-icons", "4x3", f"{iso}.svg"), "rb") as f:
@@ -21,11 +26,6 @@ for k, iso in enumerate(FLAGS):
                 f'<image x="{x}" y="{y}" width="{fw}" height="{fh}" preserveAspectRatio="xMidYMid slice" href="data:image/svg+xml;base64,{data}"/>')
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <rect width="{W}" height="{H}" fill="#12191d"/>
-<rect x="0" y="0" width="14" height="{H}" fill="#d2462a"/>
-<text x="70" y="250" font-family="Hiragino Mincho ProN, serif" font-weight="800" font-size="62" fill="#e8ecea">国名と国旗の</text>
-<text x="70" y="330" font-family="Hiragino Mincho ProN, serif" font-weight="800" font-size="62" fill="#e8ecea">地図帳</text>
-<text x="72" y="392" font-family="Menlo, monospace" font-size="22" letter-spacing="3" fill="#6cc0d2">FLAGS &amp; NATIONS ATLAS</text>
-<text x="72" y="450" font-family="Hiragino Sans, sans-serif" font-size="24" fill="#9aa8ae">197か国の国名・国旗・地図クイズ</text>
 {"".join(imgs)}
 </svg>'''
 with open(os.path.join(ROOT, "tools", "og.svg"), "w", encoding="utf-8") as f:

@@ -61,9 +61,10 @@ body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 14px;
 }
-header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; }
-h1 { font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; margin: 0; letter-spacing: .04em; text-wrap: balance; }
-h1 small { font-family: var(--f-mono); font-size: .72rem; font-weight: 500; color: var(--ink-soft); letter-spacing: .08em; margin-left: .6em; }
+/* title on its own line, settings on the row below */
+header.top { display: grid; gap: 38px; }  /* one blank line (~24px) more than before */
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.8rem); line-height: 1.15; margin: 0; letter-spacing: .03em; text-wrap: balance; }
+h1 small { display: block; font-family: var(--f-mono); font-size: .74rem; font-weight: 500; color: var(--ink-soft); letter-spacing: .1em; margin-top: 6px; }
 .modes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .86rem; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; background: var(--card); }
 .seg button { border: 0; background: transparent; color: var(--ink-soft); font: inherit; padding: 5px 12px; cursor: pointer; }
@@ -215,7 +216,7 @@ dd { margin: 0; font-size: .95rem; }
 .section-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .section-h h2 { font-size: .8rem; letter-spacing: .14em; color: var(--ink-soft); margin: 0; font-weight: 700; }
 .linkish { font: inherit; font-size: .8rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
-.foot { margin-top: 106px; /* + the 14px grid gap = 120px below the map and card */ border-top: 1px solid var(--rule); padding-top: 20px; font-size: .8rem; color: var(--ink-soft); display: grid; gap: 8px; }
+.foot { margin-top: 226px; /* + the 14px grid gap = 240px below the map and card */ border-top: 1px solid var(--rule); padding-top: 20px; font-size: .8rem; color: var(--ink-soft); display: grid; gap: 8px; }
 .foot p { margin: 0; }
 .foot a { color: var(--accent); }
 .foot details summary { cursor: pointer; color: var(--accent); width: fit-content; }
@@ -298,7 +299,7 @@ LAKES.features.forEach(f => {
 
 const T = {
   ja: {
-    title: "国名と国旗の地図帳", study: "見て覚える", quiz: "クイズ", seq: "番号順", rand: "ランダム", hideFlag: "国旗も隠す",
+    title: "Flags & Nations Atlas", study: "見て覚える", quiz: "クイズ", seq: "番号順", rand: "ランダム", hideFlag: "国旗も隠す",
     modeGroup: "モード", orderGroup: "順番", regionsNav: "地域", mapLabel: "地域の地図", zin: "拡大", zout: "縮小", zreset: "全体表示",
     hint: "ドラッグで移動・ホイールで拡大／番号をクリックで選択", reset: "この地域の「覚えた」をリセット",
     legendH: (r, n) => `${r}の国（${n}か国）`, numSuffix: "番", random: "ランダム",
