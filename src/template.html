@@ -159,6 +159,8 @@ nav.regions .summary { font-size: .86rem; min-width: 0; flex: 1 1 0; overflow: h
 .plate svg { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; max-width: 100%; touch-action: none; cursor: grab; }
 .plate svg:active { cursor: grabbing; }
 .plate svg.shape-mode, .plate svg.shape-mode:active { cursor: default; }
+/* shape quiz: the map is fixed, so a finger dragging over it scrolls the page instead */
+.plate svg.shape-mode { touch-action: auto; }
 path.shape { fill: var(--region); stroke: var(--region-line); stroke-width: 1.5; stroke-linejoin: round; }
 .shape-view path.land { stroke: var(--ink-soft); stroke-opacity: .55; stroke-width: .8; }
 path.lake { fill: var(--sea); stroke: var(--sea-line); stroke-width: .5; vector-effect: non-scaling-stroke; pointer-events: none; }
