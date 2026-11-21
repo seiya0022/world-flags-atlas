@@ -105,6 +105,8 @@ label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--in
 .answer-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: 100%; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .quiz-pick input { background-image: none; padding-left: 12px; }
+.veil .ask::before { content: attr(data-q); }
+form.search { margin: 0; }
 .search input { -webkit-appearance: none; appearance: none; }
 .quiz-pick input::-webkit-search-cancel-button { display: none; }
 .verdict { font-weight: 700; font-size: 1.05rem; padding: 8px 12px; border-radius: 8px; border: 1px solid; }
@@ -249,12 +251,14 @@ dd { margin: 0; font-size: .95rem; }
     </div>
   </header>
 
-  <div class="search" id="search-wrap">
-    <input id="search" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+  <!-- iPhone Safari offers contact AutoFill for text boxes it takes for a form: a role=search form
+       with autocomplete=off, and field names containing "search", tell it this is not one -->
+  <form class="search" id="search-wrap" role="search" autocomplete="off" onsubmit="return false">
+    <input id="search" name="search_country" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list"
       data-t-ph="searchPh" data-t-aria="searchLabel" placeholder="検索" aria-label="検索">
     <ul id="search-list" role="listbox" hidden></ul>
-  </div>
+  </form>
 
   <nav class="regions" id="regions" data-t-aria="regionsNav" aria-label="地域"></nav>
 
@@ -642,15 +646,16 @@ function renderCard() {
         <div><dt>${L.tipH}</dt><dd>${esc(info.tip || "—")}</dd></div>
       </dl>` : `
       <div class="veil">
-        <span>${S.shape ? L.askShape : L.ask}</span>
+        <span class="ask" data-q="${esc(S.shape ? L.askShape : L.ask)}"></span>
         <div class="answer-row">
-          <div class="search quiz-pick">
-            <!-- type=search and hint text without "country"/"国名": keeps iPhone Safari from offering contact AutoFill -->
-            <input id="answer" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+          <form class="search quiz-pick" role="search" autocomplete="off" onsubmit="return false">
+            <!-- see the study search box: keeps iPhone Safari from offering contact AutoFill.
+                 The question above is CSS-generated text, so Safari doesn't take it for this field's label. -->
+            <input id="answer" name="search_answer" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="answer-list"
               placeholder="${L.answerPh}" aria-label="${L.answerLabel}">
             <ul id="answer-list" role="listbox" hidden></ul>
-          </div>
+          </form>
           <button class="btn primary" id="submit" disabled>${L.submit}</button>
         </div>
         <button class="btn" id="reveal">${L.reveal}</button>
