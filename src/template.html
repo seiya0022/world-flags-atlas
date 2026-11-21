@@ -248,7 +248,7 @@ dd { margin: 0; font-size: .95rem; }
   </header>
 
   <div class="search" id="search-wrap">
-    <input id="search" type="search" autocomplete="off" spellcheck="false"
+    <input id="search" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list"
       data-t-ph="searchPh" data-t-aria="searchLabel" placeholder="国名で検索" aria-label="国名で検索">
     <ul id="search-list" role="listbox" hidden></ul>
@@ -331,7 +331,7 @@ const T = {
     flagOf: n => `Flag of ${n}`, flagAlt: "Flag", flagHidden: "Flag appears with the answer",
     capital: "Capital", flagOrigin: "About the flag", tipH: "Memory tip",
     ask: "Which country is highlighted in red?", hiddenMarker: "Country", reveal: "Show answer", spaceKey: "also reveals",
-    searchPh: "Search countries (e.g. Brazil, ブラジル)", searchLabel: "Search countries", noMatch: "No matching country",
+    searchPh: "Search countries (e.g. Brazil)", searchLabel: "Search countries", noMatch: "No matching country",
     answerPh: "Type a country, then pick it", answerLabel: "Your answer", submit: "Submit",
     correct: "⭕ Correct!", wrong: n => `❌ Not quite. You answered ${n}`,
     shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
@@ -623,7 +623,7 @@ function renderCard() {
       svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - zt.k * m.ax, H / 2 - zt.k * m.ay).scale(zt.k));
   }
   const info = countryInfo(iso), L = t(), name = countryName(c);
-  const sub = COUNTRIES[iso].name[S.lang === "en" ? "ja" : "en"];
+  const sub = S.lang === "ja" ? COUNTRIES[iso].name.en : "";  // Japanese mode shows the English name too; English mode shows none
   const show = !S.quiz || S.revealed;
   const flagShown = !(S.quiz && S.hideFlag && !S.revealed);
   const isL = learned.has(iso);
@@ -633,7 +633,7 @@ function renderCard() {
     <div class="flagbox">${flagShown ? `<img alt="${show ? esc(L.flagOf(name)) : L.flagAlt}" src="${flagSrc(iso)}">` : `<span class="hidden">${L.flagHidden}</span>`}</div>
     ${show ? `
       ${S.result ? `<div class="verdict ${S.result.ok ? "ok" : "ng"}" role="status">${S.result.ok ? L.correct : L.wrong(esc(countryName([null, S.result.iso])))}</div>` : ""}
-      <div><h2 class="name">${esc(name)}</h2><div class="en">${esc(sub)}</div></div>
+      <div><h2 class="name">${esc(name)}</h2>${sub ? `<div class="en">${esc(sub)}</div>` : ""}</div>
       <dl>
         <div><dt>${L.capital}</dt><dd>${esc(info.capital || "—")}</dd></div>
         <div><dt>${L.flagOrigin}</dt><dd>${esc(info.flag || "—")}</dd></div>
@@ -643,7 +643,7 @@ function renderCard() {
         <span>${S.shape ? L.askShape : L.ask}</span>
         <div class="answer-row">
           <div class="search quiz-pick">
-            <input id="answer" type="text" autocomplete="off" spellcheck="false"
+            <input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="answer-list"
               placeholder="${L.answerPh}" aria-label="${L.answerLabel}">
             <ul id="answer-list" role="listbox" hidden></ul>
@@ -885,7 +885,7 @@ function attachPicker(input, list, { quiz, onPick, keepChoice = false }) {
     list.innerHTML = hits.length ? hits.map((h, i) => `
       <li id="${optId(i)}" role="option" data-i="${i}" aria-selected="${i === active}"${quiz ? ' class="plain"' : ""}>
         ${quiz ? "" : `<img alt="" src="${flagSrc(h.c[1])}">`}
-        <span class="nm">${esc(countryName(h.c))}<small>${esc(COUNTRIES[h.c[1]].name[other])}</small></span>
+        <span class="nm">${esc(countryName(h.c))}${S.lang === "ja" ? `<small>${esc(COUNTRIES[h.c[1]].name[other])}</small>` : ""}</span>
         ${quiz ? "" : `<span class="rg">${esc(regionName(h.region))}</span>`}
       </li>`).join("") : `<li class="empty">${t().noMatch}</li>`;
     list.hidden = false;
