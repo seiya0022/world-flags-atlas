@@ -105,6 +105,8 @@ label.chk { display: inline-flex; align-items: center; gap: 5px; color: var(--in
 .answer-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: 100%; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .quiz-pick input { background-image: none; padding-left: 12px; }
+.search input { -webkit-appearance: none; appearance: none; }
+.quiz-pick input::-webkit-search-cancel-button { display: none; }
 .verdict { font-weight: 700; font-size: 1.05rem; padding: 8px 12px; border-radius: 8px; border: 1px solid; }
 .verdict.ok { color: var(--good); border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--card)); }
 .verdict.ng { color: var(--mark); border-color: var(--mark); background: color-mix(in srgb, var(--mark) 10%, var(--card)); }
@@ -250,7 +252,7 @@ dd { margin: 0; font-size: .95rem; }
   <div class="search" id="search-wrap">
     <input id="search" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list"
-      data-t-ph="searchPh" data-t-aria="searchLabel" placeholder="国名で検索" aria-label="国名で検索">
+      data-t-ph="searchPh" data-t-aria="searchLabel" placeholder="検索" aria-label="検索">
     <ul id="search-list" role="listbox" hidden></ul>
   </div>
 
@@ -306,8 +308,8 @@ const T = {
     flagOf: n => `${n}の国旗`, flagAlt: "国旗", flagHidden: "国旗は答えを見ると表示",
     capital: "首都", flagOrigin: "国旗の由来", tipH: "覚えるコツ",
     ask: "地図で赤くなっている国はどこ？", hiddenMarker: "国", reveal: "答えを見る", spaceKey: "でも表示",
-    searchPh: "国名で検索（例：ブラジル、brazil）", searchLabel: "国名で検索", noMatch: "該当する国がありません",
-    answerPh: "国名を入力して候補から選ぶ", answerLabel: "答えの国名", submit: "提出",
+    searchPh: "検索（例：ブラジル、brazil）", searchLabel: "検索", noMatch: "該当する国がありません",
+    answerPh: "答えを入力して候補から選ぶ", answerLabel: "答え", submit: "提出",
     correct: "⭕ 正解！", wrong: n => `❌ ハズレ　あなたの答え：${n}`,
     shape: "形クイズ", askShape: "この形の国はどこ？", noShape: "この国は地図データに形がありません",
     prev: "← 前", next: "次 →", learned: "覚えた ✓", learn: "覚えた",
@@ -331,8 +333,8 @@ const T = {
     flagOf: n => `Flag of ${n}`, flagAlt: "Flag", flagHidden: "Flag appears with the answer",
     capital: "Capital", flagOrigin: "About the flag", tipH: "Memory tip",
     ask: "Which country is highlighted in red?", hiddenMarker: "Country", reveal: "Show answer", spaceKey: "also reveals",
-    searchPh: "Search countries (e.g. Brazil)", searchLabel: "Search countries", noMatch: "No matching country",
-    answerPh: "Type a country, then pick it", answerLabel: "Your answer", submit: "Submit",
+    searchPh: "Search (e.g. Brazil)", searchLabel: "Search", noMatch: "No matching country",
+    answerPh: "Type your answer", answerLabel: "Your answer", submit: "Submit",
     correct: "⭕ Correct!", wrong: n => `❌ Not quite. You answered ${n}`,
     shape: "Shape quiz", askShape: "Which country has this shape?", noShape: "The map data has no outline for this country",
     prev: "← Prev", next: "Next →", learned: "Learned ✓", learn: "Learned",
@@ -643,7 +645,8 @@ function renderCard() {
         <span>${S.shape ? L.askShape : L.ask}</span>
         <div class="answer-row">
           <div class="search quiz-pick">
-            <input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+            <!-- type=search and hint text without "country"/"国名": keeps iPhone Safari from offering contact AutoFill -->
+            <input id="answer" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="answer-list"
               placeholder="${L.answerPh}" aria-label="${L.answerLabel}">
             <ul id="answer-list" role="listbox" hidden></ul>
