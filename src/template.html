@@ -644,7 +644,8 @@ function renderLegend() {
       <span class="n">${S.quiz ? "" : i + 1}</span>${S.quiz && S.hideFlag && !shown ? `<span></span>` : `<img alt="" src="${flagSrc(c[1])}">`}
       <span class="t">${shown ? esc(countryName(c)) : "？"}</span></button>`;
   }).join("");
-  el("legend").querySelectorAll("button").forEach(b => b.onclick = () => goToNumber(+b.dataset.i));
+  // phones: the list is below the map and card, so after picking a country scroll back up to the map
+  el("legend").querySelectorAll("button").forEach(b => b.onclick = () => { goToNumber(+b.dataset.i); if (isTouch()) bringMapIntoView(); });
 }
 
 function renderCard() {
