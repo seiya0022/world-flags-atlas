@@ -1,53 +1,56 @@
 # Flags & Nations Atlas
 
-地域ごとに番号付きの地図で、国名・国旗・首都・国旗の由来・覚えるコツを順番に確認できる学習ツールです。197か国（＋フランス領ギアナ）、14地域、日本語／英語切り替え、クイズモード付き。
+A study tool for learning the countries of the world on numbered regional maps. For each country it shows the name, flag, capital, the story behind the flag and a memory tip. It covers 197 countries (plus French Guiana) in 14 regions, switches between English and Japanese, and has a map quiz and a shape quiz.
 
-ビルドすると、外部ファイルなしで動く HTML ファイルが1つできます（地図データと国旗は埋め込み、d3 と topojson-client は CDN から読み込み）。
+Live site: https://world-flags-atlas.seiya0022.workers.dev/
 
-## 構成
+The build produces a single HTML file that needs no other files of its own: the map data and flags are embedded, and d3 and topojson-client are loaded from a CDN.
+
+## Layout
 
 ```
 data/
-  countries.json           国ごとの情報（1か国1か所、ja/en を並べて保管）
-  regions.json             地域の名前・表示範囲・所属国と番号順
-  translations.lock.json   英語訳がどの日本語から訳されたかの記録（自動生成）
-src/template.html          ページ本体（HTML/CSS/JS）
-vendor/                    地図データ（world-atlas）と国旗 SVG（flag-icons）
-build.py                   データを検査して dist/index.html を作る
+  countries.json           Per-country data, one entry per country, with ja/en side by side
+  regions.json             Region names, map extent, member countries and their numbering
+  translations.lock.json   Which Japanese text each English field was translated from (generated)
+src/template.html          The page itself (HTML/CSS/JS)
+public/                    Files copied as-is into dist/ (share image og.png, Cloudflare _headers)
+tools/make_og.py           Generates the share-image source tools/og.svg
+vendor/                    Map data (world-atlas, Natural Earth lakes) and flag SVGs (flag-icons)
+build.py                   Checks the data and builds dist/index.html
+wrangler.jsonc             Cloudflare Workers config (publishes dist/)
 ```
 
-## ビルド
+## Build
 
 ```bash
 python3 build.py
 ```
 
-出力は `dist/index.html`（git 管理外）。Python 3 だけで動き、追加パッケージは不要です。
+The output is `dist/index.html` (not tracked by git). It needs only Python 3, with no extra packages.
 
-`public/` の中身（共有用画像 `og.png`、Cloudflare 用の `_headers`）は `dist/` にそのままコピーされます。
+The contents of `public/` (the share image `og.png` and Cloudflare's `_headers`) are copied into `dist/` unchanged.
 
-## Web 公開（Cloudflare Workers）
+## Publishing (Cloudflare Workers)
 
-GitHub と連携すると、`main` に push するたびに Cloudflare がビルドして公開します。公開するフォルダ（`dist`）は `wrangler.jsonc` に書いてあります。Cloudflare の Worker の設定画面（Settings → Build）では次のように設定します。
+The GitHub repository is connected to Cloudflare, so every push to `main` builds and publishes the site. The folder to publish (`dist`) is set in `wrangler.jsonc`. In the Worker's settings (Settings → Build):
 
-| 項目 | 値 |
+| Setting | Value |
 |---|---|
 | Build command | `python3 build.py --strict` |
 | Deploy command | `npx wrangler deploy` |
 
-Worker の名前は `wrangler.jsonc` の `name`（`world-flags-atlas`）と同じにします。
+The Worker's name must match `name` in `wrangler.jsonc` (`world-flags-atlas`).
 
-公開 URL は `build.py` の `SITE_URL` に書いてあり、SNS で共有したときのタイトル・説明・画像（OGP タグ）に使われます。独自ドメインに移ったらここを書き換えます（環境変数 `SITE_URL` でも上書きできます）。
+The public URL is set as `SITE_URL` in `build.py`. It is used for the share-card (Open Graph) tags and to load Cloudflare Web Analytics only on the published site. If the site moves to its own domain, change it there (the `SITE_URL` environment variable also overrides it). The Web Analytics token is `ANALYTICS_TOKEN` in `build.py`.
 
-公開中のサイト: https://world-flags-atlas.seiya0022.workers.dev/
+To remake the share image, run `python3 tools/make_og.py` to write `tools/og.svg`, render it in a browser as a 1200×630 PNG, and replace `public/og.png`.
 
-共有用画像を作り直すときは `python3 tools/make_og.py` で `tools/og.svg` を作り、ブラウザで 1200×630 の PNG にして `public/og.png` を置き換えます。
+## Editing the data
 
-## データの編集
+### Fixing a country's details
 
-### 国の情報を直す
-
-`data/countries.json` の該当国を編集します。各項目は日本語と英語が隣り合っています。
+Edit the country in `data/countries.json`. Each field keeps the Japanese and English text next to each other.
 
 ```json
 "td": {
@@ -59,35 +62,44 @@ Worker の名前は `wrangler.jsonc` の `name`（`world-flags-atlas`）と同�
 }
 ```
 
-- `id` は地図データ（ISO 3166-1 数字コード）との対応。コソボは `XK`。
-- `"territory": true` は国ではない地域（フランス領ギアナ）。一覧やクイズには出るが、「◯か国」の数には入らない。
-- `label_point` は番号を置く位置 `[経度, 緯度]`。省略すると国の最大の陸地の中心に置きます。
+- `id` links the entry to the map data (ISO 3166-1 numeric code). Kosovo uses `XK`.
+- `"territory": true` marks a place that is not a country (French Guiana). It appears in the lists and quizzes but is not counted in "N countries".
+- `label_point` is where the number marker goes, as `[longitude, latitude]`. If omitted, the marker goes at the centre of the country's largest landmass.
 
-### 国を別の地域に移す・番号順を変える
+### Moving a country to another region or renumbering
 
-`data/regions.json` の `countries` 配列だけを編集します。配列の順番がそのまま地図上の番号になります。
+Edit only the `countries` array in `data/regions.json`. The order of the array is the numbering on the map.
 
-### 翻訳の更新チェック
+### Checking translations
 
-日本語を元の言語としています。日本語を書き換えると、ビルド時に英語を見直すべき項目が表示されます。
+Japanese is the source language. When Japanese text changes, the build lists the English fields that should be reviewed:
 
 ```
 English may be out of date (1): td.tip
 ```
 
-英語を直したら、記録を更新します。
+After updating the English, record it:
 
 ```bash
 python3 build.py --accept-translations
 ```
 
-`python3 build.py --strict` は、古い英語訳が残っているとエラーで止まります。
+`python3 build.py --strict` stops with an error while any English text is out of date.
 
-ビルドは、国がどこかの地域にちょうど1回だけ入っているか、全項目に ja/en がそろっているか、国旗ファイルがあるかも検査します。
+The build also checks that every country is in exactly one region, that every field has both ja and en text, and that every flag file exists.
 
-## 出典・ライセンス
+## Borders and territories
 
-- 地図: [world-atlas](https://github.com/topojson/world-atlas) 2.0.2（Natural Earth 1:50m）、ISC License — `vendor/world-atlas/LICENSE`
-- 湖: [Natural Earth](https://www.naturalearthdata.com/) 1:50m lakes 5.1.2、パブリックドメイン — `vendor/natural-earth/README.md`
-- 国旗: [flag-icons](https://github.com/lipis/flag-icons) 7.2.3、MIT License — `vendor/flag-icons/LICENSE`
-- 国の解説文は AI が作成したもので、内容は1件ずつ確認されていません。
+Borders follow the position of the Japanese government. The source map data shows de facto control, so the page adjusts it at load time:
+
+- Crimea is shown as part of Ukraine.
+- The Northern Territories (Etorofu, Kunashiri, Shikotan, Habomai) are shown as part of Japan.
+- Somaliland is shown as part of Somalia.
+- French Guiana is split from France's outline and listed in South America as a territory.
+
+## Sources and licenses
+
+- Map: [world-atlas](https://github.com/topojson/world-atlas) 2.0.2 (Natural Earth 1:50m), ISC License — `vendor/world-atlas/LICENSE`
+- Lakes: [Natural Earth](https://www.naturalearthdata.com/) 1:50m lakes 5.1.2, public domain — `vendor/natural-earth/README.md`
+- Flags: [flag-icons](https://github.com/lipis/flag-icons) 7.2.3, MIT License — `vendor/flag-icons/LICENSE`
+- The country notes were written by AI and have not been fact-checked one by one.
