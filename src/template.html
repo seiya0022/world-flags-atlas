@@ -65,7 +65,8 @@ body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
   padding-block: 18px 40px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 14px;
+  /* minmax(0, 1fr): no child (e.g. the one-line list of picked quiz regions) can widen the page past the screen */
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
 }
 /* title on its own line, settings on the row below */
 header.top { display: grid; gap: 38px; }  /* one blank line (~24px) more than before */
@@ -131,7 +132,7 @@ form.search { margin: 0; }
 .verdict.ng { color: var(--mark); border-color: var(--mark); background: color-mix(in srgb, var(--mark) 10%, var(--card)); }
 .search li.empty { display: block; color: var(--ink-soft); cursor: default; }
 .search li.empty:hover { background: none; }
-nav.regions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+nav.regions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
 nav.regions button {
   flex: none; font: inherit; font-size: .9rem; cursor: pointer;
   border: 1px solid var(--rule); background: var(--card); color: var(--ink);
