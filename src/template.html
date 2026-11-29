@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // iPhone/iPad Safari zooms in when a text box gets focus and the page stays zoomed. maximum-scale=1
+  // stops that, and since iOS 10 people can still pinch-zoom. Not on Android, where it would block pinch zoom.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+    document.querySelector('meta[name="viewport"]').content = "width=device-width, initial-scale=1, maximum-scale=1";
+</script>
 <title>Flags &amp; Nations Atlas</title>
 <meta name="description" content="Learn the names, flags and capitals of all 197 countries by following numbered maps, with flag stories, memory tips and map and shape quizzes. English / 日本語.">
 <meta name="theme-color" content="#0f5c6e">
